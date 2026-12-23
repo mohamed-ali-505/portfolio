@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+!.env.example
+.claude/
+
+# Working notes and reference screenshots, never published
+brief/
+replica/screens/
+.browsers/
+/replica/

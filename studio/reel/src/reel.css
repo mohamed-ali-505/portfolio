@@ -1,0 +1,10 @@
+html, body { margin: 0; overflow: hidden; background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #17120f; perspective: 1900px; }
+#stage canvas { position: absolute; }
+#beads { inset: 0; width: 1920px; height: 1080px; }
+#dot { left: 420px; top: 0; width: 1080px; height: 1080px; }
+.sheet { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; visibility: hidden; }
+.plate { width: 1560px; padding: 34px; border-radius: 44px; background: #f4ede5; box-shadow: 0 60px 120px -40px rgb(35 26 22 / 0.35); will-change: transform; }
+#clinic .plate { width: 1700px; background: #fff; }
+.plate svg { display: block; width: 100%; height: auto; max-height: none; }
+#flash { position: absolute; inset: 0; opacity: 0; background: #fff1dc; }

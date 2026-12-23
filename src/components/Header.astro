@@ -1,0 +1,92 @@
+---
+import Dot from './Dot.astro';
+import { links, pageOf, projects, sections, site } from '../lib/content';
+
+const home = Astro.url.pathname === '/' ? '' : '/'; // from a project page the menu leads back to the home page
+---
+<a class="skip" href="#main">Skip to content</a>
+<header data-rise="1">
+  <a class="item" href={`${home}#top`} aria-label="Home">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9 10 3.5 16.5 9v7.5h-13zM8 16.5v-4.5h4v4.5" /></svg>
+  </a>
+  <button class="item needs-js" type="button" data-sound aria-pressed="false" aria-label="Sound">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8v4h2.5l4 3.5v-11L6 8z" /><path class="off" d="m13 8 4 4m0-4-4 4" /><path class="on" d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.4 6.4 0 0 1 0 9" /></svg>
+  </button>
+  <span class="hint" role="status">Tap anywhere for sound</span>
+  <button class="item" type="button" popovertarget="menu" aria-label="Menu">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h14M3 12.5h14" /></svg>
+  </button>
+</header>
+
+<nav id="menu" popover aria-label="Menu">
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+  </button>
+  <Dot line="menu-1" pose="right" class="menu-dot" />
+  <ul>
+    {sections.map(({ number, title, id }) => <li><a href={`${home}#${id}`}><span>{number}</span>{title}</a></li>)}
+    <li><a href={`${home}#contact`}><span>{String(sections.length + 1).padStart(2, '0')}</span>Contact</a></li>
+    <li class="again needs-js"><a href="/?intro"><span>{String(sections.length + 2).padStart(2, '0')}</span>Intro</a></li>
+  </ul>
+  <p class="projects">{projects.map((p) => <a href={pageOf(p)}>{p.data.title}</a>)}</p>
+  <p class="out"><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a><a href={links.cv} download="Mohamed-Ali-CV.pdf">Download CV</a></p>
+  <p class="extra">
+    {site.ideas.dataView && <button type="button" class="as-data needs-js" data-view>{site.dataView.button} <span>{site.dataView.key}</span></button>}
+    {site.ideas.missingPoints && <button type="button" class="as-data needs-js" data-fill={site.points.fill} data-empty={site.points.empty}>{site.points.fill}</button>}
+    {site.ideas.showroom && <a class="as-data needs-js" href="/dot/">{site.showroom.link}</a>}
+  </p>
+</nav>
+{site.ideas.dataView && <>
+  <div id="data-view" popover="manual" data-on={site.dataView.on} data-off={site.dataView.off}><canvas aria-hidden="true"></canvas><button type="button" class="button primary">{site.dataView.back}</button></div>
+  <p class="sr" role="status" data-view-status></p>
+</>}
+
+<style>
+  .skip { position: fixed; z-index: 30; top: var(--s3); left: var(--s3); padding: var(--s3) var(--s4); background: var(--text); color: var(--bg); transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  header {
+    position: fixed; z-index: 20; top: var(--s4); left: 50%; transform: translateX(-50%); display: flex; padding: var(--s1);
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--pill);
+  }
+  .item, .close { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; background: none; border-radius: var(--pill); transition: background var(--fast); }
+  .item:hover, .close:hover { background: var(--surface); }
+  .item:focus-visible, .close:focus-visible { border-radius: var(--pill); outline-offset: 0; }
+  /* Only on a page that was opened directly, when the sound was on before: see sound-switch.ts. */
+  .hint { display: none; align-self: center; padding: 0 var(--s2); font-size: 0.875rem; color: var(--text-muted); white-space: nowrap; }
+  :global(html.tap-for-sound) .hint { display: block; animation: hint 400ms; }
+  @keyframes hint { from { opacity: 0; } }
+  svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  [data-sound][aria-pressed='false'] .on, [data-sound][aria-pressed='true'] .off { display: none; }
+
+  nav { inset: var(--s3); width: auto; height: auto; max-width: none; margin: 0; padding: var(--s8) var(--gutter) var(--s6); border: 0; border-radius: var(--r-lg); background: var(--bg); color: var(--text); overflow: auto; }
+  nav:popover-open { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: var(--s5); }
+  nav::backdrop { background: rgb(23 18 15 / 0.35); }
+  .close { position: absolute; top: var(--s3); right: var(--s3); }
+  .projects { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s4); max-width: 46rem; font-size: var(--label); color: var(--text-muted); }
+  .projects a { padding-block: 0.4rem; text-decoration: none; }
+  .projects a:hover { color: var(--accent); }
+  nav ul { display: grid; gap: var(--s1); }
+  nav li a { display: flex; align-items: baseline; gap: var(--s4); padding: var(--s1) 0; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; }
+  nav li span { font: 400 var(--label) var(--mono); color: var(--text-muted); }
+  nav li a:hover { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .again { display: none !important; } } /* there is no opening */
+  .out { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s5); color: var(--text-muted); }
+  .out a { padding-block: var(--s2); }
+  .extra { display: flex; flex-wrap: wrap; justify-content: center; margin-block: calc(var(--s3) * -1); }
+  a.as-data { display: inline-flex; align-items: center; text-decoration: none; }
+  .as-data { min-height: 2.75rem; padding: 0 var(--s3); border: 0; background: none; font: 400 var(--label) var(--mono); }
+  .as-data:hover { color: var(--accent); }
+  .as-data span { color: var(--text-muted); }
+  @media (hover: none) { .as-data span { display: none; } } /* no keys there */
+  /* The page as raw data: src/client/data-view.ts draws it over everything, also over an open card. */
+  #data-view { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; pointer-events: none; }
+  #data-view canvas { width: 100%; height: 100%; display: block; }
+  #data-view button { position: absolute; bottom: calc(var(--s6) + var(--s4)); left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: auto; }
+  #data-view:not([data-by='button']) button { display: none; }
+</style>
+
+<script>
+  import '../client/sound-switch';
+  import { onPage } from '../client/util';
+  onPage(() => document.querySelector('#menu ul')?.addEventListener('click', () => document.getElementById('menu')?.hidePopover()));
+</script>

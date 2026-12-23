@@ -1,0 +1,176 @@
+---
+// The wheel. Live: the screen stands still, one huge circle turns with the scroll and each stop plays its scene.
+// Without JavaScript, with reduced motion or on a very low screen: the same content as a normal list.
+import Dot from './Dot.astro';
+import SectionTitle from './SectionTitle.astro';
+import Build from './scenes/Build.astro';
+import Test from './scenes/Test.astro';
+import Automate from './scenes/Automate.astro';
+import Analyze from './scenes/Analyze.astro';
+import { shape, site, topic } from '../lib/content';
+
+const { job, dates, stops } = site.atWork;
+const scenes = [Build, Test, Automate, Analyze]; // by position: a fifth stop would show without a picture
+const showLogo = site.switches.showMountainLogo;
+const start = shape(showLogo ? 'mountain' : 'default')!;
+// Still dial: small dots on a half circle, one larger dot for each stop.
+const at = (deg: number) => [600 + 556 * Math.cos((deg * Math.PI) / 180), 600 - 556 * Math.sin((deg * Math.PI) / 180)].map((n) => n.toFixed(1));
+const stopAngles = stops.map((_, i) => 180 - ((i + 0.5) * 180) / stops.length);
+const ticks = Array.from({ length: 61 }, (_, i) => 180 - i * 3).filter((a) => stopAngles.every((s) => Math.abs(s - a) > 2));
+---
+<section id="at-work" class:list={[site.ideas.newWheel && 'whole']} style={`--stops: ${stops.length}`}>
+  <div class="stage dot-host">
+    <div class="wheel needs-js" aria-hidden="true">
+      <div class="plate"></div>
+      <div class="rim"><div class="rotor">
+        <svg viewBox="-100 -100 200 200"><circle r="99" pathLength="360" /></svg>
+        <i style="--at: 0"></i>
+        {stops.map(({ title }, i) => <><i style={`--at: ${i + 1}`}></i><span style={`--at: ${i + 1}`}>{title}</span></>)}
+      </div></div>
+    </div>
+    <SectionTitle id="at-work" />
+    <Dot line="mountain-1" also={stops.map((_, i) => topic(`stop-${i}`))} pose="right" class="seat" />
+    <div class="dial wrap">
+      <svg viewBox="0 0 1200 600" aria-hidden="true">
+        <path class="plate-still" d="M0 600a600 600 0 0 1 1200 0z" />
+        {ticks.map((a) => { const [x, y] = at(a); return <circle cx={x} cy={y} r="3.2" />; })}
+        {stopAngles.map((a) => { const [x, y] = at(a); return <circle class="stop" cx={x} cy={y} r="13" />; })}
+      </svg>
+      <div class="centre">
+        <img src={start.src} width={start.width} height={start.height} alt={showLogo ? 'Mountain logo' : ''} />
+        <h3>{job}</h3>
+        <p class="muted">{dates}</p>
+      </div>
+    </div>
+    <ol class="wrap">
+      {stops.map(({ title, text }, i) => { const Scene = scenes[i]; return (
+        <li data-topic={topic(`stop-${i}`)}>
+          <div class="picture">{Scene && <Scene />}</div>
+          <div class="words"><h4>{title}</h4><p class="muted">{text}</p></div>
+        </li>
+      ); })}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .stage { padding-block: var(--section); }
+  .wheel { display: none; }
+  .dial { position: relative; max-width: 78rem; margin-inline: auto; }
+  .dial svg { width: 100%; }
+  .plate-still { fill: var(--surface); }
+  .dial circle { fill: var(--dot-light); }
+  .dial .stop { fill: var(--dot); }
+  .centre { position: absolute; inset: auto var(--gutter) 7%; display: grid; justify-items: center; text-align: center; }
+  .centre img { width: 38%; margin-bottom: var(--s5); }
+  h3 { max-width: 24em; margin-bottom: var(--s1); font-size: var(--title); }
+  ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s8) var(--s7); max-width: 78rem; margin: var(--s7) auto 0; }
+  .picture { aspect-ratio: 640 / 420; margin-bottom: var(--s5); }
+  h4 { margin: 0 0 var(--s1); font-size: var(--title); font-weight: 600; line-height: 1.25; }
+  @media (max-width: 60rem) {
+    ol { grid-template-columns: 1fr; max-width: 40rem; }
+    .centre { position: static; margin-top: -35%; }
+  }
+
+  /* --- live ------------------------------------------------------------- */
+  section:global(.live) { height: calc(100svh + (var(--stops) + 1) * 85svh); }
+  .live .stage {
+    /* --r: the circle is larger than the screen, so both sides cut it. --rim: room inside it for its dots and names. */
+    --gap: 0.75rem; --rim: 4.5rem; --r: max(58vw, 58svh);
+    position: sticky; top: 0; height: 100svh; padding: 5rem 0 1.25rem; overflow: clip;
+    display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+  .live .wheel { display: block; position: absolute; left: 50%; top: var(--top, 7.5rem); width: 0; height: 0; }
+  .plate, .rotor { position: absolute; left: calc(var(--r) * -1); top: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; }
+  .plate { background: var(--surface); }
+  .rotor { will-change: transform; }
+  .rotor svg { position: absolute; inset: 0.9rem; width: calc(100% - 1.8rem); height: calc(100% - 1.8rem); overflow: visible; transform: rotate(-90deg); }
+  .rotor circle { fill: none; stroke: var(--dot-light); stroke-width: calc(5 * var(--px, 0.15)); stroke-linecap: round; stroke-dasharray: 0.001 calc(360 / var(--ticks, 180) - 0.001); }
+  .rotor i, .rotor span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(calc(var(--at) * var(--turn, 36deg))) translateY(calc(var(--r) * -1 + var(--in, 0.9rem))) scale(var(--big, 1)); }
+  .rotor i { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--dot); border: 3px solid var(--surface); box-sizing: content-box; }
+  .rotor span { --in: 2.75rem; font-weight: 500; color: var(--text-muted); }
+  .rotor span:global(.now) { color: var(--text); }
+  .rotor i:global(.now) { background: var(--accent); --big: 1.35; }
+
+  .live :global(.section-title), .live :global(.seat), .live ol, .live .dial { position: relative; }
+  .live .dial { grid-row: 3; display: contents; }
+  .live .dial svg { display: none; }
+  .live .centre { position: relative; grid-row: 3; inset: auto; margin: 0; padding: var(--s3) var(--gutter) 0; }
+  .live .centre img { position: absolute; visibility: hidden; width: 1px; }
+  .live h3 { max-width: none; font-size: var(--body); margin: 0; }
+  .live .centre p { font-size: var(--label); }
+  .live ol { grid-row: 2; display: block; width: 100%; max-width: none; margin: calc(var(--gap) + var(--rim)) 0 0; min-height: 0; }
+  .live li { position: absolute; inset: 0 var(--gutter); display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; opacity: 0; }
+  .live .picture { aspect-ratio: auto; width: min(100%, 74svh); height: 100%; margin: 0; }
+  .live .words { padding-top: var(--s4); text-align: center; text-wrap: balance; max-width: 44rem; min-height: calc(2 * 1.5em + 3rem); }
+  .live h4 { font-size: 1.625rem; }
+  .stage :global(canvas.cloud) { display: none; }
+  .live .stage :global(canvas.cloud) { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  /* Wide screens: he sits right beside the picture, his words under him. */
+  .live :global(.seat) { position: absolute; margin: 0; padding: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s3); left: calc(50% - 38svh - 13.5rem); top: 47svh; width: 13rem; --dot-size: clamp(7rem, 15svh, 9rem); }
+  .live :global(.seat .say) { flex: none; width: 100%; }
+  /* Other screens: he sits above the picture, in the middle, where the circle is high enough for him. */
+  @media not all and (min-width: 75rem) and (min-aspect-ratio: 31/20) {
+    .live .picture { width: 100%; }
+    .live .stage { --r: max(72vw, 58svh); grid-template-rows: auto auto minmax(0, 1fr) auto; }
+    .live :global(.seat) { position: relative; left: 0; top: 0; flex-direction: row; justify-content: center; width: min(25rem, 100% - 2 * var(--gutter)); margin: calc(var(--gap) + var(--rim)) auto 0; --dot-size: clamp(4rem, 10svh, 6rem); }
+    .live :global(.seat .say) { flex: 1 1 0; width: auto; }
+    .live ol { grid-row: 3; margin-top: var(--s2); }
+    .live .centre { grid-row: 4; padding-top: var(--s2); }
+  }
+  @media (max-width: 48rem) {
+    .live .stage { --rim: 6rem; --r: max(95vw, 58svh); padding-top: 4.75rem; padding-bottom: 1rem; }
+    .live :global(.seat .say) { font-size: 1rem; }
+    .live h3 { font-size: 1rem; }
+    .live .words { padding-top: var(--s3); min-height: calc(3 * 1.45em + 2.6rem); font-size: 1rem; line-height: 1.45; }
+    .live h4 { font-size: 1.375rem; }
+  }
+</style>
+
+<style is:global>
+  /* The new wheel (ideas.newWheel): a complete circle with a part hidden below the screen. Its size follows the height. */
+  #at-work.whole.live { height: calc(100svh + 60svh + (var(--stops) + 1) * 85svh); } /* 60svh: it rolls in and settles */
+  #at-work.whole.live .stage { --top: 7.25rem; --rim: 4.25rem; --r: calc((100svh - var(--top)) / 1.5); padding: 5rem 0 0; display: block; }
+  #at-work.whole .wheel { top: var(--top); will-change: transform; transform-origin: 0 var(--r); }
+  /* A column in the middle of the circle, from its names to the last line. y: a part of the radius below the top. */
+  #at-work.whole.live :is(ol, .centre, .seat) { position: absolute; margin: 0; }
+  #at-work.whole.live ol { left: 50%; top: calc(var(--top) + var(--r) * 0.235); width: calc(var(--r) * 1.14); height: calc(var(--r) * 0.75 + var(--words)); transform: translateX(-50%); --words: 6.4rem; }
+  #at-work.whole.live li { inset: 0; grid-template-rows: minmax(0, 1fr) var(--words); }
+  #at-work.whole.live .picture { width: 100%; }
+  #at-work.whole.live .words { min-height: 0; padding-top: var(--s3); font-size: 1rem; line-height: 1.4; }
+  #at-work.whole.live h4 { font-size: 1.5rem; }
+  #at-work.whole.live .centre { left: 0; right: 0; top: calc(var(--top) + var(--r) * 0.985 + 6.4rem); padding: 0; }
+  #at-work.whole.live h3 { font-size: 0.9375rem; }
+  #at-work.whole.live .centre p { font-size: 0.8125rem; }
+  #at-work.whole.live .seat { left: calc(50% - var(--r) * 0.86); top: calc(var(--top) + var(--r) * 0.84); width: calc(var(--r) * 0.28); --dot-size: calc(var(--r) * 0.27); flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--s2); }
+  #at-work.whole.live .seat .say { flex: none; width: 100%; font-size: clamp(0.8125rem, 1.75svh, 1.0625rem); line-height: 1.4; }
+
+  /* Upright screens: the circle is wider than the screen, Dot sits above the picture. */
+  @media (max-aspect-ratio: 5/4) {
+    #at-work.whole.live .stage { --r: min(60vw, (100svh - var(--top)) / 1.5); }
+    #at-work.whole.live .seat { left: 50%; top: calc(var(--top) + 4.75rem); transform: translateX(-50%); flex-direction: row; align-items: center; justify-content: center; gap: var(--s3); width: min(25rem, var(--r) * 1.12); --dot-size: calc(var(--r) * 0.27); }
+    #at-work.whole.live .seat .say { flex: 1 1 0; width: auto; font-size: 1.0625rem; }
+    #at-work.whole.live ol { top: calc(var(--top) + var(--r) * 0.56); width: calc(var(--r) * 1.3); height: calc(var(--r) * 0.86 + var(--words)); }
+    #at-work.whole.live .centre { top: calc(var(--top) + var(--r) * 1.42 + 6.4rem); }
+  }
+  /* Phones: title and text of the stop stand under the circle, everything else inside. */
+  @media (max-width: 47.99rem) and (max-aspect-ratio: 5/4) {
+    #at-work.whole.live .stage { --top: 6.75rem; --r: min(62vw, (100svh - var(--top) - 9.25rem) / 2); padding-top: 4.75rem; }
+    #at-work.whole.live .seat { left: calc(50% + var(--r) * 0.05); top: calc(var(--top) + 3.6rem); width: calc(var(--r) * 1.07); --dot-size: 3.75rem; gap: var(--s2); }
+    #at-work.whole.live .seat .say { font-size: 0.875rem; line-height: 1.32; }
+    #at-work.whole.live ol { top: calc(var(--top) + var(--r) * 0.66); width: min(100vw - 2 * var(--gutter), var(--r) * 1.9); height: calc(var(--r) * 1.34 + 8.5rem); --words: calc(var(--r) * 0.6 + 8.5rem); }
+    #at-work.whole.live .picture { width: calc(var(--r) * 1.2); }
+    #at-work.whole.live .words { padding-top: calc(var(--r) * 0.6 + 0.75rem); }
+    #at-work.whole.live h4 { font-size: 1.375rem; }
+    #at-work.whole.live .centre { left: 50%; right: auto; width: calc(var(--r) * 1.22); transform: translateX(-50%); top: calc(var(--top) + var(--r) * 1.42); }
+    #at-work.whole.live h3 { font-size: 0.8125rem; line-height: 1.3; }
+    #at-work.whole.live .centre p { font-size: 0.75rem; line-height: 1.35; max-width: 9.3rem; margin-inline: auto; text-wrap: balance; }
+  }
+</style>
+
+<script>
+  import { onPage } from '../client/util';
+  import { startWheel } from '../client/wheel';
+  onPage(() => { const e = document.getElementById('at-work'); if (e) startWheel(e); });
+</script>

@@ -1,0 +1,39 @@
+---
+// What the hidden game with the five missing points needs on every page: its look, and the picture at the end. See src/client/missing.ts.
+import { links, site } from '../lib/content';
+---
+<span class="sr" id="points-status" role="status" data-count={site.points.count} data-bug={site.points.bug}></span>
+<dialog id="portrait" aria-labelledby="portrait-words">
+  <canvas role="img" aria-label={`A portrait of ${site.hero.name} at sunset, made of dots`}></canvas>
+  <div class="end">
+    <p id="portrait-words"></p>
+    <a class="button primary" data-own href={`${site.links.whatsapp}?text=${encodeURIComponent(site.points.whatsapp)}`} target="_blank" rel="noopener">{site.points.button}</a>
+    <form method="dialog"><button class="button">{site.points.close}</button></form>
+  </div>
+</dialog>
+
+<style is:global>
+  .point { position: fixed; z-index: 40; left: 0; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--dot); pointer-events: none; }
+  .bug { position: absolute; z-index: 3; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; border: 0; background: none; cursor: pointer; }
+  .bug svg { display: block; width: 100%; height: 100%; rotate: 90deg; overflow: visible; }
+  .bug.back svg { rotate: -90deg; }
+  .bug path { fill: none; stroke: var(--text); stroke-width: 3.4; stroke-linecap: round; }
+  .bug.walks .leg { transform-origin: 0 0; animation: walk 220ms ease-in-out infinite alternate; }
+  .bug.walks .leg:nth-child(2n) { animation-direction: alternate-reverse; }
+  @keyframes walk { from { rotate: -9deg; } to { rotate: 9deg; } }
+
+  #portrait { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--on-dark); overflow: hidden; }
+  #portrait::backdrop { background: none; }
+  html:has(#portrait[open]) { overflow: hidden; }
+  #portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #portrait .end { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s4) var(--gutter) max(var(--s5), env(safe-area-inset-bottom)); }
+  #portrait p { flex-basis: 100%; margin: 0 0 var(--s2); text-align: center; }
+  #portrait .end > * { opacity: 0; transition: opacity 700ms; }
+  #portrait.done .end > * { opacity: 1; }
+  #portrait .button { border-color: rgb(255 241 220 / 0.35); color: var(--on-dark); }
+  #portrait .button.primary { background: var(--dot-light); color: var(--dark); }
+  @media (min-width: 60rem) and (max-height: 60rem) { /* beside him there is room */
+    #portrait .end { inset: 0 0 0 auto; width: 30%; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; padding: 0 var(--gutter) 0 0; }
+    #portrait p { flex-basis: auto; text-align: left; font-size: var(--title); }
+  }
+</style>

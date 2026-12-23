@@ -1,0 +1,162 @@
+---
+import Dot from './Dot.astro';
+import DotPicture from './DotPicture.astro';
+import Morse from './Morse.astro';
+import Out from './Out.astro';
+import Radio from './Radio.astro';
+import SectionTitle from './SectionTitle.astro';
+import { cut, shape, site } from '../lib/content';
+
+// Live: the picture stands still on the screen while the scroll turns the wave into points and the points into a chart.
+const signal = shape('signal')!;
+const { milestones, certificates, languages } = site.learning;
+// The seal on a certificate, drawn with dots: a ball, a ring around it and two ribbons.
+const tones = ['var(--dot-light)', 'var(--dot)', 'var(--dot-dark)'];
+const ring = (n: number, r: number, size: number, tone: (i: number) => number) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return { x: Math.cos(a) * r, y: Math.sin(a) * r, r: size, tone: tone(i) }; });
+const seal = [
+  ...[-1, 1].flatMap((s) => Array.from({ length: 15 }, (_, i) => ({ x: s * (9 + (i % 3) * 5.4 + Math.floor(i / 3) * 2.4), y: 34 + Math.floor(i / 3) * 5.6, r: 2.2, tone: 2 }))),
+  ...ring(30, 38, 2.5, (i) => (i % 2 ? 1 : 0)),
+  ...Array.from({ length: 95 }, (_, i) => { const d = 3.15 * Math.sqrt(i + 0.5), a = i * 2.39996, x = Math.cos(a) * d, y = Math.sin(a) * d, light = -x - y; return { x, y, r: 1.55, tone: light > 14 ? 0 : light > -20 ? 1 : 2 }; }),
+];
+const middle = (certificates.length - 1) / 2;
+---
+<section id="learning" class="section wrap">
+  <div class="pin"><div class="stage dot-host">
+    <SectionTitle id="learning" />
+    <div class="picture"><img src={signal.src} width={signal.width} height={signal.height} alt="A signal wave breaks into data points, and the points settle into a chart." loading="lazy" /></div>
+    <Dot line="edu-1" pose="left" />
+  </div></div>
+  <div class="journey">
+    <ol>
+      {milestones.map(({ dates, title, place, text }, i) => (
+        <li>
+          <i class="node" aria-hidden="true"></i>
+          <div class="words">
+            <p class="dates">{dates}</p>
+            <h3>{title}</h3>
+            <p>{place}</p>
+            <p class="muted">{cut(text).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
+          </div>
+          {/* The first milestone is the engineering degree. */}
+          {(site.ideas.radio || site.ideas.missingPoints) && i === 0 && <div class="beside">{site.ideas.radio && <Radio />}{site.ideas.missingPoints && <div class="decode"><Morse /><Dot line="hint-signal-1" pose="left" class="mate" away /></div>}</div>}
+        </li>
+      ))}
+    </ol>
+    {certificates.length > 0 && <div class="certificates">
+      <h3>Certificates</h3>
+      <ul>
+        {certificates.map(({ title, issuer, link }, i) => {
+          const Card = link ? Out : 'div';
+          return (
+            <li style={`--i: ${i - middle}`}>
+              <Card class="card" {...(link ? { href: link } : {}) as { href: string }}>
+                <svg class="seal" viewBox="-46 -46 92 112" aria-hidden="true">{seal.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r} fill={tones[d.tone]} />)}</svg>
+                <b>{title}</b>
+                <span class="muted">{issuer}</span>
+              </Card>
+            </li>
+          );
+        })}
+      </ul>
+    </div>}
+    <div class="languages">
+      <h3 class="sr">Languages</h3>
+      <ul>
+        {languages.map(({ name, letters, level }) => (
+          <li>
+            {shape(`letter-${name.toLowerCase()}`) ? <DotPicture name={`letter-${name.toLowerCase()}`} class="letters" /> : <span class="letters" aria-hidden="true">{letters}</span>}
+            <h4>{name}</h4>
+            <p class="muted">{level}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .picture { margin-block: var(--s7); }
+  img { width: 100%; }
+  .pin:global(.live) { height: 290svh; margin-top: calc(var(--section) * -1); }
+  .live .stage { position: sticky; top: 0; height: 100svh; padding-block: 5.5rem 2rem; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .live .picture { position: relative; margin: 0 calc(var(--gutter) * -1); }
+  .live img { visibility: hidden; position: absolute; }
+  .picture :global(canvas) { display: none; }
+  .live .picture :global(canvas) { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* The path: dots drawn by the scroll (src/client/journey.ts). Without it, a still dotted line in the middle. */
+  .journey { position: relative; padding-top: 11rem; }
+  .journey > :global(svg.path) { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .journey > :global(canvas) { position: absolute; z-index: 0; /* he rolls behind the cards */ top: 0; left: 0; width: 4.5rem; height: 4.5rem; pointer-events: none; }
+  ol { position: relative; z-index: 1; display: grid; gap: clamp(6rem, 18svh, 10rem); max-width: 72rem; margin-inline: auto; }
+  .journey:not(:global(.moving)) ol::before { content: ''; position: absolute; left: calc(50% - 3px); top: -8rem; bottom: 0; width: 6px; background: radial-gradient(circle, var(--dot-light) 0 2.5px, transparent 3px) 0 0 / 6px 14px; }
+  ol li { position: relative; display: grid; grid-template-columns: 1fr 1.25rem 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .node { grid-column: 2; grid-row: 1; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 0.4rem var(--bg); transition: transform 600ms cubic-bezier(.2, 1.8, .4, 1), background var(--base); }
+  .words { grid-row: 1; grid-column: 1; text-align: right; }
+  li:nth-child(even) .words { grid-column: 3; text-align: left; }
+  .beside { grid-row: 1; grid-column: 3; padding: 3rem 0 0 3rem; margin-bottom: -6rem; } /* lower than the words: the path comes in over it */
+  .beside:has(details[open]) { margin-bottom: 0; }
+  @media (min-width: 60.01rem) { li:has(details[open]) .words { align-self: start; margin-top: 2rem; } li:has(details[open]) .node { align-self: start; margin-top: 7rem; } } /* the path stays where it was */
+  .decode { display: grid; gap: var(--s4); margin-top: var(--s4); }
+  .decode :global(.mate) { justify-content: flex-start; --dot-size: 6rem; }
+  .decode :global(.mate[data-away]) { display: none; }
+  .moving .node { translate: var(--shift, 2.5rem) 0; }
+  .moving li:nth-child(even) .node { --shift: -2.5rem; }
+  .dates { font: 400 var(--label) var(--mono); color: var(--accent); }
+  .words h3 { margin: var(--s2) 0 var(--s3); font-size: var(--statement); font-weight: 500; line-height: 1.12; letter-spacing: -0.015em; }
+  .words a { color: var(--accent); white-space: nowrap; }
+  .words, .languages li { transition: opacity 600ms, transform 900ms var(--ease); }
+  .moving li:not(:global(.on)) .node { background: var(--line); transform: scale(0.6); }
+  .moving li:not(:global(.on)) .words { opacity: 0; transform: translateY(2.5rem); }
+
+  .certificates { position: relative; z-index: 1; margin-top: clamp(7rem, 22svh, 12rem); }
+  .certificates h3 { font-size: var(--title); text-align: center; }
+  .certificates ul { display: flex; justify-content: center; margin-top: var(--s8); padding-bottom: 3rem; }
+  .certificates li { --turn: calc(var(--i) * 5deg); flex: 0 1 17rem; margin-inline: -0.45rem; transform: translateY(calc(var(--i) * var(--i) * 0.9rem)) rotate(var(--turn)); transition: transform 900ms cubic-bezier(.2, 1.25, .4, 1) calc((var(--i) + 2) * 70ms); }
+  .moving .certificates:not(:global(.open)) li { transform: translate(calc(var(--i) * -14rem), 3rem) rotate(calc(var(--i) * 2deg)); }
+  .certificates li:hover, .certificates li:focus-within { z-index: 1; }
+  .certificates :global(.card) { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 21rem; padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; text-decoration: none; box-shadow: 0 1px 2px rgb(35 26 22 / 0.06), 0 18px 30px -18px rgb(35 26 22 / 0.28); transition: transform 420ms var(--ease), box-shadow 420ms; }
+  .certificates :global(a.card:hover), .certificates :global(a.card:focus-visible) { transform: rotate(calc(var(--turn) * -1)) translateY(-1.75rem) perspective(900px) rotateX(7deg) rotateY(-9deg); box-shadow: 0 1px 2px rgb(35 26 22 / 0.06), 0 40px 50px -26px rgb(35 26 22 / 0.4); }
+  .certificates :global(.card:focus-visible) { border-radius: var(--r-md); }
+  .certificates li .seal { width: 7rem; height: auto; margin: 0 0 auto; stroke: none; transform: none; }
+  .certificates b { margin-top: var(--s5); font-size: var(--title); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+  .certificates .muted { margin-top: var(--s2); }
+  .certificates :global(.card > svg:not(.seal)) { position: absolute; top: var(--s5); right: var(--s5); width: 0.95rem; height: 0.95rem; color: var(--text-muted); }
+
+  .languages { position: relative; z-index: 1; margin-top: clamp(6rem, 18svh, 10rem); }
+  .languages ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 14vw, 13rem); max-width: 60rem; margin-inline: auto; }
+  .languages li { text-align: center; }
+  .languages .letters, .languages :global(.letters) { height: clamp(8rem, 18vw, 14rem); }
+  .languages :global(.letters img) { width: auto; height: 100%; margin: auto; }
+  .languages :global(.dot-picture.letters) { width: fit-content; margin-inline: auto; }
+  span.letters { display: grid; place-items: center; font: 700 8rem / 1 var(--arabic); color: var(--dot); }
+  .languages h4 { margin: var(--s5) 0 var(--s1); font-size: var(--title); }
+  .moving .languages:not(:global(.on)) li { opacity: 0; transform: translateY(2rem); }
+
+  @media (max-width: 60rem) {
+    .journey { --rail: 2.75rem; padding-top: 6rem; }
+    .journey:not(:global(.moving)) ol::before { left: 0.3rem; top: 0; }
+    ol { gap: var(--s9); }
+    ol li { grid-template-columns: 1rem 1fr; gap: 0 calc(var(--rail) - 1rem); }
+    .node { grid-column: 1; width: 1rem; height: 1rem; align-self: start; margin-top: 0.15rem; }
+    .moving .node, .moving li:nth-child(even) .node { translate: none; }
+    .words, li:nth-child(even) .words { grid-column: 2; text-align: left; }
+    .beside { grid-row: 2; grid-column: 2; min-width: 0; padding: 0; margin: 0; }
+    .certificates { margin-top: var(--s9); }
+    .certificates h3 { padding-left: var(--rail); text-align: left; }
+    .certificates ul { justify-content: start; gap: var(--s4); margin: var(--s5) calc(var(--gutter) * -1) 0; padding: var(--s4) var(--gutter) 3rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .certificates li { --turn: 0deg; flex: none; width: min(15.5rem, 70vw); margin: 0; scroll-snap-align: start; transform: none; }
+    .moving .certificates:not(:global(.open)) li { transform: translateX(calc((var(--i) + 2) * 4rem)); }
+    .certificates :global(.card) { min-height: 18rem; }
+    .languages { margin-top: var(--s8); padding-left: var(--rail); }
+    .languages ul { gap: var(--s6); }
+    .languages .letters, .languages :global(.letters) { height: 7rem; }
+  }
+</style>
+
+<script>
+  import { startLearning } from '../client/learning';
+  import { startJourney } from '../client/journey';
+  import { onPage } from '../client/util';
+  onPage(() => { const path = document.querySelector<HTMLElement>('#learning .journey'); if (path) startJourney(path, startLearning(document.querySelector<HTMLElement>('#learning .pin')!)); });
+</script>

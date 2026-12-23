@@ -1,0 +1,49 @@
+---
+// Without JavaScript: a plain strip that scrolls sideways. With it, src/client/carousel.ts moves the slides.
+interface Props { label: string; count: number }
+const { label, count } = Astro.props;
+const icon = { width: 20, height: 20, viewBox: '0 0 20 20', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' } as const;
+---
+<div class="carousel" role="group" aria-roledescription="carousel" aria-label={label}>
+  <ul class="track" tabindex="0" aria-label={label}><slot /></ul>
+  {count > 1 && <div class="controls needs-js">
+    <button type="button" data-step="-1" aria-label="Previous"><svg {...icon}><path d="M16 10H4M9 5l-5 5 5 5" /></svg></button>
+    <span class="small muted count"><span data-now>1</span> / {count}</span>
+    <button type="button" class="pause" data-pause aria-label="Pause"><svg {...icon}><path class="on" d="M7.5 5.5v9M12.5 5.5v9" /><path class="off" d="M7 4.8v10.4l8-5.2z" /></svg></button>
+    <button type="button" data-step="1" aria-label="Next"><svg {...icon}><path d="M4 10h12M11 5l5 5-5 5" /></svg></button>
+  </div>}
+</div>
+
+<style>
+  .carousel { --slide: min(76vw, 40rem); position: relative; }
+  .track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    padding-inline: calc((100% - var(--slide)) / 2);
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track > :global(li) { flex: none; width: var(--slide); scroll-snap-align: center; text-align: center; padding-inline: var(--s4); }
+  /* All slides share one place; the script moves them from there. */
+  :global(html.js) .track { display: grid; justify-content: center; overflow: clip; overflow-clip-margin: 0; padding: 0; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; }
+  :global(html.js) .track.held { cursor: grabbing; }
+  :global(html.js) .track > :global(li) { grid-area: 1 / 1; }
+  :global(html.js) .track > :global(li:not(:first-child)) { visibility: hidden; }
+  :global(html.js) .live .track > :global(li) { visibility: visible; will-change: transform; }
+  .track > :global(li img) { -webkit-user-drag: none; }
+  .carousel > :global(.pictures) { position: absolute; z-index: 1; left: 0; top: -60px; width: 100%; height: calc(100% + 60px); pointer-events: none; }
+  .drawn .track > :global(li img) { visibility: hidden; }
+  .controls { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: var(--s4); margin-top: var(--s6); }
+  .count { min-width: 2.75rem; text-align: right; font-variant-numeric: tabular-nums; }
+  button { width: 3rem; height: 3rem; display: grid; place-items: center; border: 0; border-radius: var(--pill); background: var(--surface); transition: background var(--fast); }
+  button:hover { background: var(--line); }
+  button:focus-visible { border-radius: var(--pill); }
+  .pause { width: 2.75rem; height: 2.75rem; margin-left: calc(var(--s4) * -1); background: none; color: var(--text-muted); }
+  .pause path.off, .pause[aria-label='Play'] path.on { display: none; }
+  .pause[aria-label='Play'] path.off { display: inline; }
+  @media (prefers-reduced-motion: reduce) { .pause { display: none; } .count { text-align: center; } }
+</style>
+
+<script>
+  import { startCarousel } from '../client/carousel';
+  import { onPage } from '../client/util';
+  onPage(() => document.querySelectorAll<HTMLElement>('.carousel').forEach(startCarousel));
+</script>

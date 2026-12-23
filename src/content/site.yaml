@@ -1,0 +1,307 @@
+# All text on the site, except the projects (projects/) and Dot's lines (dot.yaml).
+# Change the text after the colon and keep it between "quotes".
+
+switches:
+  openToRoles: true        # "open to new roles" in the terminal and "Open to" in the hero
+  showMountainLogo: true   # ask before publishing
+
+# New ideas, to compare with version 1. true = on, false = exactly like version 1.
+ideas:
+  speech: true             # Dot speaks real words instead of small sounds
+  effects: false           # recorded sound effects for the film, the projects and the wheel. Mohamed chose silence
+  comeApart: true          # the pieces of a project come apart under the pointer and fall into place
+  newWheel: true           # At work as a complete wheel
+  dotsThatDraw: true       # Dot is larger and draws the fact you point at, and "Mountain" alone in the Now line
+  askDot: true             # the question buttons near Dot
+  thirtySeconds: true      # "In a hurry? 30 seconds"
+  # The round "play": all false = version 2
+  softPages: true          # pages change without a reload, so Dot goes on talking
+  companyLink: true        # /?for=Company greets that company
+  beatTheModel: true       # you against the no-show model
+  shapes: true             # hold Dot down: he winds up and lands as another shape
+  playWithDot: true        # pick Dot up and throw him, let him fall from very high, his dots step aside for the pointer
+  missingPoints: true      # the hidden game: five missing points, the terminal in the footer, the portrait
+  visitAsData: true        # "See your visit as data" near the end of the home page
+  radio: true              # the radio in Learning: turn the dial until the signal is clean
+  dataView: true           # hold D: the page as raw data
+  sleep: true              # Dot falls asleep when nothing happens for a while
+  pastimes: true           # left alone, Dot reads a book or writes code on a laptop
+  showroom: true           # the page /dot/ with everything Dot does, linked in the menu
+  remarks: true            # a word when somebody copies a text, and one after midnight
+  drawTheGuess: true       # draw the sales of 2017 before you see them
+
+page:
+  title: "Mohamed Ali | Data Scientist and AI Automation"
+  description: "Data scientist in Egypt building machine learning models, AI agents and the applications around them."
+
+links:
+  email: "mohamed.abuelyazeed0@gmail.com"
+  whatsapp: "https://wa.me/201500945457"
+  whatsappMessage: "Hi Mohamed, I saw your portfolio."
+  github: "https://github.com/mohamed-ali-505"
+  linkedin: "https://www.linkedin.com/in/mohamed-ali505/"
+
+# A link for one company or one person: /?for=Name (see HOW_TO_EDIT.md). {name} becomes that name in the ready messages.
+company:
+  whatsapp: "Hi Mohamed, I saw your portfolio. This is {name}."
+  email: "{name}: about your portfolio"
+
+terminal:
+  title: "mohamed@egypt: ~"
+  command: "npx start @mohamed-ali"
+  lines:
+    - ["✔", "role", "Data Scientist | AI Automation"]
+    - ["✔", "background", "Communications engineering"]
+    - ["✔", "work", "Software Developer at Mountain"]
+    - ["✔", "shipped", "support agent, customer retention, no-show prediction"]
+    - ["✔", "status", "open to new roles"]
+    - ["+", "guide", "Dot"]
+  ready: "ready"
+
+hero:
+  name: "Mohamed Ali"
+  role: "Data Scientist | AI Automation"
+  line: "I turn data and ideas into working applications."
+  text: "Data scientist working on machine learning and AI automation. I build the model, the app around it, and the workflow that puts it to use."
+  facts:
+    - { label: "Now", value: "Mountain", v1: "Software Developer at Mountain", draw: mountain }   # v1: the text while dotsThatDraw is false
+    - { label: "Experience", value: "1+ year", draw: timeline }
+    - { label: "Projects built", value: "15+", draw: groups }
+  openTo: { label: "Open to", value: "Data and AI roles", draw: clouds }   # shows only while openToRoles is true
+
+# The question buttons near Dot. Each answer is a line in dot.yaml. link: a part of this page (#...) or a project page.
+ask:
+  - { question: "Why hire him?", answer: ask-why, link: "#results", linkText: "See the numbers" }
+  - { question: "Best project?", answer: ask-best, link: "/projects/support-agent/", linkText: "Open the project" }
+  - { question: "What does he do at work?", answer: ask-work, link: "#at-work", linkText: "See him at work" }
+  - { question: "Is he available?", answer: ask-free, link: "#contact", linkText: "Get in touch" }   # shows only while openToRoles is true
+
+# "In a hurry? 30 seconds"
+hurry:
+  button: "In a hurry? 30 seconds"
+  line: "Data scientist in Egypt who builds the model, the app around it, and the workflow that puts it to use."
+  projects:   # the name of the project file, and one real result
+    - { project: support-agent, result: "77 of 80 correct actions in the final test, and no unsafe case." }
+    - { project: customer-retention, result: "The top 20% of customers it picked brought 72.6% of the next 90 days of sales." }
+    - { project: no-show-prediction, result: "Contacting the riskiest 20% of patients catches 27.5% of missed appointments." }
+  skills: ["Python", "SQL", "scikit-learn", "LangGraph", "FastAPI", "n8n", "Power BI", "Docker"]
+
+work:
+  title: "AI and software projects"
+  text: "Each one starts with raw data or a rough idea and becomes a real application."
+
+belief:
+  - "A model is only useful when someone can use it."
+  - "So I don't stop at the notebook."
+
+atWork:
+  title: "At work"
+  job: "Software Developer, Mountain Marketing & Software Development"
+  dates: "December 2025 to present. Part-time, remote."
+  stops:
+    - { title: "Build", text: "Full-stack web applications with a team, from the database to the interface.", dot: "He builds the front and the back. I supervise the middle." }
+    - { title: "Test", text: "200+ bugs documented with clear steps, then retested after the fix.", dot: "Two hundred bugs. He found them. He did not make them. Mostly." }
+    - { title: "Automate", text: "Quick customer replies across messaging platforms, with less repetitive work for the team.", dot: "Quick replies, all day. Even I need a nap." }
+    - { title: "Analyze", text: "Dashboards that turn client and web traffic data into decisions.", dot: "Finally. My relatives." }
+
+tools:
+  title: "What I work with"
+  list: ["Python", "scikit-learn", "Pandas", "NumPy", "SQL", "PostgreSQL", "MySQL", "FastAPI", "Streamlit", "LangGraph", "n8n", "MCP", "Claude Code", "Docker", "Git", "JavaScript", "Node.js", "C#", "Power BI"]
+
+results:
+  title: "Numbers I can explain"
+  note: "Most project pages also say what did not work."
+  list:
+    - number: "0"
+      label: "unsafe cases"
+      text: "In 80 final test messages, the support agent never broke a safety rule. A single prompt on the same model did it 3 times."
+    - number: "72.6%"
+      label: "of revenue"
+      text: "The top 20% of customers picked by the retention model brought 72.6% of the next 90 days of sales. A \"bought recently\" rule reached 59.7%."
+    - number: "27.5%"
+      label: "of no-shows"
+      text: "Contacting the riskiest 20% of patients catches 27.5% of missed appointments. Random choice catches 20%."
+    - number: "96%"
+      label: "correct actions"
+      text: "The support agent chose the right action in 77 of 80 final test messages. One single prompt got 68."
+    - number: "54%"
+      label: "of sales from one channel"
+      text: "In 15,263 order lines from 2017, wholesale alone brought 54% of the revenue."
+    - number: "16.1%"
+      label: "of employees left"
+      text: "237 of the 1,470 employees in the HR dashboard had left. The rate is highest in the first two years."
+
+learning:
+  title: "Learning"
+  milestones:   # in order of time
+    - dates: "2020 to 2025"
+      title: "B.Sc. in Communications and Electronics Engineering"
+      place: "Mansoura Higher Institute of Engineering and Technology"
+      text: "Graduation project: [Re-Electro](re-electro), grade A+."
+    - dates: "November 2025 to May 2026"
+      title: "Data Analyst Intern"
+      place: "Digital Egypt Pioneers Initiative (DEPI)"
+      text: "Dashboards, data preparation and back-end work on [SD-ARCH](sd-arch), a team project."
+  certificates:
+    - { title: "Data Analyst Specialist", issuer: "DEPI", link: "https://drive.google.com/file/d/185OppdW3hSByr0lhl9_zP8qdPXPS7kx2/view" }
+    - { title: "Data Analyst in Power BI", issuer: "DataCamp", link: "https://drive.google.com/file/d/1I6Qdt_yAyjl-nGTQbfgXgInSDBa40LK1/view" }
+    - { title: "Data Analyst in Python", issuer: "DataCamp", link: "https://drive.google.com/file/d/12_DTTsWuw0nKEv_72zdWUwJiyietXl1D/view" }
+    - { title: "Statistics for Data Science and AI", issuer: "Unihance", link: "https://drive.google.com/file/d/14pXHli_EhTu1UybPilrC91QhoUdVCdvN/view" }
+  languages:
+    - { name: "Arabic", letters: "ع", level: "Native" }
+    - { name: "English", letters: "Aa", level: "B2, verified by the British Council" }
+
+# The radio beside the first milestone. Shows only while radio is true.
+radio:
+  hint: "There is a signal in here. Turn the dial slowly."
+  found: "Find the signal in the noise. That was the degree."
+  dial: "Radio dial"        # this and the next lines are for screen readers
+  noise: "only noise"
+  weak: "a weak wave, not the right one"
+  mostly: "mostly noise"
+  almost: "almost clear"
+  clear: "clear"
+
+# "You against the model", on the page of the no-show project. Shows only while beatTheModel is true. Words in {} are filled in by the game.
+game:
+  invite: "Can you beat the model?"   # the small link in the card of the project on the first page
+  title: "You against the model"
+  lead: "Five rounds. Two real appointments each time, and one of them was missed."
+  you: "You"
+  model: "Model"
+  round: "Round {n} of 5"
+  end: "The end"
+  question: "Which one was missed?"
+  facts: { age: "Age", days: "Days of waiting", before: "Missed before", reminder: "Reminder sent", score: "Model says" }
+  "yes": "Yes"
+  "no": "No"
+  pick: "You pick {x}."
+  same: "The model picks {x} too: {p} risk against {q}."
+  other: "The model picks {x}: {p} risk against {q}."
+  missed: { word: "Missed", line: "{x} was missed." }
+  came: "Came"
+  both: "You and the model were right."
+  onlyYou: "You were right, the model was not."
+  onlyModel: "The model was right, you were not."
+  nobody: "You and the model were wrong."
+  next: "Next"
+  last: "See the result"
+  score: "You {you}, model {model}"
+  truth: "In these 40 pairs the model is right in 28. Over all possible pairs of the test period, it is right about 6 times in 10."
+  again: "Play again"
+  note: "Real appointments from Brazil, June 2016. The model had never seen them, and it does not know who got a reminder."
+  credit: "Data: \"Medical Appointment No Shows\" by Joni Hoppen, Kaggle, CC BY-NC-SA 4.0."
+
+analysis:
+  title: "Data analysis projects"
+
+# "Draw your guess" on the page of the sales project. {n} is a number, {months} the names of the months.
+guess:
+  title: "Draw the rest of 2017"
+  text: "These are the real sales of the first four months. How do you think the year went on?"
+  hint: "Draw the rest of the year"
+  keys: "Left and right choose a month, up and down move it."
+  axis: "Sales per month in US dollars. The axis starts at 18 million."
+  real: "Real sales"
+  yours: "Your line"
+  empty: "not drawn yet"
+  left: "Months to go: {n}"
+  ready: "You can still change your line."
+  show: "Show the real year"
+  again: "Try again"
+  off: "{n} million dollars off"
+  offText: "That is the average gap per month between your line and the real one."
+  direction: "Up or down was right in {n} of 8 months: {months}."
+  directionNone: "Up or down was right in none of the 8 months."
+  simple: "Repeating the average of the first four months would be {n} million off."
+
+# The hidden game with the five missing points. {n} is the number of points that are found.
+# The page /dot/. "do" is the name in the code and stays. A thing whose idea is switched off is not listed.
+showroom:
+  link: "All of Dot"
+  title: "Everything Dot does"
+  text: "Pick one, or go through them with the arrow keys. It tells you how to find each one on the site, so there are spoilers."
+  start: "Where to begin"
+  back: "Back"
+  next: "Next"
+  groups:
+    - title: "What he turns into"
+      list:
+        - { do: pie, name: "Pizza", how: "Hold Dot down for two seconds and he becomes something else. The pizza tosses itself. It is also a pie chart." }
+        - { do: cup, name: "Coffee", how: "Hold Dot down until he changes. Pull the cup a little and the coffee spills." }
+        - { do: pharaoh, name: "Pharaoh", how: "Hold Dot down until he changes. Pull him a little: he dances, and a cat comes to watch." }
+        - { do: planet, name: "Planet", how: "Hold Dot down until he changes. Pull him a little and his ring swings." }
+        - { do: disco, name: "Disco ball", how: "Hold Dot down until he changes. Pull him a little, or wait: the lights go on." }
+        - { do: football, name: "Football", how: "Hold Dot down until he changes. With a mouse you can throw him. If nobody comes near, he throws himself. A small number ten puts him back in the goal." }
+        - { do: duck, name: "Rubber duck", how: "The secret one. Complete Dot first, by finding his five points or with the button in the menu. Then hold him down." }
+    - title: "When you touch him"
+      list:
+        - { do: glasses, name: "Glasses up", how: "Bring the pointer near him." }
+        - { do: jump, name: "Jump", how: "Click him." }
+        - { do: high, name: "High jump", how: "Click him again while he is in the air. Every click sends him higher." }
+        - { do: fall, name: "Hard landing", how: "Keep clicking until he is far above the page, then let him fall." }
+        - { do: talk, name: "Talking", how: "He speaks when you reach a new place. The sound button is in the header." }
+    - title: "When you leave him alone"
+      list:
+        - { do: book, name: "Reading", how: "Touch nothing for about forty seconds." }
+        - { do: laptop, name: "Writing code", how: "Touch nothing for a little less than two minutes. The code is in his glasses." }
+        - { do: sleep, name: "Sleeping", how: "Touch nothing for about three minutes. The first movement wakes him." }
+    - title: "The hidden game"
+      list:
+        - { do: morse, name: "Morse code", how: "While he sits in Learning his glasses blink six letters: S I G N A L. Open the Morse table there and press them. It is one of his five missing points." }
+        - { do: apart, name: "In pieces", how: "Dot is 1,500 small dots. This is how they come together when he arrives." }
+        - { do: portrait, name: "Portrait", how: "Find all five points yourself and every dot flies into one picture. After that Dot wears a small golden flower." }
+
+points:
+  whatsapp: "Hi Mohamed, I found all 5 points."
+  button: "Tell Mohamed"
+  close: "Close"
+  bug: "Catch the ladybug"
+  outlier: "One point sits far from the others. Move it with the arrow keys."
+  morse: "Morse code"
+  morseText: "Press the letters you can read."
+  count: "{n} of 5 points found."
+  again: "Start again"
+  fill: "Complete Dot"            # in the menu, for who does not want to play
+  empty: "Take 5 points out"       # the same button when he is complete
+
+# "See your visit as data", at the end of the first page. Nothing about a visitor is sent or stored. Only the time the visit began and the points of the game are kept, in the browser itself.
+visit:
+  button: "See your visit as data"
+  title: "Your visit, in dots"
+  privacy: "This stays in your browser. Nothing was sent."
+  short: "A short visit. Dot worked with what he had."   # only under 15 seconds
+  picture: "Your path through the page, drawn with dots. The rows are the parts of the site, from top to bottom."
+  start: "Start"
+  now: "Now"
+  stop: "Longer stop"
+  time: "On this site"
+  stay: "Longest stay"
+  looked: "Most looked at"
+  joke: "And one number Dot made up:"
+  jokes:
+    - "Chance that you like dots: 100%. Sample size: you."
+    - "People who had exactly this visit: 1. Margin of error: 0."
+    - "Outliers in this picture: 1. He wears sunglasses."
+    - "Effect of your scrolling on the weather: none. More data needed."
+    - "Your next move is up, down, left or right. Accuracy: 100%."
+    - "Coffee used to draw this: 0 cups. Coffee requested: 3."
+  save: "Save the picture"
+  close: "Close"
+  places: { top: "Start", work: "Projects", pages: "Project pages", belief: "Belief", reel: "Reel", at-work: "At work", tools: "Tools", results: "Numbers", learning: "Learning", data-analysis: "Data analysis", contact: "Contact" }   # the rows of the picture, keep them short
+
+# The page as raw data: hold D, or the button in the menu.
+dataView:
+  button: "Page as data"
+  key: "or hold D"
+  back: "Back to the page"
+  on: "The page is shown as raw data. Press Escape to go back."   # for screen readers
+  off: "The page is back."
+
+contact:
+  title: "Have a role or a project in mind?"
+  text: "Tell me what you are building and where data or AI could help."
+
+footer:
+  left: "© 2026 Mohamed Ali"
+  right: "Built with Claude Code"

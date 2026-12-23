@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Dot from '../components/Dot.astro';
+import DotPicture from '../components/DotPicture.astro';
+import Header from '../components/Header.astro';
+---
+<Base title="Page not found | Mohamed Ali" description="This page does not exist.">
+  <Header />
+  <main id="main" class="wrap">
+    <h1 class="sr">Page not found</h1>
+    <DotPicture name="404" class="big" />
+    <Dot line="404-1" pose="right" eager />
+    <p class="actions"><a class="button primary" href="/#top">Home</a><a class="button" href="/#work">See the work</a></p>
+  </main>
+</Base>
+
+<style>
+  main { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: var(--s7); padding-block: 6rem var(--s7); }
+  .big { width: min(100%, 38rem, 78svh); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+</style>

@@ -1,0 +1,6 @@
+---
+import { sections } from '../lib/content';
+const { id } = Astro.props as { id: string };
+const section = sections.find((s) => s.id === id)!;
+---
+<h2 class="section-title"><span>{section.number}</span> {section.title}</h2>

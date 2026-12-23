@@ -1,0 +1,16 @@
+---
+// The clear buttons at the top and the bottom of a project page.
+import Out from './Out.astro';
+import { isPrivate, linksOf, type Project } from '../lib/content';
+const { project } = Astro.props as { project: Project };
+---
+<p class="big">
+  {linksOf(project).map(({ href, long }, i) => <Out href={href} class={i === 0 ? 'button primary' : 'button'}>{long}</Out>)}
+  {isPrivate(project) && <span class="muted"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10v7.5H5zM7 9V6.5a3 3 0 0 1 6 0V9" /></svg>Private project</span>}
+</p>
+
+<style>
+  .big { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  span { display: inline-flex; align-items: center; gap: var(--s2); min-height: 3rem; }
+  svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+</style>

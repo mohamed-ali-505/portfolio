@@ -1,0 +1,57 @@
+---
+// Dot's empty place in a section, with his line. A still picture sits here until the live Dot flies in.
+import { Image } from 'astro:assets';
+import type { DotLine } from '../content.config';
+import { allLines } from '../lib/content';
+import front from '../assets/dot-front.webp';
+import left from '../assets/dot-left.webp';
+import right from '../assets/dot-right.webp';
+import smile from '../assets/dot-smile.webp';
+
+interface Props { line: DotLine | (string & {}); look?: string; pose?: 'front' | 'left' | 'right' | 'smile'; class?: string; eager?: boolean; also?: string[]; away?: boolean }
+const { line, look, pose = 'right', class: extra, eager = false, also = [], away } = Astro.props; // away: he does not come by himself, see dotSays() in util.ts
+// Every line he can say in this place keeps its room, so the longest one already fits and nothing moves when he speaks.
+const lines = [line, ...also, 'near-1', 'near-2', 'click-1', 'click-2', 'back-1', 'cv-1'].filter(Boolean);
+const poses = { front, left, right, smile };
+---
+<div class:list={['dot-seat', extra]} data-dot={line} data-look={look} data-away={away ? '' : undefined}>
+  <Image src={poses[pose]} alt="" width={320} loading={eager ? 'eager' : 'lazy'} class="dot-place" />
+  <div class="say"><p>{allLines[line]}</p>{lines.map((id) => <i aria-hidden="true" data-room={allLines[id]}></i>)}</div>
+  <slot />
+</div>
+
+<style is:global>
+  .dot-seat { display: flex; align-items: center; justify-content: center; gap: var(--s4); --dot-size: 7rem; }
+  .dot-place { width: var(--dot-size); flex: none; }
+  /* His words: a fixed size and a fixed start next to him, for every line. */
+  .say { flex: 0 1 16rem; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); line-height: 1.45; text-align: left; text-wrap: balance; }
+  .say > * { grid-area: 1 / 1; align-self: start; }
+  .say i { visibility: hidden; font-style: normal; }
+  .say i::before { content: attr(data-room); }
+  .dot-seat p span, .birth p span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+  /* His words are above his picture, and step aside while he flies past or the header slides over them. */
+  .dot-seat p, .birth p { position: relative; z-index: 16; }
+  .dot-seat p.behind { opacity: 0 !important; transition: none !important; }
+
+  .dot-canvas { position: absolute; z-index: 15; top: 0; left: 0; transform-origin: 0 0; cursor: pointer; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; transition: opacity 200ms; }
+  .dot-canvas:focus-visible { border-radius: var(--r-lg); }
+  .dot-canvas.flying { pointer-events: none; }
+  .dot-canvas.carried { pointer-events: none; }
+  html.carrying, html.carrying * { cursor: grabbing !important; }
+  html.dot-high body { overflow-x: clip; } /* his picture is larger for a moment: no sideways scroll */
+  main ~ .dot-canvas.flying { z-index: -1; } /* he flies behind the words and pictures of the page */
+  html.intro .dot-canvas { z-index: 31; }
+  /* Opening a project: the browser moves him from his seat on the old page to the first seat of the new one. */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  html.dot-live .dot-canvas, html:not(.dot-live) .hero-dot .dot-place, html:not(.dot-live) .project .top .dot-place { view-transition-name: dot; }
+  ::view-transition { pointer-events: none; } /* the page can be used while he travels */
+  :root { view-transition-name: none; } /* only he travels: the new page stands there at once */
+  ::view-transition-group(dot) { animation-duration: 700ms; animation-timing-function: cubic-bezier(.45, 0, .2, 1); z-index: 1; }
+  html.dot-live .dot-seat .dot-place, html.intro .hero-dot .dot-place { visibility: hidden; }
+  /* Words he has not said yet. Without the live Dot every line simply stands there. */
+  html.js:not(.no-dot) .dot-seat p:not(.said) { opacity: 0 !important; }
+  /* A place he has left does not go on talking without him. */
+  .mate, #reel .pill { transition: opacity 260ms; } /* not the words: main.ts fades them under the header, frame by frame */
+  html.dot-live main .dot-seat:not([data-here]) p { opacity: 0 !important; }
+  html.dot-live .mate:not([data-here]), html.dot-live #reel .pill:not(:has([data-here])) { opacity: 0; }
+</style>

@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/archivo/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/global.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+
+import Missing from '../components/Missing.astro';
+import { allLines, build, site } from '../lib/content';
+
+interface Props { title: string; description: string; intro?: boolean }
+const { title, description, intro = false } = Astro.props;
+const ideas = Object.entries(site.ideas).filter(([, on]) => on).map(([name]) => name).join(' ') || undefined; // read by idea() in util.ts
+---
+<!doctype html>
+<html lang="en" data-ideas={ideas} data-build={build}>
+  <head>
+    <!--
+             . : ' ' : .
+          .' . . . . . . '.
+        _: .-------..-------. :_
+         :( ####### )( ####### ):
+         : '-------''-------' :
+          '. .  . \___/ .  . .'
+             ' : . . . : '
+
+      Hello. I am Dot: 1,500 instanced spheres and one opinion.
+      You read the source, so you may like the terminal at the end of the home page.
+    -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/social.png', Astro.site ?? Astro.url)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.hero.name}, ${site.hero.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FBF8F4" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <script is:inline define:vars={{ intro }}>
+      // Before the first paint: decide if this visit starts with the terminal. It comes once in a visit. ?intro (in the menu) shows it at once.
+      // A visit is over after half an hour: the next refresh begins again from nothing, with the intro and with the game of the five points. Walking through the site never ends it.
+      const root = document.documentElement;
+      root.classList.add('js');
+      try {
+        const how = performance.getEntriesByType('navigation')[0]?.type, reloaded = how === 'reload'; // a link to a section goes to that section
+        const began = Number(localStorage.getItem('began')), walking = !reloaded && (how === 'back_forward' || document.referrer.startsWith(location.origin)), over = !!began && !walking && Date.now() - began > 30 * 60_000;
+        if (over) { const company = sessionStorage.getItem('company'); sessionStorage.clear(); if (company) sessionStorage.setItem('company', company); localStorage.removeItem('points'); }
+        if (over || !began) localStorage.setItem('began', String(Date.now()));
+        const again = new URLSearchParams(location.search).has('intro'), seen = !!sessionStorage.getItem('intro');
+        if (intro && (again || (!seen && (!location.hash || (over && reloaded)))) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('intro');
+          // If the scripts never arrive, show the page anyway.
+          setTimeout(() => { if (!root.classList.contains('intro-on')) root.classList.remove('intro'); }, 6000);
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+    {site.ideas.missingPoints && <Missing />}
+    <script type="application/json" id="dot-lines" set:html={JSON.stringify(allLines).replaceAll('<', '\\u003c')} />
+    {site.ideas.companyLink && <script is:inline type="application/json" id="company-words" set:html={JSON.stringify(site.company).replaceAll('<', '\\u003c')} />}
+    <script>import '../client/main';</script>
+  </body>
+</html>

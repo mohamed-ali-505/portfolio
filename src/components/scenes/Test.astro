@@ -1,0 +1,27 @@
+---
+// A bug is found, reported, fixed and tested again.
+const steps = ['Fill the form', 'Press Save', 'Nothing is saved'];
+---
+<svg viewBox="0 0 640 420" class="scene" aria-hidden="true">
+  <g data-n="app"><rect data-solid="3" class="card" x="14" y="30" width="330" height="360" rx="20" />
+    <text x="40" y="78" class="big">New order</text>
+    {[0, 1, 2].map((i) => <><rect x="40" y={106 + i * 58} width="60" height="8" rx="4" class="faint" /><rect data-solid="0" x="40" y={122 + i * 58} width="278" height="32" rx="9" class="soft" /><rect data-n={`field${i}`} x="54" y={134 + i * 58} width={[150, 96, 186][i]} height="9" rx="4.5" fill="#231a16" /></>)}
+  </g>
+  <g data-n="save"><rect data-n="saveback" data-solid="1" x="40" y="310" width="278" height="52" rx="26" class="c1" /><text data-n="savetext" x="179" y="342" class="mid bold">Saved</text></g>
+  <g data-n="report">
+    <rect data-solid="3" class="card" x="372" y="52" width="254" height="316" rx="20" />
+    <text x="396" y="98" class="big">Bug report</text>
+    {steps.map((step, i) => <g data-n={`step${i}`}><circle cx="408" cy={136 + i * 44} r="13" class="peach" /><text x="408" y={142 + i * 44} class="mid small">{i + 1}</text><text x="432" y={142 + i * 44}>{step}</text></g>)}
+    <path d="M396 262h206" stroke="#e9e0d8" stroke-width="2" />
+    {['Open', 'Fixed', 'Retested'].map((state, i) => <g data-n={`state${i}`} opacity={i === 2 ? 1 : 0}><rect x="396" y="290" width={[86, 88, 142][i]} height="44" rx="22" class={['alarm', 'peach', 'ink'][i]} /><text x={[439, 440, 482][i]} y="318" class="mid bold" fill={['#fff', '#8a3320', '#fff1dc'][i]}>{state}</text>{i === 2 && <path d="m415 312 6 6 11-12" fill="none" stroke="#ffb083" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />}</g>)}
+  </g>
+  <g data-n="burst">{Array.from({ length: 22 }, (_, i) => <circle data-spark cx="262" cy="292" r={3 + (i % 3)} class={`c${i % 3}`} opacity="0" />)}</g>
+  <g data-n="bug" opacity="0">
+    {[-1, 1].flatMap((s) => [-12, 0, 12].map((y) => <path data-leg={s} d={`M262 ${292 + y}q${s * 14} ${y * 0.5 - 6} ${s * 24} ${y * 0.9 + 4}`} fill="none" stroke="#231a16" stroke-width="3.4" stroke-linecap="round" />))}
+    <path d="M255 272q-4-12-12-14M269 272q4-12 12-14" fill="none" stroke="#231a16" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="262" cy="294" rx="16" ry="21" fill="#b8432a" /><path d="M262 278v36" stroke="#17120f" stroke-width="2.5" /><circle cx="262" cy="274" r="9.5" class="ink" />
+    {[[255, 288], [269, 288], [256, 301], [268, 301]].map(([x, y]) => <circle cx={x} cy={y} r="3" class="ink" />)}
+  </g>
+  <g data-n="glass" opacity="0"><circle cx="262" cy="290" r="44" fill="#ffb083" fill-opacity="0.16" stroke="#231a16" stroke-width="7" /><path d="m294 322 30 30" stroke="#231a16" stroke-width="12" stroke-linecap="round" /></g>
+  <g data-n="cursor" opacity="0"><path d="M200 334l0 26 7-6 5 12 6-3-5-11 9-1z" class="ink" stroke="#fff" stroke-width="2" stroke-linejoin="round" /></g>
+</svg>

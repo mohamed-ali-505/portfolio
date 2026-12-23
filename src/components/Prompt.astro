@@ -1,0 +1,55 @@
+---
+// A small terminal at the end of the home page. The answers stand here, src/client/points/terminal.ts shows them.
+import { links, pageOf, projects, site } from '../lib/content';
+import Out from './Out.astro';
+---
+<div class="prompt wrap needs-js">
+  <div class="log" role="log" aria-label="Terminal output" tabindex="-1"></div>
+  <form autocomplete="off">
+    <label for="command"><span aria-hidden="true">$</span><span class="sr">Command. Type help for a list.</span></label>
+    <input id="command" name="command" type="text" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="help" />
+  </form>
+  <p class="count" hidden><span></span> <button type="button">{site.points.again}</button></p>
+
+  <template data-answer="help"><p>projects, cv, contact, play, hint, clear, hire mohamed</p></template>
+  <template data-answer="projects"><ul>{projects.map((p) => <li><a href={pageOf(p)}>{p.data.title}</a></li>)}</ul></template>
+  <template data-answer="cv"><p><a href={links.cv} download="Mohamed-Ali-CV.pdf">Mohamed-Ali-CV.pdf</a></p></template>
+  <template data-answer="contact"><p><a href={links.email}>{site.links.email}</a></p><p><Out href={links.whatsapp}>WhatsApp</Out> <Out href={links.linkedin}>LinkedIn</Out> <Out href={links.github}>GitHub</Out></p></template>
+  <template data-answer="play"><ul><li>Hold Dot down for two seconds.</li>{site.ideas.beatTheModel && projects.some((p) => p.id === 'no-show-prediction') && <li><a href="/projects/no-show-prediction/#game">{site.game.title}</a></li>}<li>Five data points are missing. Type hint.</li></ul></template>
+  <template data-answer="hire mohamed"><p>Permission denied. You need more rights for a decision this good.</p></template>
+  <template data-answer="sudo hire mohamed"><p>Access granted. <Out href={links.whatsapp}>Send him a message</Out></p></template>
+  <template data-answer="signal"><p>Signal received.</p></template>
+  <template data-answer="signal again"><p>Received already. Loud and clear.</p></template>
+  <template data-answer="ls"><p>coffee.log  ideas/  final_model_v7_really_final.pkl</p></template>
+  <template data-answer="sudo"><p>Nice try.</p></template>
+  <template data-answer="exit"><p>There is no exit. There is a contact section.</p></template>
+  <template data-answer="complete"><p>Nothing is missing any more.</p></template>
+  <template data-unknown><p>Not found. Not even in the outliers.</p></template>
+  <template data-unknown><p>I don't know that one. Try help.</p></template>
+  <template data-unknown><p>Zero rows returned.</p></template>
+</div>
+
+<style>
+  .prompt { padding-bottom: var(--s6); font: 400 1rem / 1.6 var(--mono); }
+  .prompt > * { max-width: 32rem; margin-inline: auto; }
+  .log { max-height: 16rem; overflow-y: auto; font-size: var(--label); }
+  .log:not(:empty) { margin-bottom: var(--s3); }
+  .log :global(.asked) { margin-top: var(--s3); color: var(--text-muted); }
+  .log :global(a) { display: inline-block; padding-block: 0.15rem; margin-right: var(--s3); color: var(--accent); }
+  form { display: flex; align-items: center; gap: var(--s3); border-bottom: 1px solid var(--line); }
+  form:focus-within { border-color: var(--dot); }
+  label { color: var(--accent); }
+  input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0; border: 0; border-radius: 0; outline: 0; background: none; color: var(--text); font: inherit; }
+  input::placeholder { color: var(--control); }
+  .count { margin-top: var(--s3); font-size: var(--label); color: var(--text-muted); }
+  .count button { min-height: 2.75rem; padding: 0 var(--s2); border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.3em; }
+  .count button:hover { color: var(--accent); }
+</style>
+
+<script>
+  import { onPage } from '../client/util';
+  onPage(() => { // its code comes when somebody is about to type
+    const box = document.querySelector<HTMLElement>('.prompt');
+    box?.addEventListener('focusin', () => import('../client/points/terminal').then((m) => m.startTerminal(box)), { once: true });
+  });
+</script>

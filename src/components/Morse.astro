@@ -1,0 +1,29 @@
+---
+// A small Morse table. Its letters are keys: who reads the sunglasses of Dot can press what they say. See src/client/points/morse.ts.
+import { site } from '../lib/content';
+const code: [string, string][] = Object.entries({ A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' });
+---
+<details class="morse needs-js">
+  <summary>{site.points.morse}</summary>
+  <p class="small muted">{site.points.morseText}</p>
+  <p class="read" aria-live="polite"></p>
+  <div class="keys">
+    {code.map(([letter, signs]) => <button type="button" data-letter={letter} aria-label={letter}><kbd>{letter}</kbd><span aria-hidden="true">{[...signs].map((s) => <i class:list={{ dash: s === '-' }}></i>)}</span></button>)}
+  </div>
+  <p class="sr">Dot's sunglasses blink again and again: {[...'SIGNAL'].map((l) => [...code.find(([x]) => x === l)![1]].map((s) => (s === '.' ? 'short' : 'long')).join(' ')).join(', ')}.</p>
+</details>
+
+<style>
+  .morse { width: 100%; max-width: 26rem; font-size: var(--label); }
+  summary { width: fit-content; min-height: 2.75rem; display: flex; align-items: center; color: var(--text-muted); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.3em; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  .read { min-height: 1.6em; font-family: var(--mono); letter-spacing: 0.4em; color: var(--accent); }
+  .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr)); gap: 0.15rem; margin-top: var(--s2); }
+  button { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.5rem; border: 0; border-radius: var(--r-sm, 0.5rem); background: none; font: 500 var(--label) var(--mono); color: var(--text); }
+  button:hover { background: var(--surface); }
+  kbd { font: inherit; }
+  button span { display: flex; align-items: center; gap: 3px; }
+  i { width: 5px; height: 5px; border-radius: 3px; background: var(--dot); }
+  i.dash { width: 13px; }
+</style>

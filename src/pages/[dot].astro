@@ -1,0 +1,53 @@
+---
+// /dot/: everything Dot does, one button for each. The words are in content/site.yaml under "showroom", the script is client/showroom.ts.
+import Base from '../layouts/Base.astro';
+import Dot from '../components/Dot.astro';
+import Header from '../components/Header.astro';
+import { site } from '../lib/content';
+
+export const getStaticPaths = () => (site.ideas.showroom ? [{ params: { dot: 'dot' } }] : []); // switched off there is no page
+const show = site.showroom, needs: Record<string, keyof typeof site.ideas> = { duck: 'shapes', pie: 'shapes', cup: 'shapes', pharaoh: 'shapes', planet: 'shapes', disco: 'shapes', football: 'shapes', fall: 'playWithDot', book: 'pastimes', laptop: 'pastimes', sleep: 'sleep', morse: 'missingPoints', portrait: 'missingPoints' };
+const groups = show.groups.map((g) => ({ ...g, list: g.list.filter((x) => !needs[x.do] || site.ideas[needs[x.do]!]) })).filter((g) => g.list.length);
+---
+<Base title={`${show.title} | Mohamed Ali`} description={show.text}>
+  <Header />
+  <main id="main" class="wrap" data-showroom>
+    <h1>{show.title}</h1>
+    <div class="stage">
+      <Dot line="show-1" pose="front" eager />
+      <div class="about" aria-live="polite"><h2 data-name>{show.start}</h2><p data-how>{show.text}</p></div>
+      <p class="steps needs-js"><button type="button" class="button" data-step="-1">{show.back}</button><span data-count></span><button type="button" class="button primary" data-step="1">{show.next}</button></p>
+    </div>
+    <div class="list">
+      {groups.map((g) => <section><h2>{g.title}</h2><ul>{g.list.map((x) => <li><button type="button" data-do={x.do} data-how={x.how} aria-pressed="false">{x.name}</button><p class="plain">{x.how}</p></li>)}</ul></section>)}
+    </div>
+  </main>
+</Base>
+
+<style>
+  main { padding-block: 7rem var(--s8); display: grid; gap: var(--s6) var(--s8); }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; }
+  .stage { position: sticky; top: 4.5rem; z-index: 2; display: grid; gap: var(--s3); padding-block: var(--s3) var(--s4); background: var(--bg); }
+  .stage :global(.dot-seat) { --dot-size: 9rem; justify-content: start; }
+  /* On a phone the stage stays above the buttons and has a ground of its own: the ball and the goal must be in front of it. */
+  @media (max-width: 59.99rem) { :global(.goal) { z-index: 14 !important; } :global(main ~ .dot-canvas.flying) { z-index: 15 !important; } }
+  .about { min-height: 6.6rem; }
+  .about h2 { font-size: 1.25rem; font-weight: 500; }
+  .about p { color: var(--text-muted); max-width: 34rem; }
+  .steps { display: flex; align-items: center; gap: var(--s3); }
+  .steps span { min-width: 5ch; text-align: center; font: 400 var(--label) var(--mono); color: var(--text-muted); }
+  .list { display: grid; gap: var(--s6); align-content: start; }
+  .list h2 { margin-bottom: var(--s3); font: 400 var(--label) var(--mono); color: var(--text-muted); }
+  .list ul { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .list button { min-height: 2.75rem; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: 99px; background: none; }
+  .list button:hover { border-color: var(--text); }
+  .list button[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  :global(html.js:not(.no-dot)) .plain { display: none; } /* without the live Dot every explanation simply stands there */
+  :global(html.no-dot) .list li, :global(html:not(.js)) .list li { flex-basis: 100%; }
+  @media (min-width: 60rem) {
+    main { grid-template-columns: 1.1fr 1fr; align-items: start; }
+    h1 { grid-column: 1 / -1; }
+    .stage { top: 6rem; gap: var(--s5); background: none; }
+    .stage :global(.dot-seat) { --dot-size: 19rem; }
+  }
+</style>

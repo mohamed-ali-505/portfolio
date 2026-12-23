@@ -1,0 +1,28 @@
+---
+// A web app assembles itself, from the database to the interface. Drawn finished; src/client/scenes.ts moves it.
+const rows = [['Mona', 190, 'Booked'], ['Karim', 150, 'Booked'], ['Salma', 210, 'New']] as const;
+---
+<svg viewBox="0 0 640 420" class="scene" aria-hidden="true">
+  <rect data-n="window" data-solid="3" class="card" x="150" y="14" width="476" height="392" rx="20" />
+  <g data-n="bar"><circle cx="174" cy="38" r="5" class="c2" /><circle cx="190" cy="38" r="5" class="c1" /><circle cx="206" cy="38" r="5" class="c0" /><rect x="240" y="27" width="250" height="22" rx="11" class="soft" /></g>
+  <g data-n="side"><rect data-solid="2" x="164" y="64" width="96" height="328" rx="12" class="ink" /><circle cx="186" cy="90" r="9" class="c0" /><rect x="204" y="85" width="40" height="9" rx="4.5" fill="#fff1dc" />
+    {[126, 152, 178, 204].map((y, i) => <rect x="180" y={y} width={[58, 46, 62, 40][i]} height="9" rx="4.5" fill={i === 1 ? '#ffb083' : '#6b5a4e'} />)}</g>
+  <text data-n="title" x="280" y="96" class="big">Bookings</text>
+  <g data-n="button"><rect data-solid="1" x="522" y="70" width="88" height="38" rx="19" class="c1" /><text x="566" y="95" class="mid bold" fill="#17120f">+ New</text></g>
+  {[0, 1, 2].map((i) => (
+    <g data-n={`stat${i}`}><rect data-solid="0" x={280 + i * 113} y="124" width="104" height="74" rx="12" class={i === 1 ? 'peach' : 'soft'} />
+      {i === 0 ? <text data-n="count" x="296" y="160" class="big">13</text> : <rect x={296 + i * 113} y="142" width={[0, 46, 34][i]} height="16" rx="8" fill={i === 1 ? '#b8432a' : '#231a16'} />}
+      <rect x={296 + i * 113} y="174" width={[52, 60, 48][i]} height="8" rx="4" class="faint" /></g>
+  ))}
+  {rows.map(([name, width, state], i) => (
+    <g data-n={`row${i}`}>
+      <rect x="280" y={212 + i * 60} width="330" height="50" rx="12" fill="#fff" stroke="#e9e0d8" />
+      <g data-n={`fill${i}`}><circle cx="306" cy={237 + i * 60} r="13" class={`c${i}`} /><text x="330" y={243 + i * 60}>{name}</text><rect x="392" y={232 + i * 60} width={width * 0.5} height="9" rx="4.5" class="faint" />
+        <rect x="526" y={223 + i * 60} width="72" height="28" rx="14" class={state === 'New' ? 'peach' : 'soft'} /><text x="562" y={242.5 + i * 60} class="mid small">{state}</text></g>
+    </g>
+  ))}
+  <g data-n="base"><path data-solid="2" d="M20 262v88c0 12 22 20 48 20s48-8 48-20v-88" class="ink" /><ellipse cx="68" cy="262" rx="48" ry="19" fill="#3a2d25" />
+    <path d="M20 292c0 12 22 20 48 20s48-8 48-20M20 322c0 12 22 20 48 20s48-8 48-20" fill="none" stroke="#6b5a4e" stroke-width="2.5" /></g>
+  {[0, 1, 2].map((i) => <g data-n={`chip${i}`} opacity="0"><rect x="48" y="250" width="40" height="20" rx="10" class={`c${i}`} /></g>)}
+  <g data-n="cursor" opacity="0"><path d="M566 92l0 26 7-6 5 12 6-3-5-11 9-1z" class="ink" stroke="#fff" stroke-width="2" stroke-linejoin="round" /></g>
+</svg>

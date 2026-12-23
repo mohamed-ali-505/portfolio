@@ -1,0 +1,29 @@
+---
+// A small cloud of points along a line, and one that sits far away from it. src/client/points/outlier.ts lets it be moved home.
+import { site } from '../lib/content';
+const wiggle = [2, -5, 4, -2, 6, -6, 1, 5, -4, 3, -3, 5, -1, -5, 4, 0, -3, 2];
+const at = (i: number) => ({ x: 12 + i * 17.4, y: 104 - i * 4.9 + wiggle[i]! });
+const home = 11;
+---
+<div class="outlier needs-js" data-home={`${at(home).x} ${at(home).y}`}>
+  <svg viewBox="0 0 320 130" aria-hidden="true">
+    {wiggle.map((_, i) => i !== home ? <circle cx={at(i).x} cy={at(i).y} r="4" class={`t${i % 3}`} /> : <circle cx={at(i).x} cy={at(i).y} r="4.6" class="gap" />)}
+  </svg>
+  <button type="button" aria-label={site.points.outlier}></button>
+  <span class="sr" role="status"></span>
+</div>
+
+<style>
+  .outlier { position: relative; width: min(22rem, 100%); margin: clamp(5rem, 14svh, 8rem) auto 0; }
+  svg { display: block; width: 100%; overflow: visible; }
+  .t0 { fill: var(--dot-light); } .t1 { fill: var(--dot); } .t2 { fill: var(--dot-dark); }
+  .gap { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 2.4; }
+  button { position: absolute; left: 22%; top: 8%; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; }
+  button::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--dot); animation: alone 3.6s ease-in-out infinite; }
+  button:active { cursor: grabbing; }
+  .found button { pointer-events: none; }
+  .found button::after { animation: none; }
+  .found .gap { stroke: none; }
+  @keyframes alone { 50% { scale: 1.35; } }
+  @media (prefers-reduced-motion: reduce) { button::after { animation: none; } }
+</style>

@@ -1,0 +1,2126 @@
+{
+ "404-1": {
+  "text": "Missing value. It happens to the best datasets.",
+  "at": [
+   0.07,
+   0.36,
+   1.53,
+   1.6,
+   1.9,
+   2.04,
+   2.16,
+   2.42
+  ],
+  "length": 3.05,
+  "mouth": "X0 A2 B10 G33 C40 F54 X75 B106 X129 B150 C156 A168 B179 F186 A206 C214 B229 C236 B250 C271 B278 X299"
+ },
+ "ask-best": {
+  "text": "The Arabic support agent, with 77 right actions out of 80. It knows when to ask a human for help, which I find very mature.",
+  "at": [
+   0.07,
+   0.16,
+   0.42,
+   0.78,
+   1.57,
+   1.7,
+   2.14,
+   2.65,
+   3.06,
+   3.24,
+   3.36,
+   4.1,
+   4.2,
+   4.44,
+   4.62,
+   4.74,
+   4.95,
+   5.09,
+   5.3,
+   5.5,
+   5.82,
+   5.96,
+   6.06,
+   6.36,
+   6.58
+  ],
+  "length": 7.24,
+  "mouth": "X0 B7 A27 B35 A56 E64 C84 B98 C126 F147 B161 C175 B189 C217 G224 B231 C252 B280 G329 C336 B343 X392 B409 C422 E429 F436 E476 C481 E497 F502 A520 B528 G535 C541 H562 A569 F580 B585 C597 G604 C618 B625 G639 C646 B653 A660 B668 F675 X709"
+ },
+ "ask-free": {
+  "text": "Yes, he is open to data and AI roles. I am not, somebody has to stay here and look round.",
+  "at": [
+   0.07,
+   0.91,
+   0.96,
+   1.1,
+   1.32,
+   1.48,
+   1.76,
+   2.02,
+   2.27,
+   3.28,
+   3.36,
+   3.48,
+   4.26,
+   4.51,
+   4.7,
+   4.82,
+   5.0,
+   5.2,
+   5.32,
+   5.52
+  ],
+  "length": 5.98,
+  "mouth": "X0 C6 B20 A111 C119 F134 C148 B162 C169 B218 C225 B232 E239 F253 B267 X281 C326 B330 C334 A341 C351 D355 B366 C387 X408 B425 A433 B441 C455 F462 B483 C490 B497 F525 B539 C560 E567 B574 X588"
+ },
+ "ask-why": {
+  "text": "He builds the model and the app around it. Then he tells you what did not work, which is oddly refreshing.",
+  "at": [
+   0.07,
+   0.12,
+   0.34,
+   0.48,
+   0.74,
+   0.94,
+   1.04,
+   1.25,
+   1.48,
+   2.23,
+   2.29,
+   2.4,
+   2.58,
+   2.7,
+   2.89,
+   3.0,
+   3.16,
+   3.92,
+   4.01,
+   4.12,
+   4.38
+  ],
+  "length": 5.06,
+  "mouth": "X0 A4 B12 A44 D52 B57 C61 H75 B82 C103 A110 E118 C138 E145 B152 X173 B220 C233 F247 B275 D303 B310 E324 C338 X352 F391 B396 D415 B422 G457 C464 B471 X499"
+ },
+ "ask-work": {
+  "text": "He builds web apps, breaks them, and automates the boring replies. 200 bugs written down so far, and I am not one of them.",
+  "at": [
+   0.07,
+   0.14,
+   0.36,
+   0.62,
+   1.18,
+   1.38,
+   1.9,
+   1.98,
+   2.46,
+   2.58,
+   2.84,
+   3.91,
+   4.16,
+   4.59,
+   4.82,
+   5.01,
+   5.26,
+   5.89,
+   5.96,
+   6.06,
+   6.18,
+   6.34,
+   6.54,
+   6.69
+  ],
+  "length": 6.96,
+  "mouth": "X0 A4 B12 F34 A48 C56 A71 B86 A111 B121 C147 A154 C165 E194 B208 A222 B230 A251 E259 B273 A294 H302 C317 B331 F379 B412 A426 C434 B451 C486 B507 E521 G528 D542 B556 X563 B586 C592 A611 D619 B625 F638 C645 B652 G659 B666 A673 X681"
+ },
+ "back-1": {
+  "text": "You came back. I wasn't worried. I was a bit worried.",
+  "at": [
+   0.07,
+   0.2,
+   0.38,
+   1.42,
+   1.5,
+   1.78,
+   2.53,
+   2.58,
+   2.8,
+   2.93,
+   3.04
+  ],
+  "length": 3.55,
+  "mouth": "X0 F7 C14 B27 A34 C42 B57 X78 C139 B145 F151 B158 F179 E186 B200 X235 B251 C256 F260 D267 B274 A281 B289 F308 E315 B329 X350"
+ },
+ "belief-1": {
+  "text": "He says that to everyone. He is right, which is annoying.",
+  "at": [
+   0.08,
+   0.16,
+   0.36,
+   0.62,
+   0.72,
+   1.61,
+   1.68,
+   1.82,
+   2.35,
+   2.46,
+   2.6
+  ],
+  "length": 3.13,
+  "mouth": "X0 B6 C21 B28 C42 F49 C70 G84 B91 F98 C105 X126 B156 C195 B202 F232 B238 C264 E278 B285 X306"
+ },
+ "book-1": {
+  "text": "Do not mind me. I am reading. No charts so far.",
+  "at": [
+   0.08,
+   0.16,
+   0.34,
+   0.6,
+   1.5,
+   1.6,
+   1.7,
+   2.45,
+   2.62,
+   2.94,
+   3.18
+  ],
+  "length": 3.54,
+  "mouth": "X0 F4 D16 B23 A37 C45 B52 A65 B73 C97 B118 C148 B153 C157 A164 B172 C213 F255 B262 D276 B283 F311 G318 D325 B339 X346"
+ },
+ "click-1": {
+  "text": "Wheee.",
+  "at": [
+   0.08
+  ],
+  "length": 0.55,
+  "mouth": "X0 F7 B14 X48"
+ },
+ "click-2": {
+  "text": "I felt that in all 1,500 dots.",
+  "at": [
+   0.08,
+   0.14,
+   0.33,
+   0.48,
+   0.6,
+   0.73,
+   1.32
+  ],
+  "length": 1.9,
+  "mouth": "X0 C5 B11 G16 B23 C51 E58 G79 B86 D142 B149 X184"
+ },
+ "click-3": {
+  "text": "Again? I am not a button. Fine. Again.",
+  "at": [
+   0.07,
+   1.16,
+   1.22,
+   1.36,
+   1.48,
+   1.61,
+   2.02,
+   2.38
+  ],
+  "length": 2.62,
+  "mouth": "X0 C5 X35 C78 B118 A125 C133 B138 C142 A149 C157 B167 C174 G195 C209 B216 C223 X258"
+ },
+ "copy-1": {
+  "text": "Copied. Please cite the source.",
+  "at": [
+   0.07,
+   0.4,
+   1.2,
+   1.55,
+   1.66
+  ],
+  "length": 2.13,
+  "mouth": "X0 D4 A15 B23 X49 A92 B104 C138 B145 E173 B194 X208"
+ },
+ "cv-1": {
+  "text": "Good choice. I proofread it.",
+  "at": [
+   0.07,
+   0.2,
+   1.29,
+   1.4,
+   1.84
+  ],
+  "length": 2.14,
+  "mouth": "X0 F4 B17 E38 B45 X80 C123 A131 F139 G162 B169 X204"
+ },
+ "data-1": {
+  "text": "This is how I see it all day.",
+  "at": [
+   0.07,
+   0.18,
+   0.3,
+   0.42,
+   0.56,
+   0.76,
+   0.88,
+   1.0
+  ],
+  "length": 1.45,
+  "mouth": "X0 B7 C27 E41 C48 B55 E83 B97 C104 B125 X132"
+ },
+ "data-2": {
+  "text": "The page without makeup. I prefer it.",
+  "at": [
+   0.07,
+   0.16,
+   0.4,
+   0.6,
+   1.65,
+   1.72,
+   1.94
+  ],
+  "length": 2.22,
+  "mouth": "X0 A1 C9 B31 F38 B45 C52 B59 A66 C74 A94 C123 A165 B177 G184 E191 B205 X219"
+ },
+ "edu-1": {
+  "text": "An engineer. That explains the spreadsheets.",
+  "at": [
+   0.07,
+   0.18,
+   0.46,
+   0.9,
+   1.28,
+   1.44
+  ],
+  "length": 2.12,
+  "mouth": "X0 C6 B27 C34 B41 A96 H104 B118 A146 B156 X207"
+ },
+ "end-1": {
+  "text": "End of the data. The next row could be yours.",
+  "at": [
+   0.07,
+   0.26,
+   0.36,
+   0.46,
+   1.08,
+   1.13,
+   1.32,
+   1.54,
+   1.7,
+   1.84
+  ],
+  "length": 2.37,
+  "mouth": "X0 C8 B15 G28 B35 C42 B77 C106 B127 E141 C155 A162 B170 C184 E191 B212 X226"
+ },
+ "fall-1": {
+  "text": "I saw the footer from up there. It is worth the scroll.",
+  "at": [
+   0.09,
+   0.16,
+   0.32,
+   0.44,
+   0.72,
+   0.9,
+   1.07,
+   1.61,
+   1.72,
+   1.84,
+   2.12,
+   2.22
+  ],
+  "length": 2.8,
+  "mouth": "X0 C6 B12 E24 B31 C38 G45 B52 E59 G73 A80 C87 A93 B103 C110 B116 X130 B161 F185 E192 B206 E227 F248 X269"
+ },
+ "found-1": {
+  "text": "One back, four to go. I feel less like an estimate.",
+  "at": [
+   0.07,
+   0.24,
+   0.8,
+   0.94,
+   1.04,
+   1.69,
+   1.76,
+   1.96,
+   2.16,
+   2.36,
+   2.46
+  ],
+  "length": 3.02,
+  "mouth": "X0 F8 C13 A18 C26 B39 G71 E87 F122 X129 B149 C164 B171 G178 B185 H192 C206 B213 C227 B248 A269 B277 X291"
+ },
+ "found-2": {
+  "text": "Two of five. That is almost a trend.",
+  "at": [
+   0.07,
+   0.24,
+   0.43,
+   0.88,
+   0.98,
+   1.1,
+   1.38,
+   1.54
+  ],
+  "length": 2.03,
+  "mouth": "X0 F3 C22 G29 D50 B64 G71 B85 E113 A120 E128 B133 C165 B179 X193"
+ },
+ "found-3": {
+  "text": "Three. We have a majority.",
+  "at": [
+   0.08,
+   1.01,
+   1.1,
+   1.26,
+   1.34
+  ],
+  "length": 2.05,
+  "mouth": "X0 B5 X45 F100 B104 C108 A129 C137 B144 E150 B164 X192"
+ },
+ "found-4": {
+  "text": "Four. The last one is always the hardest to clean.",
+  "at": [
+   0.17,
+   1.21,
+   1.28,
+   1.55,
+   1.7,
+   1.84,
+   2.06,
+   2.22,
+   2.42,
+   2.68
+  ],
+  "length": 3.15,
+  "mouth": "X0 G6 E21 X56 B119 C123 H127 C134 B148 E183 F197 B204 D218 B232 F246 B260 X302"
+ },
+ "found-5": {
+  "text": "Five of five. No missing values. Stand back.",
+  "at": [
+   0.1,
+   0.28,
+   0.42,
+   1.15,
+   1.26,
+   1.5,
+   2.18,
+   2.38
+  ],
+  "length": 2.76,
+  "mouth": "X0 G6 C13 B19 G33 D54 B61 G75 B82 C110 E117 A124 B132 G154 C161 F175 B203 C224 A238 C246 B262 X269"
+ },
+ "game-draw": {
+  "text": "A draw. People are hard to predict. Even for other people.",
+  "at": [
+   0.07,
+   0.16,
+   1.31,
+   1.48,
+   1.62,
+   1.82,
+   2.0,
+   2.81,
+   3.02,
+   3.22,
+   3.4
+  ],
+  "length": 3.92,
+  "mouth": "X0 B6 E12 B39 X53 A115 B125 A133 B141 H148 D154 F175 A189 B197 C251 B272 G293 B300 G307 C314 B328 A335 B343 A357 B367 X383"
+ },
+ "game-lose": {
+  "text": "The model wins. It trained on thousands of appointments. You trained on five.",
+  "at": [
+   0.07,
+   0.16,
+   0.36,
+   1.36,
+   1.47,
+   1.72,
+   1.92,
+   2.22,
+   2.46,
+   3.62,
+   3.7,
+   3.94,
+   4.13
+  ],
+  "length": 4.69,
+  "mouth": "X0 B3 A11 D19 B23 F41 B48 X90 B134 C159 B166 D173 C187 B194 C201 E208 B215 A243 E251 B266 A273 C281 B288 X323 F362 B370 C384 B391 D398 C412 G419 D433 B440 G447 X461"
+ },
+ "game-win": {
+  "text": "You beat the model. Please don't tell it. It trained for this.",
+  "at": [
+   0.07,
+   0.16,
+   0.36,
+   0.44,
+   0.86,
+   1.04,
+   1.28,
+   1.44,
+   2.08,
+   2.18,
+   2.46,
+   2.66
+  ],
+  "length": 3.02,
+  "mouth": "X0 F1 A8 B15 A41 D49 B54 A72 B80 E107 F114 B121 C128 H142 B149 X163 B208 C235 B242 G256 B263 X298"
+ },
+ "guess-far": {
+  "text": "Not quite. The year had other plans.",
+  "at": [
+   0.07,
+   0.24,
+   1.33,
+   1.42,
+   1.6,
+   1.76,
+   1.94
+  ],
+  "length": 2.54,
+  "mouth": "X0 D6 B13 F34 C41 B48 X69 B131 C160 B167 C174 B181 A188 H196 C213 B234 X248"
+ },
+ "guess-near": {
+  "text": "Very close. Have you been reading my spreadsheet?",
+  "at": [
+   0.08,
+   0.3,
+   1.46,
+   1.54,
+   1.6,
+   1.72,
+   1.88,
+   2.08
+  ],
+  "length": 2.71,
+  "mouth": "X0 G6 C14 B21 E28 F49 X77 C143 B148 A153 B161 A194 B202 A213 B223 X265"
+ },
+ "hero-1": {
+  "text": "Welcome. I'll be your guide. I accept tips in data.",
+  "at": [
+   0.07,
+   1.19,
+   1.3,
+   1.42,
+   1.54,
+   2.68,
+   2.74,
+   3.12,
+   3.54,
+   3.98
+  ],
+  "length": 4.48,
+  "mouth": "X0 C8 H15 B21 A35 X51 B118 A122 B130 F141 C148 B169 X190 C265 B270 A296 B304 A335 B349 X367 B387 C401 B408 C415 X436"
+ },
+ "hero-idle": {
+  "text": "You can scroll, you know. I'd do it for you, but I have no hands.",
+  "at": [
+   0.08,
+   0.17,
+   0.28,
+   0.76,
+   0.82,
+   1.47,
+   1.64,
+   1.72,
+   1.93,
+   2.04,
+   2.24,
+   2.31,
+   2.44,
+   2.56,
+   2.72
+  ],
+  "length": 3.31,
+  "mouth": "X0 B7 E36 F57 E85 F99 X113 B130 C140 F147 G182 E196 F203 A217 B226 C231 G250 C257 E264 C271 B306 X320"
+ },
+ "hero-team": {
+  "text": "Hello there. Good to see you. I dusted the data for you.",
+  "at": [
+   0.09,
+   0.28,
+   1.17,
+   1.28,
+   1.42,
+   1.62,
+   2.29,
+   2.38,
+   2.72,
+   2.84,
+   3.04,
+   3.28
+  ],
+  "length": 3.52,
+  "mouth": "X0 C5 E16 B30 C37 B44 X58 F106 B141 F169 X183 C226 B230 C234 B255 C283 G311 E318 F325 X346"
+ },
+ "hint-bug-1": {
+  "text": "Something escaped from the test. It has six legs and no ticket.",
+  "at": [
+   0.08,
+   0.38,
+   0.85,
+   1.04,
+   1.17,
+   1.96,
+   2.04,
+   2.18,
+   2.44,
+   2.8,
+   2.96,
+   3.12
+  ],
+  "length": 3.58,
+  "mouth": "X0 B5 C12 A18 B26 C57 A71 B79 A97 B105 C113 B134 X176 B194 C198 B209 H251 C258 B272 E300 B307 X349"
+ },
+ "hint-bug-2": {
+  "text": "A ladybug walks between the sections. Click it. For once, catching a bug is easy.",
+  "at": [
+   0.07,
+   0.14,
+   0.56,
+   0.92,
+   1.2,
+   1.36,
+   2.32,
+   2.5,
+   3.1,
+   3.16,
+   3.52,
+   3.74,
+   3.86,
+   4.01,
+   4.2
+  ],
+  "length": 4.52,
+  "mouth": "X0 C5 H10 C15 B22 A29 C37 B55 F62 E69 C83 A90 B99 F107 B114 C142 B149 X191 B221 G305 E310 F315 C322 B364 C371 A378 C386 B399 X448"
+ },
+ "hint-late-1": {
+  "text": "One chair on the no-show page is empty. He says he is on his way.",
+  "at": [
+   0.07,
+   0.26,
+   0.5,
+   0.68,
+   0.76,
+   1.12,
+   1.42,
+   1.58,
+   2.68,
+   2.74,
+   2.96,
+   3.08,
+   3.18,
+   3.32,
+   3.44
+  ],
+  "length": 3.87,
+  "mouth": "X0 F8 C15 B29 C36 B50 D57 B64 E78 F85 B92 A106 C114 B128 C156 A163 B171 X197 B266 C284 B291 D319 B326 F340 C354 B368 X375"
+ },
+ "hint-late-2": {
+  "text": "Stay at that calendar for fifteen seconds. A real waiting room takes longer.",
+  "at": [
+   0.08,
+   0.28,
+   0.44,
+   0.59,
+   0.9,
+   1.18,
+   1.48,
+   2.7,
+   2.76,
+   2.96,
+   3.24,
+   3.48,
+   3.74
+  ],
+  "length": 4.32,
+  "mouth": "X0 B6 C14 B28 C49 H77 B84 E91 G105 B112 G119 B126 C168 B189 X210 C266 B273 F300 C307 B314 F328 A342 B350 C355 B366 E380 X422"
+ },
+ "hint-outlier-1": {
+  "text": "One point does not fit in. I know the feeling.",
+  "at": [
+   0.07,
+   0.24,
+   0.48,
+   0.68,
+   0.84,
+   1.04,
+   1.61,
+   1.68,
+   1.84,
+   1.96
+  ],
+  "length": 2.54,
+  "mouth": "X0 F8 C13 A18 E26 B41 D69 B76 G90 B97 C159 B164 C168 E175 B182 C189 G196 B203 X238"
+ },
+ "hint-outlier-2": {
+  "text": "Under the dashboards one dot sits alone. Drag it home. It is too shy to ask.",
+  "at": [
+   0.07,
+   0.26,
+   0.42,
+   1.12,
+   1.26,
+   1.44,
+   1.7,
+   2.25,
+   2.44,
+   2.54,
+   3.51,
+   3.58,
+   3.72,
+   3.84,
+   4.05,
+   4.2
+  ],
+  "length": 4.71,
+  "mouth": "X0 C8 B17 C38 A59 E67 B88 F102 C109 B123 D130 B137 C172 E179 F200 B214 C228 B235 E249 F263 A270 X278 B349 F362 B383 F404 B418 X460"
+ },
+ "hint-signal-1": {
+  "text": "My sunglasses are not broken. They are talking.",
+  "at": [
+   0.07,
+   0.2,
+   0.6,
+   0.94,
+   1.1,
+   1.88,
+   1.96,
+   2.06
+  ],
+  "length": 2.64,
+  "mouth": "X0 A4 C12 B17 C28 H35 C56 B63 C91 B98 A105 E113 C131 X159 B187 E197 B225 X253"
+ },
+ "hint-signal-2": {
+  "text": "Open the Morse code next to the degree, then read my glasses. I speak slowly for you.",
+  "at": [
+   0.07,
+   0.3,
+   0.44,
+   0.7,
+   0.96,
+   1.2,
+   1.4,
+   1.5,
+   1.96,
+   2.18,
+   2.44,
+   2.62,
+   3.56,
+   3.62,
+   3.88,
+   4.24,
+   4.48
+  ],
+  "length": 4.88,
+  "mouth": "X0 E5 A13 B24 A40 E48 B59 E66 B87 C101 F115 B136 C199 B227 A248 C256 H261 C273 B287 C322 B357 A364 B372 E401 B415 G429 E443 F450 X471"
+ },
+ "hint-terminal-1": {
+  "text": "The end of the page still takes commands. I don't.",
+  "at": [
+   0.08,
+   0.16,
+   0.3,
+   0.42,
+   0.5,
+   0.82,
+   1.1,
+   1.4,
+   2.09,
+   2.18
+  ],
+  "length": 2.54,
+  "mouth": "X0 B6 C15 B22 G36 A43 C51 B68 C117 B131 A152 C160 B176 C207 B214 E220 F227 B234 X248"
+ },
+ "hint-terminal-2": {
+  "text": "Go to the terminal in the footer and type signal. It is a very short exam.",
+  "at": [
+   0.07,
+   0.18,
+   0.34,
+   0.46,
+   0.78,
+   1.02,
+   1.1,
+   1.42,
+   1.58,
+   1.8,
+   2.94,
+   3.02,
+   3.14,
+   3.26,
+   3.44,
+   3.72
+  ],
+  "length": 4.37,
+  "mouth": "X0 E4 F17 B31 E45 A59 C67 B85 G106 B120 E127 C141 B148 C162 A169 B177 C202 H223 B230 X251 B292 G323 C330 B337 E358 B365 C393 A407 X421"
+ },
+ "idle-2": {
+  "text": "Hold me down for a moment. I turn into things. Nobody documented it.",
+  "at": [
+   0.08,
+   0.22,
+   0.38,
+   0.52,
+   0.72,
+   0.84,
+   1.98,
+   2.06,
+   2.24,
+   2.42,
+   3.14,
+   3.4,
+   3.92
+  ],
+  "length": 4.31,
+  "mouth": "X0 E6 B14 A21 B29 C36 E49 G56 B70 A77 E84 A90 B98 X116 C194 B199 E203 B217 F231 B245 C287 A322 B331 D342 F356 A370 C378 B383 X422"
+ },
+ "idle-3": {
+  "text": "Still here? Good. You are my longest time series today.",
+  "at": [
+   0.07,
+   0.26,
+   1.09,
+   1.85,
+   1.9,
+   2.0,
+   2.12,
+   2.46,
+   2.7,
+   3.06
+  ],
+  "length": 3.57,
+  "mouth": "X0 B8 X54 F97 B125 X132 F182 B192 A199 C207 E214 B234 C255 A269 B277 C324 B338 X345"
+ },
+ "idle-4": {
+  "text": "Round is not a shape. It is a personality.",
+  "at": [
+   0.07,
+   0.36,
+   0.5,
+   0.62,
+   0.78,
+   1.46,
+   1.54,
+   1.64,
+   1.76
+  ],
+  "length": 2.54,
+  "mouth": "X0 B7 C18 E25 B32 C46 B53 C60 B74 C88 A95 B144 A162 E170 B188 C195 B216 X244"
+ },
+ "idle-5": {
+  "text": "I could tell you a joke about missing data, but part of it is gone.",
+  "at": [
+   0.08,
+   0.15,
+   0.24,
+   0.44,
+   0.54,
+   0.64,
+   0.9,
+   1.1,
+   1.4,
+   2.51,
+   2.6,
+   2.86,
+   2.96,
+   3.06,
+   3.18
+  ],
+  "length": 3.72,
+  "mouth": "X0 F5 B19 C26 F40 C54 B61 E75 C82 A89 C97 B106 A113 B121 C149 B212 A238 B247 A255 D263 B278 G292 B299 E313 C341 X362"
+ },
+ "idle-6": {
+  "text": "People say I am average. I prefer central.",
+  "at": [
+   0.07,
+   0.28,
+   0.46,
+   0.6,
+   0.7,
+   1.47,
+   1.52,
+   1.74
+  ],
+  "length": 2.32,
+  "mouth": "X0 A1 B7 A13 B22 C41 B55 A62 C70 G81 B88 C140 A148 B157 G163 B168 C182 B189 X217"
+ },
+ "intro-1": {
+  "text": "Hi. I'm Dot. One data point. Statistically adorable.",
+  "at": [
+   0.08,
+   0.98,
+   1.12,
+   2.06,
+   2.2,
+   2.38,
+   3.0,
+   3.36
+  ],
+  "length": 4.1,
+  "mouth": "X0 D6 B31 X45 C97 A99 B107 D111 B122 X143 F207 C211 B215 C222 B229 A236 E244 B259 X280 B294 E360 A381 B389 X400"
+ },
+ "intro-2": {
+  "text": "Mohamed made me. I'm his smallest dataset.",
+  "at": [
+   0.08,
+   0.46,
+   0.7,
+   1.28,
+   1.4,
+   1.54,
+   1.88
+  ],
+  "length": 2.62,
+  "mouth": "X0 A2 E10 D17 C26 A30 B38 A48 C57 B61 A72 B80 A130 B138 A160 E168 C181 B188 C202 B209 X251"
+ },
+ "kick-1": {
+  "text": "He passed me home. I am never washing this side.",
+  "at": [
+   0.07,
+   0.16,
+   0.4,
+   0.52,
+   1.4,
+   1.48,
+   1.6,
+   1.8,
+   2.18,
+   2.42
+  ],
+  "length": 2.95,
+  "mouth": "X0 A5 C13 B32 A39 B47 E53 F65 A72 X86 C139 B143 C147 A154 C163 E176 F190 D197 B204 C253 B267 X281"
+ },
+ "kick-2": {
+  "text": "Goal. I was the ball. I am counting it as mine.",
+  "at": [
+   0.07,
+   0.92,
+   0.98,
+   1.13,
+   1.26,
+   2.27,
+   2.34,
+   2.44,
+   2.74,
+   2.92,
+   3.06
+  ],
+  "length": 3.56,
+  "mouth": "X0 E4 F16 X37 B90 F97 B104 A118 E126 C164 B187 C225 A233 C241 E256 B263 C291 B298 A305 C313 B321 X342"
+ },
+ "laptop-1": {
+  "text": "Nobody is here. I am going to refactor.",
+  "at": [
+   0.07,
+   0.36,
+   0.54,
+   1.36,
+   1.46,
+   1.58,
+   1.72,
+   1.88
+  ],
+  "length": 2.47,
+  "mouth": "X0 E8 A12 B20 X79 C134 B139 A143 E150 F164 B185 G199 C213 B220 E227 F234 X241"
+ },
+ "menu-1": {
+  "text": "Pick a column.",
+  "at": [
+   0.1,
+   0.2,
+   0.32
+  ],
+  "length": 0.86,
+  "mouth": "X0 A1 B7 C12 D24 H45 B52 A59 X69"
+ },
+ "missing-1": {
+  "text": "I'm missing five data points. Statistically, that hurts.",
+  "at": [
+   0.09,
+   0.24,
+   0.46,
+   0.8,
+   1.0,
+   1.82,
+   2.27,
+   2.5
+  ],
+  "length": 3.02,
+  "mouth": "X0 B7 A15 B23 G54 C61 B68 C82 B89 A96 E104 B117 X152 B168 C178 B185 E248 B262 X290"
+ },
+ "mountain-1": {
+  "text": "This is his day job. It goes in circles, but it gets there.",
+  "at": [
+   0.08,
+   0.22,
+   0.34,
+   0.49,
+   0.62,
+   1.35,
+   1.45,
+   1.62,
+   1.78,
+   2.18,
+   2.42,
+   2.56,
+   2.76
+  ],
+  "length": 3.2,
+  "mouth": "X0 B6 C42 B63 D77 A84 B106 X118 B135 E141 B154 E182 C196 B203 A224 B235 C245 B266 C287 B294 X308"
+ },
+ "near-1": {
+  "text": "Oh. Hello. Let me take these off.",
+  "at": [
+   0.07,
+   0.62,
+   1.55,
+   1.64,
+   1.76,
+   1.99,
+   2.12
+  ],
+  "length": 2.59,
+  "mouth": "X0 B5 X40 C67 E74 F88 X95 C157 A162 B170 C178 B192 E213 G227 X248"
+ },
+ "near-2": {
+  "text": "Yes, they are prescription. No, they are not.",
+  "at": [
+   0.08,
+   0.73,
+   0.8,
+   0.92,
+   1.84,
+   2.2,
+   2.29,
+   2.4
+  ],
+  "length": 2.81,
+  "mouth": "X0 C9 B22 X50 B70 C76 B82 A89 B98 A123 B134 C183 E191 F205 B218 C224 B229 C236 D243 B250 X271"
+ },
+ "night-1": {
+  "text": "It is late. The data will still be here tomorrow.",
+  "at": [
+   0.07,
+   0.16,
+   0.26,
+   1.12,
+   1.2,
+   1.38,
+   1.56,
+   1.72,
+   1.88,
+   2.04
+  ],
+  "length": 2.65,
+  "mouth": "X0 B6 H24 B38 X80 B110 C116 B128 C135 F142 B149 A170 B178 A215 D223 E234 X248"
+ },
+ "project-clinic-platform": {
+  "text": "17,000 diagnoses. I only have one: round.",
+  "at": [
+   0.94,
+   0.99,
+   2.14,
+   2.2,
+   2.4,
+   2.62,
+   3.35
+  ],
+  "length": 3.79,
+  "mouth": "X0 B7 C14 G21 B28 C63 E77 C84 B91 C98 B105 C119 E126 B133 X168 C214 B219 E223 B230 C244 G258 F265 C272 X293 B336 C344 E351 B358 X372"
+ },
+ "project-customer-retention": {
+  "text": "It knows who is coming back. Hi again.",
+  "at": [
+   0.07,
+   0.18,
+   0.42,
+   0.56,
+   0.66,
+   0.86,
+   1.63,
+   1.8
+  ],
+  "length": 2.26,
+  "mouth": "X0 B8 C15 E22 F29 B57 A71 B78 A85 C91 B109 X123 C160 X215"
+ },
+ "project-hr-analytics": {
+  "text": "Who leaves a company, and when. I can't leave. I live here.",
+  "at": [
+   0.08,
+   0.16,
+   0.34,
+   0.48,
+   0.76,
+   0.96,
+   1.95,
+   2.05,
+   2.31,
+   3.18,
+   3.26,
+   3.46
+  ],
+  "length": 3.89,
+  "mouth": "X0 F5 B12 G25 B32 C39 A53 B61 C83 B90 F97 C104 X132 B181 C194 B222 G257 X271 C316 B321 G340 B347 X375"
+ },
+ "project-layoffs-analysis": {
+  "text": "Three years of layoffs in one dashboard. I read it with one eye closed.",
+  "at": [
+   0.08,
+   0.26,
+   0.57,
+   0.76,
+   1.2,
+   1.38,
+   1.56,
+   2.62,
+   2.7,
+   2.88,
+   3.03,
+   3.22,
+   3.44,
+   3.6
+  ],
+  "length": 4.21,
+  "mouth": "X0 B3 G67 H81 C88 B95 E102 B116 F137 C144 B151 C158 A179 E187 B204 C260 B265 F319 C326 E361 F389 B403 X417"
+ },
+ "project-no-show-prediction": {
+  "text": "It predicts who won't turn up. My dentist would love this.",
+  "at": [
+   0.07,
+   0.2,
+   0.57,
+   0.68,
+   0.94,
+   1.1,
+   1.97,
+   2.12,
+   2.36,
+   2.6,
+   2.8
+  ],
+  "length": 3.18,
+  "mouth": "X0 B1 A9 B17 F40 E75 F82 E89 C110 A124 X139 A193 B201 C209 B223 H258 C265 G279 B286 X314"
+ },
+ "project-re-electro": {
+  "text": "Old phones in, discounts out. Please don't recycle me.",
+  "at": [
+   0.26,
+   0.5,
+   0.82,
+   1.47,
+   1.86,
+   2.7,
+   2.9,
+   3.1,
+   3.4
+  ],
+  "length": 3.81,
+  "mouth": "X0 E27 F34 B40 G47 E61 F68 B75 C117 B131 C159 B180 C194 B208 X222 A258 B270 E292 F299 B306 C327 B334 A348 B356 X371"
+ },
+ "project-sales-analysis": {
+  "text": "Who buys, where, and how much. I bought nothing. I have no pockets.",
+  "at": [
+   0.09,
+   0.18,
+   0.8,
+   1.12,
+   1.18,
+   1.34,
+   2.34,
+   2.4,
+   2.6,
+   3.57,
+   3.64,
+   3.76,
+   3.96
+  ],
+  "length": 4.5,
+  "mouth": "X0 F6 A10 D18 C39 B44 F83 C90 B97 C111 A132 C141 B151 X172 B226 A234 D242 B252 C259 B273 X301 C353 A381 D389 C404 B418 X446"
+ },
+ "project-sd-arch": {
+  "text": "Fair shares for everyone. I have no teeth, so I'm neutral.",
+  "at": [
+   0.1,
+   0.26,
+   0.6,
+   0.76,
+   1.4,
+   1.48,
+   1.62,
+   1.76,
+   2.18,
+   2.24,
+   2.42
+  ],
+  "length": 2.91,
+  "mouth": "X0 G6 C13 B20 C41 B48 G62 E69 C76 G83 B90 F97 C104 B142 C149 G156 C163 B170 E219 B226 A233 F241 B257 X278"
+ },
+ "project-support-agent": {
+  "text": "It knows when to call a human. I'm still waiting for my turn.",
+  "at": [
+   0.07,
+   0.16,
+   0.38,
+   0.57,
+   0.72,
+   0.9,
+   1.02,
+   1.63,
+   1.76,
+   1.96,
+   2.2,
+   2.38,
+   2.52
+  ],
+  "length": 2.91,
+  "mouth": "X0 B6 C18 F25 E67 F95 A116 C124 B144 A165 B173 F202 B209 G230 A237 B245 E251 C278 X285"
+ },
+ "reel-1": {
+  "text": "The reel. No popcorn, sorry. Budget.",
+  "at": [
+   0.07,
+   0.18,
+   1.0,
+   1.12,
+   1.78,
+   2.65
+  ],
+  "length": 3.16,
+  "mouth": "X0 B6 C11 B22 X50 C95 A103 D111 A119 E127 C150 B168 D179 B193 X207 A254 C266 B279 X307"
+ },
+ "results-1": {
+  "text": "He tells you what failed too. Very bad at marketing. Very good at science.",
+  "at": [
+   0.07,
+   0.14,
+   0.3,
+   0.46,
+   0.6,
+   1.03,
+   1.67,
+   1.84,
+   2.04,
+   2.2,
+   3.02,
+   3.2,
+   3.36,
+   3.52
+  ],
+  "length": 4.18,
+  "mouth": "X0 B8 C13 F24 B52 G59 B73 F80 X122 G165 B172 A179 C187 B200 A214 D222 B232 C260 B288 G300 C304 B315 C364 B371 X406"
+ },
+ "say-clinic-platform-0": {
+  "text": "Arabic, English, patients, staff. All in one place. I would get lost in there.",
+  "at": [
+   0.07,
+   0.99,
+   1.82,
+   2.5,
+   3.54,
+   3.72,
+   3.84,
+   4.0,
+   5.34,
+   5.39,
+   5.52,
+   5.64,
+   5.92,
+   6.08
+  ],
+  "length": 6.37,
+  "mouth": "X0 C6 A22 B30 X59 B99 A168 C180 B188 C249 G277 X291 E352 B368 C389 A396 H404 C417 B424 X445 B530 E564 B585 C613 B620 X627"
+ },
+ "say-clinic-platform-1": {
+  "text": "The doctor types, and the diagnosis appears. I wish my problems were that easy to search.",
+  "at": [
+   0.07,
+   0.16,
+   0.46,
+   1.45,
+   1.58,
+   1.73,
+   2.2,
+   3.78,
+   3.84,
+   4.0,
+   4.16,
+   4.55,
+   4.74,
+   4.9,
+   5.14,
+   5.3
+  ],
+  "length": 5.78,
+  "mouth": "X0 B7 E13 B32 C46 A67 B80 C94 B115 C143 B156 C170 B184 C198 E205 B212 C219 B226 A233 B241 X285 B326 X348 B375 F382 B389 A403 C405 A412 B425 D430 A436 B441 A449 B457 F462 B466 C480 B487 F501 B529 E536 B550 X571"
+ },
+ "say-clinic-platform-2": {
+  "text": "The AI will suggest. The doctor decides. I just watch, from a safe distance.",
+  "at": [
+   0.08,
+   0.18,
+   0.38,
+   0.64,
+   1.55,
+   1.62,
+   1.88,
+   2.93,
+   2.98,
+   3.18,
+   3.52,
+   4.09,
+   4.22,
+   4.5
+  ],
+  "length": 5.18,
+  "mouth": "X0 B6 C15 B29 C36 B43 F50 B57 C71 B78 C85 B99 X120 B154 D161 B174 C216 B223 X244 B291 F324 D331 B338 X359 B402 A406 B414 C430 B437 G444 B451 X507"
+ },
+ "say-clinic-platform-3": {
+  "text": "More than seventeen hundred automated tests. Not one of them is about me. Rude.",
+  "at": [
+   0.07,
+   0.22,
+   0.35,
+   0.77,
+   1.1,
+   1.64,
+   3.07,
+   3.24,
+   3.44,
+   3.5,
+   3.62,
+   3.76,
+   3.98,
+   4.9
+  ],
+  "length": 5.32,
+  "mouth": "X0 A3 E11 B18 C53 B60 C88 B109 E123 B137 A144 B152 C178 B192 X227 B259 C306 D311 B316 F330 B337 G344 C351 A358 B366 A374 C382 B396 A403 B411 X430 F491 B510 X524"
+ },
+ "say-customer-retention-0": {
+  "text": "Fifty customers a week, and a reason for each one. No horoscopes involved.",
+  "at": [
+   0.08,
+   0.32,
+   0.8,
+   1.0,
+   1.22,
+   1.64,
+   1.74,
+   2.04,
+   2.22,
+   2.36,
+   3.14,
+   3.28,
+   3.88
+  ],
+  "length": 4.56,
+  "mouth": "X0 G7 B13 C33 B54 A68 B76 C87 F94 B101 C129 B157 C164 B171 G206 B220 F241 C248 X276 C314 E318 F322 E329 B343 C350 B357 E364 A371 B379 G404 D411 H418 B432 X446"
+ },
+ "say-customer-retention-1": {
+  "text": "They line up by their chance of buying. I would be first. I love this shop.",
+  "at": [
+   0.08,
+   0.16,
+   0.4,
+   0.6,
+   0.7,
+   0.82,
+   1.1,
+   1.31,
+   2.32,
+   2.42,
+   2.54,
+   2.68,
+   3.67,
+   3.74,
+   3.92,
+   4.09
+  ],
+  "length": 4.53,
+  "mouth": "X0 B8 H18 C25 B32 C39 A46 C54 B70 C98 B105 A119 C127 B139 X167 C230 B236 F241 A248 B256 G271 E278 B292 C365 B372 H378 C385 B392 D420 A427 X445"
+ },
+ "say-customer-retention-2": {
+  "text": "The winner was the simplest model. I am simple and round, so I feel seen.",
+  "at": [
+   0.08,
+   0.18,
+   0.36,
+   0.62,
+   0.76,
+   1.13,
+   2.15,
+   2.25,
+   2.38,
+   2.76,
+   2.96,
+   3.3,
+   3.52,
+   3.64,
+   3.86
+  ],
+  "length": 4.43,
+  "mouth": "X0 B6 C11 F15 B22 C29 E36 B50 A92 B102 A125 D133 B140 X161 D211 B224 A231 B240 A257 B267 C310 E317 B331 C352 B359 G366 B373 X436"
+ },
+ "say-customer-retention-3": {
+  "text": "Every number in its summary is checked against the data first. Even the ones I like.",
+  "at": [
+   0.07,
+   0.28,
+   0.52,
+   0.68,
+   0.8,
+   1.1,
+   1.34,
+   1.58,
+   1.82,
+   1.99,
+   2.16,
+   3.05,
+   3.24,
+   3.34,
+   3.52,
+   3.68
+  ],
+  "length": 4.13,
+  "mouth": "X0 C6 B16 A37 E45 B59 C87 A94 E102 B109 C143 B150 C157 B178 C199 B206 G220 E227 B241 X262 B306 G312 B318 F332 C339 B353 C360 H367 C381 B388 X402"
+ },
+ "say-hr-analytics-0": {
+  "text": "The company is fictional. The charts still take it very seriously.",
+  "at": [
+   0.08,
+   0.18,
+   0.46,
+   0.7,
+   1.38,
+   1.47,
+   1.74,
+   1.98,
+   2.2,
+   2.31,
+   2.5
+  ],
+  "length": 3.31,
+  "mouth": "X0 C9 A27 B35 G72 B79 X121 B136 D156 B163 C205 B212 G233 B240 C275 B289 X317"
+ },
+ "say-hr-analytics-1": {
+  "text": "Pages full of people. I'm looking for myself. I'm probably an outlier.",
+  "at": [
+   0.08,
+   0.34,
+   0.56,
+   0.72,
+   1.75,
+   1.86,
+   2.02,
+   2.22,
+   3.31,
+   3.42,
+   3.72,
+   3.9
+  ],
+  "length": 4.5,
+  "mouth": "X0 A1 C8 B13 G39 F46 A60 B68 A79 B89 X104 B128 C172 F179 B192 A220 B228 C240 H254 G261 X275 B329 A334 B339 A346 C353 A360 B366 C378 B392 H399 C413 B420 E427 X441"
+ },
+ "say-hr-analytics-2": {
+  "text": "People leave most in the first two years. After that, they know where the good coffee is.",
+  "at": [
+   0.08,
+   0.32,
+   0.52,
+   0.82,
+   0.96,
+   1.04,
+   1.3,
+   1.48,
+   2.45,
+   2.7,
+   2.96,
+   3.04,
+   3.2,
+   3.32,
+   3.42,
+   3.56,
+   3.9
+  ],
+  "length": 4.21,
+  "mouth": "X0 A1 B7 A13 C19 B27 G48 A55 E63 F70 B76 G104 E111 F125 C153 E167 B181 X195 B221 C242 B257 C299 F313 B327 F334 D355 C375 G383 B390 X418"
+ },
+ "say-hr-analytics-3": {
+  "text": "Sales representatives and recruiters leave most often. At least the recruiters know the way out.",
+  "at": [
+   0.08,
+   0.34,
+   0.88,
+   1.18,
+   1.66,
+   1.92,
+   2.21,
+   3.09,
+   3.18,
+   3.34,
+   3.5,
+   3.92,
+   4.05,
+   4.2,
+   4.32
+  ],
+  "length": 4.69,
+  "mouth": "X0 B7 A41 B49 C69 B83 G97 B104 F125 E146 B160 G188 A195 E203 F210 E217 G238 B245 X259 B308 F352 B366 E373 B387 C394 E401 F408 C429 B443 X464"
+ },
+ "say-layoffs-analysis-0": {
+  "text": "Three rough years, all over the world. Every number here was somebody's job.",
+  "at": [
+   0.49,
+   0.66,
+   0.94,
+   1.24,
+   1.48,
+   1.64,
+   1.74,
+   2.72,
+   2.9,
+   3.18,
+   3.44,
+   3.66,
+   4.09
+  ],
+  "length": 4.57,
+  "mouth": "X0 B5 X31 B48 C80 G87 B101 E136 G157 B164 C171 F178 E185 B199 X213 C269 G277 B284 C291 A305 B315 F350 B357 C371 A378 B386 D422 A429 X443"
+ },
+ "say-layoffs-analysis-1": {
+  "text": "Seven pages in the real dashboard. These ones turn by themselves.",
+  "at": [
+   0.08,
+   0.34,
+   0.7,
+   0.9,
+   0.98,
+   1.18,
+   2.38,
+   2.52,
+   2.72,
+   2.98,
+   3.16
+  ],
+  "length": 3.86,
+  "mouth": "X0 B7 C16 B23 A30 C38 B56 C119 A140 E148 B167 X181 B238 F255 C262 B269 E276 A297 C305 B311 A324 B332 C340 H354 G361 B368 X382"
+ },
+ "say-layoffs-analysis-2": {
+  "text": "2022 was the worst year. The charts say it more politely.",
+  "at": [
+   0.08,
+   0.52,
+   0.92,
+   1.04,
+   1.36,
+   2.34,
+   2.42,
+   2.67,
+   2.92,
+   3.02,
+   3.16
+  ],
+  "length": 3.79,
+  "mouth": "X0 B5 F12 C18 B25 C39 B46 F53 B81 C95 F109 E116 B123 X179 B233 D247 B254 C282 B289 A296 E304 A311 C318 H331 B338 X373"
+ },
+ "say-layoffs-analysis-3": {
+  "text": "The records were messy, so he cleaned them with SQL. No soap.",
+  "at": [
+   0.07,
+   0.14,
+   0.38,
+   0.54,
+   1.0,
+   1.24,
+   1.38,
+   1.7,
+   1.86,
+   2.05,
+   2.95,
+   3.1
+  ],
+  "length": 3.58,
+  "mouth": "X0 B7 A53 C61 B70 F119 B126 A182 F190 B195 C207 B214 F221 C249 H256 B277 C296 F302 B308 E322 A329 X348"
+ },
+ "say-no-show-prediction-0": {
+  "text": "One in five appointments is missed. I have never missed one. I have never had one.",
+  "at": [
+   0.07,
+   0.22,
+   0.34,
+   0.56,
+   0.96,
+   1.2,
+   1.83,
+   1.9,
+   2.04,
+   2.24,
+   2.52,
+   3.08,
+   3.16,
+   3.28,
+   3.52,
+   3.78
+  ],
+  "length": 4.16,
+  "mouth": "X0 C9 B15 G35 C42 G49 A56 E64 B78 A85 B93 A119 B127 C156 B184 C191 G198 C205 E219 A226 B236 C261 B282 C307 G325 C332 G346 E353 C360 B374 F388 C395 X409"
+ },
+ "say-no-show-prediction-1": {
+  "text": "Those three might not turn up tomorrow. I'm not judging. The model is.",
+  "at": [
+   0.07,
+   0.28,
+   0.46,
+   0.7,
+   0.86,
+   1.06,
+   1.26,
+   1.94,
+   2.08,
+   2.2,
+   2.99,
+   3.04,
+   3.26
+  ],
+  "length": 3.73,
+  "mouth": "X0 E8 F15 B29 A50 C60 B65 C70 D77 B84 E91 C105 A112 B120 A131 D139 E149 F163 B170 A198 D206 B213 C233 B240 X268 B291 A299 D307 B314 C321 B328 X363"
+ },
+ "say-no-show-prediction-2": {
+  "text": "The riskiest fifth holds more than a quarter of the missed visits. Small list, useful list.",
+  "at": [
+   0.07,
+   0.16,
+   0.66,
+   0.9,
+   1.24,
+   1.46,
+   1.58,
+   1.72,
+   1.96,
+   2.14,
+   2.24,
+   2.51,
+   3.46,
+   3.76,
+   4.44,
+   4.72
+  ],
+  "length": 5.14,
+  "mouth": "X0 B8 C50 B57 G71 B78 G85 B92 E99 F106 B113 A127 E135 C151 B165 E179 B186 G207 B214 A221 B232 G258 B265 X328 B345 A355 E363 B374 F445 G463 B470 X512"
+ },
+ "say-no-show-prediction-3": {
+  "text": "He left the neighbourhood out, because it was unfair. I like him a little more now.",
+  "at": [
+   0.1,
+   0.16,
+   0.41,
+   0.5,
+   0.78,
+   1.12,
+   1.38,
+   1.5,
+   1.62,
+   2.6,
+   2.68,
+   2.88,
+   3.0,
+   3.14,
+   3.24,
+   3.48
+  ],
+  "length": 3.9,
+  "mouth": "X0 B6 H18 C25 B32 C39 A60 B72 F79 C86 B100 A107 B115 C121 B141 E162 C169 G176 C190 B197 X211 C258 B266 C273 B280 A294 C302 H308 B314 A328 E336 B342 C348 E369 X376"
+ },
+ "say-re-electro-0": {
+  "text": "Your old phone is worth something here. Check the drawer. We both know it's in there.",
+  "at": [
+   0.07,
+   0.2,
+   0.34,
+   0.62,
+   0.82,
+   0.98,
+   1.32,
+   2.11,
+   2.37,
+   2.44,
+   3.25,
+   3.34,
+   3.51,
+   3.64,
+   3.84,
+   3.94
+  ],
+  "length": 4.21,
+  "mouth": "X0 F6 E14 F21 B28 G35 E49 F56 B63 F84 B91 C105 A112 B120 X159 B211 C218 B224 E245 C287 F316 A324 E332 F339 C352 E359 B366 X408"
+ },
+ "say-re-electro-1": {
+  "text": "This is a real website. You can visit it. I'll wait here.",
+  "at": [
+   0.07,
+   0.18,
+   0.3,
+   0.38,
+   0.57,
+   1.43,
+   1.48,
+   1.6,
+   1.84,
+   2.77,
+   2.92,
+   3.06
+  ],
+  "length": 3.45,
+  "mouth": "X0 B7 C27 B41 F62 A69 B80 C93 B100 X114 B141 G158 B165 X207 C273 B280 X336"
+ },
+ "say-re-electro-2": {
+  "text": "Recycling earns points, and points become discounts. Even at the doctor.",
+  "at": [
+   0.17,
+   0.84,
+   1.06,
+   1.48,
+   1.66,
+   1.92,
+   2.18,
+   3.43,
+   3.6,
+   3.72,
+   3.8
+  ],
+  "length": 4.38,
+  "mouth": "X0 C3 B33 C54 B61 E82 C96 A103 E111 B133 A161 E169 B181 A188 B196 C201 A213 B221 C241 E262 B269 X290 B342 G349 B356 E377 B398 E405 X426"
+ },
+ "say-re-electro-3": {
+  "text": "Graduation project, grade A plus. I would have framed it.",
+  "at": [
+   0.07,
+   0.62,
+   1.48,
+   1.68,
+   1.88,
+   3.06,
+   3.11,
+   3.22,
+   3.3,
+   3.56
+  ],
+  "length": 3.85,
+  "mouth": "X0 B5 C15 F22 C36 B43 A64 B73 D78 B89 C96 B103 C166 A180 H188 C205 B212 X240 B269 X286 B303 F310 C316 G330 B337 A344 B351 X378"
+ },
+ "say-sales-analysis-0": {
+  "text": "Sixty thousand records from seven datasets. They had to learn to sit together.",
+  "at": [
+   0.76,
+   0.81,
+   0.86,
+   1.1,
+   1.34,
+   1.62,
+   2.88,
+   2.94,
+   3.12,
+   3.2,
+   3.36,
+   3.5,
+   3.7
+  ],
+  "length": 4.2,
+  "mouth": "X0 B8 C49 E56 B63 C84 B91 A126 B134 C141 G148 B155 C162 B176 C197 B204 X225 B287 C292 F304 E318 F332 B346 C367 B388 E395 X409"
+ },
+ "say-sales-analysis-1": {
+  "text": "These pages are made to be looked at. Slowly. With snacks.",
+  "at": [
+   0.07,
+   0.18,
+   0.5,
+   0.72,
+   0.96,
+   1.08,
+   1.2,
+   1.41,
+   2.15,
+   2.96,
+   3.06
+  ],
+  "length": 3.59,
+  "mouth": "X0 B9 A13 C21 B40 D61 B68 A75 C83 B88 A99 B107 F120 B134 C141 B148 X169 B213 E224 F238 B245 F293 B300 C314 B335 X356"
+ },
+ "say-sales-analysis-2": {
+  "text": "Wholesale brings more than half of the money. Never underestimate boxes.",
+  "at": [
+   0.09,
+   0.46,
+   0.72,
+   0.94,
+   1.04,
+   1.31,
+   1.4,
+   1.5,
+   2.38,
+   2.6,
+   3.1
+  ],
+  "length": 3.97,
+  "mouth": "X0 E5 F14 B21 A42 B50 A77 E85 B92 C99 G127 B141 A148 C156 B162 X181 C239 G248 E255 C262 B269 E276 C290 B297 A311 B317 A323 D331 B345 X387"
+ },
+ "say-sales-analysis-3": {
+  "text": "The West brings thirty percent. The other regions are in a meeting about it.",
+  "at": [
+   0.08,
+   0.14,
+   0.4,
+   0.7,
+   1.0,
+   1.36,
+   2.0,
+   2.2,
+   2.54,
+   2.78,
+   2.9,
+   3.02,
+   3.26,
+   3.54
+  ],
+  "length": 3.86,
+  "mouth": "X0 B6 F12 C24 B31 A38 B46 A106 B117 C134 B148 C162 B183 C204 E211 B218 D267 B274 A295 B306 C323 A330 C338 B352 X373"
+ },
+ "say-sd-arch-0": {
+  "text": "Dental students need patients to graduate. Somebody has to share them fairly.",
+  "at": [
+   0.07,
+   0.36,
+   0.7,
+   1.03,
+   1.34,
+   1.56,
+   2.53,
+   2.82,
+   3.02,
+   3.14,
+   3.38,
+   3.54
+  ],
+  "length": 4.11,
+  "mouth": "X0 B4 C10 B15 F29 B57 A92 C100 B116 C165 F179 C193 B200 X214 B253 C258 A263 B271 C287 F294 B315 C329 B336 A350 G358 C369 B376 X397"
+ },
+ "say-sd-arch-1": {
+  "text": "Everybody gets the same number. If only cake worked like this.",
+  "at": [
+   0.08,
+   0.42,
+   0.62,
+   0.76,
+   0.94,
+   1.54,
+   1.64,
+   1.82,
+   2.09,
+   2.36,
+   2.52
+  ],
+  "length": 3.07,
+  "mouth": "X0 C7 G11 A15 D23 B29 C42 B49 A91 C99 A107 E115 C130 B151 G158 B165 C179 B207 F214 E221 B228 H235 B242 X298"
+ },
+ "say-sd-arch-2": {
+  "text": "His part was the back end and the dashboards. The drilling is for the dentists.",
+  "at": [
+   0.07,
+   0.26,
+   0.44,
+   0.64,
+   0.72,
+   0.96,
+   1.2,
+   1.38,
+   1.48,
+   2.54,
+   2.6,
+   2.84,
+   3.08,
+   3.24,
+   3.34
+  ],
+  "length": 3.91,
+  "mouth": "X0 B6 A14 D22 B35 A63 C71 B115 C143 A164 E172 B192 X234 B253 G313 B320 C327 B341 C348 B362 X383"
+ },
+ "say-sd-arch-3": {
+  "text": "Eight kinds of users, from patient to dean. I was not on the list.",
+  "at": [
+   0.09,
+   0.26,
+   0.66,
+   0.8,
+   1.18,
+   1.48,
+   1.88,
+   2.18,
+   3.18,
+   3.24,
+   3.4,
+   3.58,
+   3.72,
+   3.8
+  ],
+  "length": 4.23,
+  "mouth": "X0 C8 B18 C25 B53 G74 F81 B102 E109 B123 G130 B137 A144 C152 B169 C253 B281 C315 B321 D341 B348 D355 B369 X418"
+ },
+ "say-support-agent-0": {
+  "text": "It reads Egyptian Arabic, typos included. I only read dots.",
+  "at": [
+   0.07,
+   0.16,
+   0.4,
+   0.78,
+   1.66,
+   2.04,
+   2.94,
+   3.0,
+   3.2,
+   3.4
+  ],
+  "length": 4.03,
+  "mouth": "X0 B8 A61 B70 C77 B98 A105 B113 C166 A171 D179 B193 F207 B228 C291 B297 E302 B309 D344 B351 X393"
+ },
+ "say-support-agent-1": {
+  "text": "Watch. It asks for the order number before it promises anything. Good manners.",
+  "at": [
+   0.07,
+   1.05,
+   1.15,
+   1.46,
+   1.64,
+   1.74,
+   2.02,
+   2.27,
+   2.6,
+   2.87,
+   3.2,
+   4.34,
+   4.48
+  ],
+  "length": 5.02,
+  "mouth": "X0 F8 D13 B25 X46 B102 C113 B134 E176 C190 A218 E224 A230 B238 G250 E257 B271 A278 B289 D293 A297 B305 C328 B335 C377 X405 B423 A448 C456 E469 B483 X497"
+ },
+ "say-support-agent-2": {
+  "text": "Zero unsafe cases in the final test. The single prompt had three. Awkward.",
+  "at": [
+   0.08,
+   0.36,
+   0.78,
+   1.2,
+   1.36,
+   1.44,
+   1.7,
+   2.82,
+   2.88,
+   3.16,
+   3.56,
+   3.85,
+   4.7
+  ],
+  "length": 5.19,
+  "mouth": "X0 B6 E25 F39 B46 C67 B74 C81 B95 G144 C151 B158 C172 B193 X214 B236 X248 B281 A316 B327 D334 A341 B349 X418 E465 C484 F491 B498 X512"
+ },
+ "say-support-agent-3": {
+  "text": "All three mistakes were questions it gave to a person. Very modest, if you ask me.",
+  "at": [
+   0.07,
+   0.24,
+   0.42,
+   0.82,
+   1.13,
+   1.52,
+   1.75,
+   1.94,
+   2.14,
+   2.3,
+   3.07,
+   3.22,
+   3.56,
+   3.82,
+   3.94,
+   4.21
+  ],
+  "length": 4.56,
+  "mouth": "X0 E8 B24 A45 B53 C70 B84 F98 B105 F119 C126 B133 C168 B189 F196 A217 E225 B245 C259 B280 G302 C309 B316 A323 D331 B335 C346 B353 G374 F388 C395 B409 A423 B431 X444"
+ },
+ "show-1": {
+  "text": "This is everything I can do. I was told to be complete.",
+  "at": [
+   0.08,
+   0.18,
+   0.32,
+   0.6,
+   0.78,
+   0.92,
+   1.81,
+   1.88,
+   2.02,
+   2.2,
+   2.34,
+   2.46
+  ],
+  "length": 3.01,
+  "mouth": "X0 B6 C35 B42 C63 E88 F95 X119 C178 F185 B191 E205 F212 B219 A226 B234 A252 B260 X297"
+ },
+ "sleep-1": {
+  "text": "I was not asleep. I was processing in the background.",
+  "at": [
+   0.07,
+   0.14,
+   0.28,
+   0.4,
+   1.22,
+   1.27,
+   1.47,
+   1.86,
+   2.04,
+   2.1
+  ],
+  "length": 2.74,
+  "mouth": "X0 C5 F11 B16 D30 B37 A72 C90 F125 B132 A139 B149 D154 B165 C172 B179 A200 C208 B222 E243 B250 X264"
+ },
+ "stop-0": {
+  "text": "He builds the front and the back. I supervise the middle.",
+  "at": [
+   0.08,
+   0.16,
+   0.44,
+   0.57,
+   0.86,
+   1.1,
+   1.18,
+   1.85,
+   1.94,
+   2.44,
+   2.56
+  ],
+  "length": 2.89,
+  "mouth": "X0 B1 A8 B15 G54 C68 B82 A110 C118 B132 C183 B187 A205 B214 G219 B231 A252 B260 X281"
+ },
+ "stop-1": {
+  "text": "Two hundred bugs. He found them. He did not make them. Mostly.",
+  "at": [
+   0.07,
+   0.12,
+   0.36,
+   1.38,
+   1.44,
+   1.68,
+   2.25,
+   2.3,
+   2.44,
+   2.6,
+   2.84,
+   3.31
+  ],
+  "length": 3.92,
+  "mouth": "X0 F4 B25 A39 C47 B70 X112 B135 G147 C154 B168 C175 A182 B222 D247 B254 A261 C269 B278 C292 A299 C307 A326 E337 F344 B351 X379"
+ },
+ "stop-2": {
+  "text": "Quick replies, all day. Even I need a nap.",
+  "at": [
+   0.08,
+   0.26,
+   0.7,
+   0.96,
+   1.63,
+   1.82,
+   1.98,
+   2.16,
+   2.27
+  ],
+  "length": 2.6,
+  "mouth": "X0 B2 F9 B16 A30 H38 C55 B62 E83 C97 B118 C181 B195 C209 A237 X255"
+ },
+ "stop-3": {
+  "text": "Finally. My relatives.",
+  "at": [
+   0.09,
+   0.91,
+   1.04
+  ],
+  "length": 1.73,
+  "mouth": "X0 G6 C14 B21 A89 C97 B104 C110 H117 B124 G145 B152 X166"
+ },
+ "throw-1": {
+  "text": "You throw, I come back. This is a healthy relationship.",
+  "at": [
+   0.07,
+   0.16,
+   0.6,
+   0.7,
+   0.86,
+   1.73,
+   1.84,
+   1.96,
+   2.04,
+   2.31
+  ],
+  "length": 3.03,
+  "mouth": "X0 F6 B15 E29 F50 C60 B72 A79 C87 B103 X117 B149 C194 B215 H243 C250 B257 A285 X293"
+ },
+ "throw-2": {
+  "text": "Good throw. The landing needs more data.",
+  "at": [
+   0.07,
+   0.23,
+   1.31,
+   1.38,
+   1.62,
+   1.92,
+   2.12
+  ],
+  "length": 2.62,
+  "mouth": "X0 B3 E32 F53 B67 C130 H137 C144 B151 A193 E201 B209 C216 B223 C230 X244"
+ },
+ "visit-1": {
+  "text": "This is your visit. I would call it abstract.",
+  "at": [
+   0.07,
+   0.22,
+   0.34,
+   0.5,
+   1.58,
+   1.66,
+   1.81,
+   2.0,
+   2.12
+  ],
+  "length": 2.97,
+  "mouth": "X0 B7 F29 G50 B57 C92 X120 C159 F166 E172 C207 A221 B236 C258 B265 X286"
+ },
+ "whole-1": {
+  "text": "This is the person behind all of it. Go and say hello.",
+  "at": [
+   0.07,
+   0.16,
+   0.26,
+   0.4,
+   0.62,
+   0.9,
+   1.15,
+   1.26,
+   2.24,
+   2.38,
+   2.52,
+   2.68
+  ],
+  "length": 3.26,
+  "mouth": "X0 B5 A27 E35 B54 A61 B69 C75 B87 E94 C115 B122 X143 B183 E215 F235 B242 C277 E284 F305 X312"
+ },
+ "work-1": {
+  "text": "They move by themselves. Press the arrows anyway. He spent ages on these.",
+  "at": [
+   0.07,
+   0.16,
+   0.36,
+   0.54,
+   1.64,
+   1.82,
+   1.96,
+   2.24,
+   3.22,
+   3.28,
+   3.5,
+   3.82,
+   4.05
+  ],
+  "length": 4.54,
+  "mouth": "X0 B5 A13 F22 A32 C40 B54 A61 B69 C80 H94 G101 B108 A152 B167 C194 E208 B222 C229 B236 F250 C257 B264 X271 B302 A325 C333 B344 C351 B365 D393 B400 X442"
+ }
+}

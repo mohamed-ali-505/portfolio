@@ -1,0 +1,424 @@
+{
+ "sounds": [
+  {
+   "name": "type-1",
+   "pack": "ui-audio",
+   "file": "click2",
+   "seconds": 0.07,
+   "loudness": -20.0,
+   "brightness": 371,
+   "where": "wheel, Build: typing"
+  },
+  {
+   "name": "type-2",
+   "pack": "interface-sounds",
+   "file": "click_005",
+   "seconds": 0.03,
+   "loudness": -20.0,
+   "brightness": 417,
+   "where": "wheel, Build: typing"
+  },
+  {
+   "name": "type-3",
+   "pack": "interface-sounds",
+   "file": "back_002",
+   "seconds": 0.1,
+   "loudness": -20.0,
+   "brightness": 447,
+   "where": "wheel, Build: typing"
+  },
+  {
+   "name": "click",
+   "pack": "interface-sounds",
+   "file": "select_002",
+   "seconds": 0.06,
+   "loudness": -20.0,
+   "brightness": 783,
+   "where": "wheel: the pointer in Build and Test presses a button"
+  },
+  {
+   "name": "lens",
+   "pack": "rpg-audio",
+   "file": "cloth2",
+   "seconds": 0.32,
+   "loudness": -20.0,
+   "brightness": 595,
+   "where": "wheel, Test: the lens comes"
+  },
+  {
+   "name": "catch",
+   "pack": "interface-sounds",
+   "file": "drop_003",
+   "seconds": 0.12,
+   "loudness": -20.0,
+   "brightness": 719,
+   "where": "wheel, Test: the bug is caught"
+  },
+  {
+   "name": "good",
+   "pack": "interface-sounds",
+   "file": "confirmation_001",
+   "seconds": 0.31,
+   "loudness": -20.0,
+   "brightness": 502,
+   "where": "wheel: something is finished"
+  },
+  {
+   "name": "message",
+   "pack": "interface-sounds",
+   "file": "drop_004",
+   "seconds": 0.12,
+   "loudness": -20.0,
+   "brightness": 674,
+   "where": "wheel, Automate: a message arrives"
+  },
+  {
+   "name": "link",
+   "pack": "interface-sounds",
+   "file": "switch_002",
+   "seconds": 0.15,
+   "loudness": -20.5,
+   "brightness": 936,
+   "where": "wheel, Automate: the parts connect"
+  },
+  {
+   "name": "bar",
+   "pack": "impact-sounds",
+   "file": "impactGlass_medium_002",
+   "seconds": 0.27,
+   "loudness": -20.0,
+   "brightness": 671,
+   "where": "wheel, Analyze: the bars rise, higher and higher"
+  },
+  {
+   "name": "line",
+   "pack": "casino-audio",
+   "file": "card-slide-8",
+   "seconds": 0.32,
+   "loudness": -23.6,
+   "brightness": 1038,
+   "where": "wheel, Analyze: the line is drawn"
+  },
+  {
+   "name": "apart",
+   "pack": "rpg-audio",
+   "file": "cloth1",
+   "seconds": 0.47,
+   "loudness": -20.0,
+   "brightness": 547,
+   "where": "every project: the pieces come apart"
+  },
+  {
+   "name": "fall-support-agent",
+   "pack": "interface-sounds",
+   "file": "drop_002",
+   "seconds": 0.12,
+   "loudness": -20.0,
+   "brightness": 747,
+   "where": "Arabic Support Agent: the pieces fall into place"
+  },
+  {
+   "name": "fall-customer-retention",
+   "pack": "casino-audio",
+   "file": "card-place-1",
+   "seconds": 0.16,
+   "loudness": -21.2,
+   "brightness": 647,
+   "where": "Customer Retention: the pieces fall into place"
+  },
+  {
+   "name": "fall-no-show-prediction",
+   "pack": "impact-sounds",
+   "file": "impactGeneric_light_001",
+   "seconds": 0.12,
+   "loudness": -20.0,
+   "brightness": 532,
+   "where": "No-Show Prediction: the pieces fall into place"
+  },
+  {
+   "name": "fall-sd-arch",
+   "pack": "casino-audio",
+   "file": "die-throw-4",
+   "seconds": 0.16,
+   "loudness": -23.5,
+   "brightness": 523,
+   "where": "SD-ARCH: the pieces fall into place"
+  },
+  {
+   "name": "fall-clinic-platform",
+   "pack": "impact-sounds",
+   "file": "impactGlass_medium_001",
+   "seconds": 0.22,
+   "loudness": -20.0,
+   "brightness": 843,
+   "where": "Clinic Platform: the pieces fall into place"
+  },
+  {
+   "name": "fall-re-electro",
+   "pack": "impact-sounds",
+   "file": "impactMetal_medium_002",
+   "seconds": 0.12,
+   "loudness": -20.0,
+   "brightness": 887,
+   "where": "Re-Electro: the pieces fall into place"
+  },
+  {
+   "name": "fall-sales-analysis",
+   "pack": "rpg-audio",
+   "file": "bookPlace1",
+   "seconds": 0.17,
+   "loudness": -20.0,
+   "brightness": 493,
+   "where": "Sales Analysis: the pieces fall into place"
+  },
+  {
+   "name": "fall-hr-analytics",
+   "pack": "impact-sounds",
+   "file": "footstep_carpet_001",
+   "seconds": 0.12,
+   "loudness": -20.0,
+   "brightness": 361,
+   "where": "HR Analytics: the pieces fall into place"
+  },
+  {
+   "name": "fall-layoffs-analysis",
+   "pack": "impact-sounds",
+   "file": "impactPlate_light_000",
+   "seconds": 0.14,
+   "loudness": -20.0,
+   "brightness": 633,
+   "where": "Layoffs Analysis: the pieces fall into place"
+  }
+ ],
+ "film": [
+  [
+   2.48,
+   "soft",
+   "cut from close to wide"
+  ],
+  [
+   2.9,
+   "tap",
+   "the words appear"
+  ],
+  [
+   3.25,
+   "card",
+   "Mona rises"
+  ],
+  [
+   3.75,
+   "place",
+   "a row makes room"
+  ],
+  [
+   5.1,
+   "wood",
+   "Mona is first"
+  ],
+  [
+   6.12,
+   "air",
+   "the light goes down and the next project comes"
+  ],
+  [
+   8.88,
+   "soft",
+   "cut from close to wide"
+  ],
+  [
+   9.3,
+   "tap",
+   "the words appear"
+  ],
+  [
+   9.85,
+   "cloth",
+   "the card lifts"
+  ],
+  [
+   10.35,
+   "flip",
+   "it turns"
+  ],
+  [
+   11.25,
+   "pick",
+   "it shows: may not come"
+  ],
+  [
+   12.52,
+   "air",
+   "the light goes down and the next project comes"
+  ],
+  [
+   15.28,
+   "soft",
+   "cut from close to wide"
+  ],
+  [
+   15.7,
+   "tap",
+   "the words appear"
+  ],
+  [
+   16.15,
+   "slide",
+   "one card comes out of the wall"
+  ],
+  [
+   17.75,
+   "chime",
+   "it is found"
+  ],
+  [
+   18.92,
+   "air",
+   "the light goes down and the next project comes"
+  ],
+  [
+   21.68,
+   "soft",
+   "cut from close to wide"
+  ],
+  [
+   22.1,
+   "tap",
+   "the words appear"
+  ],
+  [
+   22.5,
+   "cloth",
+   "the last block comes down"
+  ],
+  [
+   24.03,
+   "wood",
+   "it lands"
+  ],
+  [
+   25.32,
+   "air",
+   "the light goes down and the next project comes"
+  ],
+  [
+   28.08,
+   "soft",
+   "cut from close to wide"
+  ],
+  [
+   28.5,
+   "tap",
+   "the words appear"
+  ],
+  [
+   28.85,
+   "card",
+   "the discount slides out from the phone"
+  ],
+  [
+   30.5,
+   "place",
+   "it stops"
+  ],
+  [
+   31.72,
+   "air",
+   "the light goes down and the next project comes"
+  ],
+  [
+   34.48,
+   "soft",
+   "cut from close to wide"
+  ],
+  [
+   34.9,
+   "tap",
+   "the words appear"
+  ],
+  [
+   35.2,
+   "slide",
+   "the bar rises"
+  ],
+  [
+   35.45,
+   "chime",
+   "higher and higher"
+  ],
+  [
+   38.0,
+   "air",
+   "the bar falls apart into dots"
+  ],
+  [
+   38.21,
+   "dot",
+   "the dots gather"
+  ],
+  [
+   39.85,
+   "soft",
+   "Dot is there"
+  ],
+  [
+   40.35,
+   "glasses",
+   "the sunglasses land"
+  ]
+ ],
+ "film-files": {
+  "air": [
+   "rpg-audio",
+   "cloth1"
+  ],
+  "cloth": [
+   "rpg-audio",
+   "cloth3"
+  ],
+  "card": [
+   "casino-audio",
+   "card-slide-3"
+  ],
+  "place": [
+   "casino-audio",
+   "card-place-1"
+  ],
+  "tap": [
+   "impact-sounds",
+   "footstep_carpet_000"
+  ],
+  "soft": [
+   "impact-sounds",
+   "impactSoft_medium_001"
+  ],
+  "wood": [
+   "rpg-audio",
+   "bookPlace2"
+  ],
+  "flip": [
+   "rpg-audio",
+   "bookFlip1"
+  ],
+  "pick": [
+   "interface-sounds",
+   "drop_004"
+  ],
+  "chime": [
+   "impact-sounds",
+   "impactGlass_medium_002"
+  ],
+  "dot": [
+   "impact-sounds",
+   "impactGeneric_light_002"
+  ],
+  "glasses": [
+   "ui-audio",
+   "click2"
+  ],
+  "slide": [
+   "casino-audio",
+   "card-slide-8"
+  ]
+ }
+}

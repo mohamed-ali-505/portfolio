@@ -1,0 +1,82 @@
+# Everything Dot says. Change the text, keep the names on the left.
+# If a line contains a double quote ("), write it as \"
+
+intro-1: "Hi. I'm Dot. One data point. Statistically adorable."
+intro-2: "Mohamed made me. I'm his smallest dataset."
+hero-1: "Welcome. I'll be your guide. I accept tips in data."
+hero-idle: "You can scroll, you know. I'd do it for you, but I have no hands."
+idle-2: "Hold me down for a moment. I turn into things. Nobody documented it."
+idle-3: "Still here? Good. You are my longest time series today."
+idle-4: "Round is not a shape. It is a personality."
+idle-5: "I could tell you a joke about missing data, but part of it is gone."
+idle-6: "People say I am average. I prefer central."
+work-1: "They move by themselves. Press the arrows anyway. He spent ages on these."
+belief-1: "He says that to everyone. He is right, which is annoying."
+reel-1: "The reel. No popcorn, sorry. Budget."
+mountain-1: "This is his day job. It goes in circles, but it gets there."   # only before the first stop of the wheel
+results-1: "He tells you what failed too. Very bad at marketing. Very good at science."
+edu-1: "An engineer. That explains the spreadsheets."
+end-1: "End of the data. The next row could be yours."
+
+near-1: "Oh. Hello. Let me take these off."
+near-2: "Yes, they are prescription. No, they are not."
+click-1: "Wheee."
+click-2: "I felt that in all 1,500 dots."
+click-3: "Again? I am not a button. Fine. Again."
+menu-1: "Pick a column."
+back-1: "You came back. I wasn't worried. I was a bit worried."
+cv-1: "Good choice. I proofread it."
+404-1: "Missing value. It happens to the best datasets."
+
+# For a link with a name, a company or a person (/?for=Name): on the screen "there" becomes that name. His voice says it as it is written here.
+hero-team: "Hello there. Good to see you. I dusted the data for you."
+
+# After a fall from very high, and after he was thrown. They take turns.
+fall-1: "I saw the footer from up there. It is worth the scroll."
+throw-1: "You throw, I come back. This is a healthy relationship."
+throw-2: "Good throw. The landing needs more data."
+kick-1: "He passed me home. I am never washing this side."
+kick-2: "Goal. I was the ball. I am counting it as mine."
+
+# The five missing points: once, quietly, then one sentence for each find, and two hints for each point, the second one clearer.
+missing-1: "I'm missing five data points. Statistically, that hurts."
+found-1: "One back, four to go. I feel less like an estimate."
+found-2: "Two of five. That is almost a trend."
+found-3: "Three. We have a majority."
+found-4: "Four. The last one is always the hardest to clean."
+found-5: "Five of five. No missing values. Stand back."
+hint-bug-1: "Something escaped from the test. It has six legs and no ticket."
+hint-bug-2: "A ladybug walks between the sections. Click it. For once, catching a bug is easy."
+hint-late-1: "One chair on the no-show page is empty. He says he is on his way."
+hint-late-2: "Stay at that calendar for fifteen seconds. A real waiting room takes longer."
+hint-outlier-1: "One point does not fit in. I know the feeling."
+hint-outlier-2: "Under the dashboards one dot sits alone. Drag it home. It is too shy to ask."
+hint-signal-1: "My sunglasses are not broken. They are talking."
+hint-signal-2: "Open the Morse code next to the degree, then read my glasses. I speak slowly for you."
+hint-terminal-1: "The end of the page still takes commands. I don't."
+hint-terminal-2: "Go to the terminal in the footer and type signal. It is a very short exam."
+whole-1: "This is the person behind all of it. Go and say hello."
+
+# The visit as data, the radio, the data view, and when he wakes up.
+visit-1: "This is your visit. I would call it abstract."
+data-1: "This is how I see it all day."
+data-2: "The page without makeup. I prefer it."
+sleep-1: "I was not asleep. I was processing in the background."
+book-1: "Do not mind me. I am reading. No charts so far."
+laptop-1: "Nobody is here. I am going to refactor."
+show-1: "This is everything I can do. I was told to be complete."
+copy-1: "Copied. Please cite the source."
+night-1: "It is late. The data will still be here tomorrow."
+
+# The end of the games on the project pages.
+game-win: "You beat the model. Please don't tell it. It trained for this."
+game-lose: "The model wins. It trained on thousands of appointments. You trained on five."
+game-draw: "A draw. People are hard to predict. Even for other people."
+guess-near: "Very close. Have you been reading my spreadsheet?"
+guess-far: "Not quite. The year had other plans."
+
+# His answers to the questions on the first screen. The questions and links are in site.yaml, under "ask".
+ask-why: "He builds the model and the app around it. Then he tells you what did not work, which is oddly refreshing."
+ask-best: "The Arabic support agent, with 77 right actions out of 80. It knows when to ask a human for help, which I find very mature."
+ask-work: "He builds web apps, breaks them, and automates the boring replies. 200 bugs written down so far, and I am not one of them."
+ask-free: "Yes, he is open to data and AI roles. I am not, somebody has to stay here and look round."

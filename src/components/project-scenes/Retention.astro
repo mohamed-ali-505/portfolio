@@ -1,0 +1,23 @@
+---
+// A long customer list sorts itself by the chance of buying again, and the best names become this week's list.
+import { customers, ROW } from '../../client/customers';
+const sorted = [...customers].sort((a, b) => b.chance - a.chance);
+---
+<svg viewBox="0 0 720 440" class="scene" aria-hidden="true">
+  <rect data-n="card" class="card" x="14" y="14" width="432" height="412" rx="22" />
+  <text x="40" y="54" class="big">Customers</text><text x="420" y="54" text-anchor="end" class="small" fill="#6f625a">Chance of buying again</text>
+  {customers.map(({ name, chance }) => {
+    const place = sorted.findIndex((c) => c.name === name);
+    return (
+      <g data-row style={`transform: translateY(${74 + place * ROW}px)`}>
+        <rect data-back x="28" y="1" width="404" height={ROW - 4} rx="11" class="peach" opacity={place < 3 ? 1 : 0} />
+        <circle cx="52" cy={ROW / 2 - 1} r="10" class={`c${place < 3 ? 1 : 0}`} /><text x="76" y={ROW / 2 + 5}>{name}</text>
+        <rect x="200" y={ROW / 2 - 6} width="212" height="10" rx="5" class="soft" /><rect data-bar x="200" y={ROW / 2 - 6} width={212 * chance} height="10" rx="5" class="c1" />
+      </g>
+    );
+  })}
+  <g data-n="panel"><rect class="ink" x="470" y="14" width="236" height="412" rx="22" /><text x="496" y="60" class="big" fill="#fff1dc">This week</text>
+    <text data-n="count" x="496" y="142" fill="#ffb083" style="font-size: 72px; font-weight: 700">50</text><text x="496" y="172" fill="#fff1dc">to contact</text>
+    {Array.from({ length: 50 }, (_, i) => <circle data-person cx={504 + (i % 10) * 18.6} cy={208 + Math.floor(i / 10) * 20} r="6" class="c1" />)}
+    <g data-n="note"><rect x="496" y="322" width="184" height="78" rx="16" fill="#3a2d25" /><text x="514" y="354" class="small" fill="#ffb083">Why Mona?</text><text x="514" y="380" class="small" fill="#fff1dc">Buys every month</text></g></g>
+</svg>

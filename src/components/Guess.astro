@@ -1,0 +1,120 @@
+---
+// Draw your guess: the first months of a year are given, the visitor draws the rest, then the real line grows over it. src/client/guess.ts does the work.
+import Dot from './Dot.astro';
+import { site } from '../lib/content';
+const { guess } = site;
+const KNOWN = 4, FROM = 18, TO = 30; // months that are given, and the axis in millions. All real months lie between 21 and 27. Another FROM needs another text in guess.axis
+const months = Array.from({ length: 12 }, (_, i) => new Date(2017, i, 1).toLocaleString('en', { month: 'long' }));
+const ticks = [18, 21, 24, 27, 30];
+// The longest result keeps its room, so nothing moves when it comes.
+const room = { off: guess.off.replace('{n}', '10.0'), direction: guess.direction.replace('{n}', '8').replace('{months}', months.slice(KNOWN).join(', ')), simple: guess.simple.replace('{n}', '1.2') };
+---
+<section class="guess wrap needs-js" aria-labelledby="guess-title" data-texts={JSON.stringify(guess)}>
+  <div class="head">
+    <div>
+      <h2 id="guess-title" class="statement">{guess.title}</h2>
+      <p class="muted">{guess.text}</p>
+    </div>
+    <p class="legend small"><span><i></i>{guess.real}</span><span><i class="light"></i>{guess.yours}</span></p>
+  </div>
+
+  <div class="plot" style={`--known: ${KNOWN}`}>
+    <div class="empty"></div>
+    {ticks.map((n) => <span class="tick" style={`bottom: ${((n - FROM) / (TO - FROM)) * 100}%`} aria-hidden="true"><b>{n}M</b></span>)}
+    <canvas aria-hidden="true"></canvas>
+    <p class="hint">{guess.hint}</p>
+    <div role="group" aria-label={guess.title} aria-describedby="guess-keys">
+      {months.slice(KNOWN).map((name, i) => <input type="range" min={FROM} max={TO} step="0.1" autocomplete="off" aria-orientation="vertical" aria-label={`${guess.yours}, ${name}`} data-month={name} tabindex={i ? -1 : 0} style={`--at: ${i + KNOWN}`} />)}
+    </div>
+    <span class="tip" aria-hidden="true"></span>
+  </div>
+  <p class="names small" aria-hidden="true">{months.map((name) => <span>{name[0]}<i>{name.slice(1, 3)}</i></span>)}</p>
+  <p class="axis small muted"><span>{guess.axis}</span><span class="keys" id="guess-keys">{guess.keys}</span></p>
+
+  <div class="under">
+    <div class="states">
+      <div class="ask"><button type="button" class="button primary" data-show disabled>{guess.show}</button><p class="muted" data-left></p></div>
+      <div class="result">
+        <div class="big"><p class="statement" data-off data-room={room.off}><span></span></p><button type="button" class="button" data-again>{guess.again}</button></div>
+        <p class="muted">{guess.offText}</p>
+        <p data-simple data-room={room.simple}><span></span></p>
+        <p data-direction data-room={room.direction}><span></span></p>
+      </div>
+    </div>
+    <Dot line="guess-near" also={['guess-far']} look=".guess .plot" pose="right" away class="mate" />
+  </div>
+  <p class="sr" role="status"></p>
+  <div class="sr" data-table></div>
+</section>
+
+<style>
+  .guess { max-width: 84rem; margin-inline: auto; padding-top: var(--s9); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4) var(--s7); }
+  .head .muted { max-width: 46em; margin-top: var(--s3); }
+  .legend { display: flex; gap: var(--s5); }
+  .legend span { display: flex; align-items: center; gap: var(--s2); }
+  .legend i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--dot); }
+  .legend .light { background: var(--dot-light); }
+
+  .plot { position: relative; height: clamp(16rem, 42svh, 27rem); margin: var(--s6) 0 0 2.75rem; touch-action: pan-y pinch-zoom; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .shown .plot { cursor: default; }
+  .empty { position: absolute; inset: 0 0 0 calc(var(--known) / 12 * 100%); border-radius: var(--r-md); background: radial-gradient(circle, #e3d3c7 0 1.5px, transparent 2px) 0 0 / calc(100% / 24) calc(100% / 12), var(--surface); }
+  .tick { position: absolute; inset-inline: 0; border-top: 1px solid var(--line); }
+  .tick b { position: absolute; right: calc(100% + 0.6rem); top: -0.7em; font-size: var(--label); font-weight: 400; line-height: 1.4; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  canvas { position: absolute; inset: -1rem; width: calc(100% + 2rem); height: calc(100% + 2rem); pointer-events: none; }
+  .hint { position: absolute; left: calc((var(--known) + 0.4) / 12 * 100%); margin-bottom: 1.4rem; font-weight: 500; pointer-events: none; transition: opacity var(--base); }
+  .started .hint { opacity: 0; }
+  /* One slider for each month, over its column. The canvas draws the value; the keyboard sees the frame. */
+  .plot input { position: absolute; top: 0; left: calc(var(--at) / 12 * 100%); width: calc(100% / 12); height: 100%; margin: 0; appearance: none; background: none; pointer-events: none; }
+  .plot input::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; opacity: 0; }
+  .plot input::-moz-range-thumb { opacity: 0; }
+  .plot input:focus-visible { outline-offset: -2px; border-radius: var(--s3); }
+  .tip { position: absolute; left: 0; top: 0; padding: 0.15rem 0.6rem; border-radius: var(--pill); background: var(--text); color: var(--bg); font-size: var(--label); white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; pointer-events: none; transition: opacity var(--fast); }
+  .tip.on { opacity: 1; }
+
+  .names { display: grid; grid-template-columns: repeat(12, 1fr); margin: var(--s3) 0 0 2.75rem; text-align: center; color: var(--text-muted); }
+  .names i { font-style: normal; }
+  .axis { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s5); margin: var(--s4) 0 0 2.75rem; }
+  .keys { visibility: hidden; }
+  .guess:has(input:focus-visible) .keys { visibility: visible; }
+
+  .under { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6) var(--s8); align-items: start; margin-top: var(--s5); }
+  .states { display: grid; }
+  .states > div { grid-area: 1 / 1; transition: opacity var(--slow); } /* visible at once, so the next button can take the focus */
+  .ask { display: flex; flex-wrap: wrap; align-items: center; align-self: start; gap: var(--s3) var(--s5); }
+  .ask .button:disabled { background: transparent; border-color: var(--line); color: var(--text-muted); cursor: default; }
+  .result { display: grid; justify-items: start; gap: var(--s2); }
+  .result .big { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s6); } /* the same place as the first button, so the chart stays in sight */
+  [data-room] { display: grid; }
+  [data-room]::after { content: attr(data-room); visibility: hidden; }
+  [data-room] span, [data-room]::after { grid-area: 1 / 1; }
+  .guess:not(.done) .result, .shown .ask { opacity: 0; visibility: hidden; transition: opacity var(--fast), visibility 0s var(--fast); }
+  .guess :global(.mate) { transition: opacity var(--base); }
+  .guess :global(.mate[data-away]) { opacity: 0; }
+
+  @media (max-width: 60rem) { .under { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 48rem) {
+    .plot, .names, .axis { margin-left: 2.25rem; }
+    .plot { height: clamp(15rem, 42svh, 20rem); margin-top: var(--s6); }
+    .tick b { font-size: 0.75rem; right: calc(100% + 0.4rem); }
+    .names i { display: none; }
+    .empty { background-size: calc(100% / 8) calc(100% / 12), auto; }
+    .hint { font-size: 0.9375rem; }
+    .result .big { flex-wrap: nowrap; gap: var(--s5); } .result .button { flex: none; }
+    .guess:not(:has(input:focus-visible)) .keys { display: none; }
+  }
+</style>
+
+<script>
+  import { onPage, onSight } from '../client/util';
+  onPage(() => {
+    const section = document.querySelector<HTMLElement>('.guess');
+    if (!section) return;
+    let asked = false;
+    onSight((all) => {
+      if (asked || !all.some((e) => e.isIntersecting)) return;
+      asked = true;
+      import('../client/guess').then((m) => { if (section.isConnected) m.startGuess(section); }); // not when the visitor has gone on
+    }, { rootMargin: '600px' }).observe(section);
+  });
+</script>

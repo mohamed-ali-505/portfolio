@@ -1,0 +1,46 @@
+---
+// The dashboards: one large window for each project, left and right in turn. Works with any number of projects.
+import Dot from './Dot.astro';
+import QuickLinks from './QuickLinks.astro';
+import SectionTitle from './SectionTitle.astro';
+import Showcase from './Showcase.astro';
+import Outlier from './Outlier.astro';
+import { analysisProjects, pageOf, site, topic } from '../lib/content';
+---
+{analysisProjects.length > 0 && (
+  <section id="data-analysis" class="section wrap">
+    <SectionTitle id="data-analysis" />
+    <ul>
+      {analysisProjects.map((project) => (
+        <li data-area>
+          <Showcase project={project} link />
+          <div class="words">
+            <h3><a href={pageOf(project)}>{project.data.title}</a></h3>
+            <p>{project.data.line}</p>
+            {project.data.tools.length > 0 && <p class="muted small">{project.data.tools.join(', ')}</p>}
+            <QuickLinks project={project} />
+            {topic(`project-${project.id}`) && <Dot line={`project-${project.id}`} look={`#data-analysis [data-project='${project.id}']`} pose="left" class="mate" />}
+          </div>
+        </li>
+      ))}
+    </ul>
+    {site.ideas.missingPoints && <Outlier />}
+  </section>
+)}
+
+<style>
+  ul { display: grid; gap: clamp(5rem, 15svh, 9rem); max-width: 84rem; margin: var(--s8) auto 0; }
+  li { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+  li:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); }
+  li:nth-child(even) .words { order: -1; }
+  .words { --side: start; display: grid; gap: var(--s3); }
+  h3 { font-size: var(--statement); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
+  .words :global(.mate) { margin-top: var(--s4); justify-content: flex-start; --dot-size: 6.5rem; }
+  @media (max-width: 60rem) {
+    li, li:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+    li:nth-child(even) .words { order: 0; }
+    ul { gap: var(--s9); max-width: 44rem; }
+  }
+</style>

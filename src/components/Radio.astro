@@ -1,0 +1,62 @@
+---
+// The radio beside the engineering degree: a wave full of noise and one dial. src/client/radio.ts does the work.
+import { site } from '../lib/content';
+const { radio } = site;
+---
+<div class="radio needs-js" data-texts={JSON.stringify(radio)}>
+  <canvas class="wave" aria-hidden="true"></canvas>
+  <div class="set">
+    <div class="dial">
+      <canvas aria-hidden="true"></canvas>
+      <input type="range" role="slider" min="0" max="100" step="2" value="8" autocomplete="off" aria-label={radio.dial} aria-valuetext={radio.noise} />
+    </div>
+    <div class="words">
+      <p class="hint muted small">{radio.hint}</p>
+      <p class="signal" aria-hidden="true">{radio.found}</p>
+      <p class="sr" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .radio { transition: opacity 600ms 150ms, transform 900ms var(--ease) 150ms; }
+  :global(.moving li:not(.on)) .radio { opacity: 0; transform: translateY(2.5rem); }
+  .wave { display: block; width: 100%; height: 8.5rem; pointer-events: none; }
+  .set { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s5); align-items: center; margin-top: var(--s4); }
+  /* The finger turns the dial and does not scroll the page: only here. */
+  .dial { position: relative; width: 6.5rem; height: 6.5rem; border-radius: 50%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .dial.held { cursor: grabbing; }
+  .dial canvas { display: block; width: 100%; height: 100%; }
+  /* The real slider, for the keyboard and for screen readers. The canvas draws it, the pointer works on the dial. */
+  .dial input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; pointer-events: none; }
+  .dial input::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; opacity: 0; }
+  .dial input::-moz-range-thumb { opacity: 0; }
+  .dial input:focus-visible { border-radius: 50%; }
+  .by-hand .dial input { outline: 0; } /* the frame is for the keyboard */
+  /* Both texts share one place, so nothing moves when the sentence comes. */
+  .words { display: grid; align-items: center; }
+  .words p:not(.sr) { grid-area: 1 / 1; transition: opacity var(--slow), transform var(--slow) var(--ease), visibility 0s; }
+  .signal { max-width: 15em; text-wrap: balance; font-weight: 500; line-height: 1.4; }
+  .radio:not(.found) .signal { opacity: 0; visibility: hidden; transform: translateY(0.5rem); }
+  .found .hint { opacity: 0; visibility: hidden; transition-duration: var(--base); }
+
+  @media (max-width: 60rem) {
+    .radio { max-width: 30rem; margin-top: var(--s6); }
+    .wave { height: 7rem; }
+    .set { gap: var(--s4); }
+  }
+</style>
+
+<script>
+  import { onPage, onSight } from '../client/util';
+  onPage(() => {
+    const radio = document.querySelector<HTMLElement>('.radio');
+    if (!radio) return;
+    let asked = false;
+    onSight((all) => {
+      if (asked || !all.some((e) => e.isIntersecting)) return;
+      asked = true;
+      import('../client/radio').then((m) => { if (radio.isConnected) m.startRadio(radio); }); // not when the visitor has gone on
+    }, { rootMargin: '600px' }).observe(radio);
+  });
+</script>

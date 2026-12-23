@@ -1,0 +1,37 @@
+---
+import Carousel from './Carousel.astro';
+import Dot from './Dot.astro';
+import SectionTitle from './SectionTitle.astro';
+import { shape, site } from '../lib/content';
+
+const { title, note, list } = site.results;
+---
+<section id="results" class="section">
+  <SectionTitle id="results" />
+  <Dot line="results-1" pose="right" class="seat" />
+  <Carousel label={title} count={list.length}>
+    {list.map(({ number, label, text }) => {
+      const picture = shape(`number-${number.replace('%', '-percent')}`); // no picture for a new number: it shows as large text
+      return (
+        <li>
+          <div class="picture">{picture ? <img src={picture.src} width={picture.width} height={picture.height} alt="" /> : <span aria-hidden="true">{number}</span>}</div>
+          <h3>{number} {label}</h3>
+          <p class="muted">{text}</p>
+        </li>
+      );
+    })}
+  </Carousel>
+  <p class="muted small after wrap">{note}</p>
+</section>
+
+<style>
+  .picture { height: clamp(8rem, 24vw, 17rem); display: grid; place-items: center; margin-bottom: var(--s6); }
+  .picture img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; min-height: 0; }
+  .picture span { font-size: clamp(5rem, 16vw, 11rem); font-weight: 800; line-height: 1; color: var(--dot); }
+  .section { padding-block: 5.5rem var(--s8); scroll-margin-top: -5rem; }
+  .section :global(.seat) { margin-block: var(--s5); }
+  h3, li p { opacity: var(--text, 1); }
+  h3 { font-size: var(--title); }
+  li p { max-width: 27rem; margin: var(--s3) auto 0; }
+  .after { margin-top: var(--s7); text-align: center; }
+</style>

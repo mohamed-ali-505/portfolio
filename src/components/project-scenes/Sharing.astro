@@ -1,0 +1,16 @@
+---
+// Patients are dots. Each one goes to the student who has the fewest cases, so all rows fill up together.
+import { spot, STUDENTS, CASES } from '../../client/sharing';
+---
+<svg viewBox="0 0 720 440" class="scene" aria-hidden="true">
+  <g data-n="queue"><rect class="ink" x="14" y="14" width="190" height="412" rx="22" /><text x="40" y="58" class="big" fill="#fff1dc">Patients</text></g>
+  {Array.from({ length: STUDENTS }, (_, s) => (
+    <g data-n={`student${s}`}>
+      <rect class="card" x="286" y={14 + s * 84} width="420" height="76" rx="20" />
+      <circle cx="324" cy={44 + s * 84} r="9" class="ink" /><path d={`M306 ${74 + s * 84}a18 17 0 0 1 36 0z`} class="ink" />
+      <text x="360" y={58 + s * 84} class="bold">{`Student ${s + 1}`}</text>
+      {Array.from({ length: CASES }, (_, c) => { const { x, y } = spot(s, c); return <circle cx={x} cy={y} r="11" fill="none" stroke="#e3d3c7" stroke-width="2.5" stroke-dasharray="3 4.2" />; })}
+    </g>
+  ))}
+  {Array.from({ length: STUDENTS * CASES }, (_, i) => { const { x, y } = spot(i % STUDENTS, Math.floor(i / STUDENTS)); return <g data-patient><circle cx={x} cy={y} r="11" class={`c${[1, 0, 1, 2][i % 4]}`} /></g>; })}
+</svg>

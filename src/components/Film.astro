@@ -1,0 +1,51 @@
+---
+// A silent film that loops while it can be seen. Nothing of it loads before it is near.
+// The still picture stays for reduced motion, for data saving and without JavaScript.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { film: string; poster: ImageMetadata; upright?: { film: string; light: string; poster: ImageMetadata }; label: string; class?: string }
+const { film, poster, upright, label, class: extra } = Astro.props;
+const still = await getImage({ src: poster, quality: 84 }), tall = upright && (await getImage({ src: upright.poster, quality: 82 }));
+---
+<div class:list={['film', extra]}>
+  <picture>
+    {tall && <source srcset={tall.src} media="(max-aspect-ratio: 1/1)" />}
+    <img src={still.src} width={poster.width} height={poster.height} alt="" loading="lazy" decoding="async" />
+  </picture>
+  <video muted loop playsinline preload="none" width={poster.width} height={poster.height} aria-label={label}>
+    {upright && <source src={upright.light} type="video/mp4" media="(max-aspect-ratio: 1/1) and (max-width: 34rem)" />}
+    {upright && <source src={upright.film} type="video/mp4" media="(max-aspect-ratio: 1/1)" />}
+    <source src={film} type="video/mp4" />
+  </video>
+  <button type="button" class="needs-js" aria-label="Pause film"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="on" d="M7.5 5.5v9M12.5 5.5v9" /><path class="off" d="M7 4.8v10.4l8-5.2z" /></svg></button>
+</div>
+
+<style>
+  .film { position: relative; border-radius: var(--r-lg); background: var(--dark); overflow: hidden; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  button { position: absolute; right: var(--s3); bottom: var(--s3); width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; border-radius: var(--pill); background: rgb(23 18 15 / 0.72); color: #fff1dc; }
+  svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .off, [aria-label='Play film'] .on { display: none; }
+  [aria-label='Play film'] .off { display: inline; }
+  @media (max-width: 48rem) { .film { border-radius: var(--r-md); } }
+</style>
+
+<script>
+  import { here, onPage, onSight, still } from '../client/util';
+  const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+  onPage(() => document.querySelectorAll<HTMLElement>('.film').forEach((box) => {
+    const video = box.querySelector('video')!, button = box.querySelector('button')!;
+    // With reduced motion or data saving nothing moves or loads until the visitor asks for it.
+    let wanted = !still && !saving, seen = false;
+    const apply = () => {
+      button.setAttribute('aria-label', wanted ? 'Pause film' : 'Play film');
+      if (wanted && seen) video.play().catch(() => { /* the browser said no: the still picture stays */ });
+      else video.pause();
+    };
+    onSight(([e]) => { seen = e!.isIntersecting; apply(); }, { threshold: 0.2 }).observe(video);
+    button.addEventListener('click', () => { wanted = !wanted; apply(); });
+    here.addEventListener('abort', () => video.replaceChildren()); // Chrome keeps the whole page in memory for a <source media>
+    apply();
+  }));
+</script>

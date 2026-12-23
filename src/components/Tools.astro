@@ -1,0 +1,65 @@
+---
+// The tools drift past in one endless line. Without JavaScript or with reduced motion: a plain list.
+import { site } from '../lib/content';
+import { toolLogos } from '../lib/tool-logos';
+---
+<section id="tools">
+  <h2 class="section-title">{site.tools.title}</h2>
+  <div class="line">
+    <ul class="wrap">
+      {site.tools.list.map((name) => <li>{toolLogos[name] && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={toolLogos[name]} /></svg>}{name}</li>)}
+    </ul>
+  </div>
+  <button type="button" class="needs-js" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="on" d="M7.5 5.5v9M12.5 5.5v9" /><path class="off" d="M7 4.8v10.4l8-5.2z" /></svg></button>
+</section>
+
+<style>
+  section { padding-block: var(--s6); overflow: clip; }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s5) var(--s7); max-width: 64rem; margin: var(--s7) auto 0; }
+  li { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; white-space: nowrap; }
+  li svg { width: 1.375rem; height: 1.375rem; fill: currentColor; }
+  button { display: none; width: 2.75rem; height: 2.75rem; place-items: center; margin: var(--s4) auto 0; border: 0; border-radius: var(--pill); background: none; color: var(--text-muted); }
+  button:hover { background: var(--surface); }
+  button svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .off, [aria-label='Play'] .on { display: none; }
+  [aria-label='Play'] .off { display: inline; }
+
+  .live .line { display: flex; width: max-content; margin-top: var(--s6); }
+  .live :global(ul) { flex: none; flex-wrap: nowrap; justify-content: start; max-width: none; margin: 0; padding: 0; gap: 0; }
+  .live :global(li) { gap: 1rem; padding: var(--s4) clamp(1.5rem, 3vw, 2.75rem); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); letter-spacing: -0.015em; }
+  .live :global(li svg) { width: 1.05em; height: 1.05em; color: var(--dot); }
+  .live { -webkit-mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
+  .live button { display: grid; }
+</style>
+
+<script>
+  import { clamp, here, onPage, onSight, still } from '../client/util';
+  onPage(() => {
+    if (!document.getElementById('tools')) return;
+    const root = document.getElementById('tools')!, line = root.querySelector<HTMLElement>('.line')!, button = root.querySelector('button')!;
+    if (!still) {
+      const list = line.firstElementChild!, copy = list.cloneNode(true) as HTMLElement;
+      copy.setAttribute('aria-hidden', 'true');
+      line.append(copy);
+      root.classList.add('live');
+      const drift = line.animate([{ transform: 'none' }, { transform: 'translateX(-50%)' }], { duration: list.children.length * 2600, iterations: Infinity });
+      here.addEventListener('abort', () => drift.cancel());
+      // Scrolling pushes the line: faster down, backwards up. Then it calms down again.
+      let paused = false, over = false, seen = false, rate = 1, before = scrollY, running = false;
+      const frame = () => {
+        const push = clamp((scrollY - before) / 7, -7, 7);
+        before = scrollY;
+        rate += ((paused || over ? 0 : 1) - rate) * 0.06 + (paused ? 0 : push * 0.09);
+        drift.playbackRate = Math.abs(rate) < 0.005 ? 0 : rate;
+        if ((drift.currentTime as number) < 1000) drift.currentTime = (drift.currentTime as number) + list.children.length * 2600; // room to run backwards
+        if (seen && !document.hidden) requestAnimationFrame(frame); else { running = false; drift.pause(); }
+      };
+      const wake = () => { if (seen && !running && !document.hidden) { running = true; before = scrollY; drift.play(); requestAnimationFrame(frame); } };
+      onSight(([e]) => { seen = e!.isIntersecting; wake(); }).observe(root);
+      document.addEventListener('visibilitychange', wake, { signal: here });
+      line.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; });
+      line.addEventListener('pointerleave', () => { over = false; });
+      button.addEventListener('click', () => { paused = !paused; button.setAttribute('aria-label', paused ? 'Play' : 'Pause'); });
+    }
+  });
+</script>

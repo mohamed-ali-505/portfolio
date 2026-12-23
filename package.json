@@ -1,0 +1,33 @@
+{
+  "name": "mohamed-ali-portfolio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "voice": "studio/voice/run.sh",
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "shapes": "node scripts/make-shapes.mjs",
+    "social": "node scripts/make-social.mjs",
+    "stills": "node scripts/make-stills.mjs",
+    "test": "node tests/site.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "astro": "^7.5.3",
+    "lenis": "^1.3.32",
+    "simple-icons": "^16.41.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "node": "^22.24.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}

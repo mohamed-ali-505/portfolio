@@ -1,0 +1,27 @@
+---
+// A calendar fills up, and the three appointments most likely to be missed light up.
+const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'], risky = [7, 14, 21];
+import { site } from '../../lib/content';
+const late = site.ideas.missingPoints ? 13 : -1; // the empty chair, see src/client/missing.ts
+const names = ['Nour', 'Adam', 'Huda'];
+const place = (i: number) => ({ x: 40 + (i % 5) * 80, y: 98 + Math.floor(i / 5) * 62 });
+---
+<svg viewBox="0 0 720 440" class="scene" aria-hidden="true">
+  <rect data-n="card" class="card" x="14" y="14" width="440" height="412" rx="22" />
+  {days.map((day, i) => <text x={74 + i * 80} y="66" class="mid bold">{day}</text>)}
+  <path d="M34 84h400" stroke="#e9e0d8" stroke-width="2" />
+  {Array.from({ length: 25 }, (_, i) => { const { x, y } = place(i), r = risky.indexOf(i); return (
+    <g>
+      <rect x={x} y={y} width="68" height="50" rx="12" fill="none" stroke="#e9e0d8" stroke-width="2" stroke-dasharray="4 6" />
+      {i === late ? <g data-slot><g data-chair fill="none" stroke="#8f8178" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d={`M${x + 26} ${y + 11}v18h17M${x + 26} ${y + 29}v11M${x + 43} ${y + 29}v11`} /></g></g> : <g data-slot><rect x={x} y={y} width="68" height="50" rx="12" class="soft" /><rect x={x + 12} y={y + 14} width="44" height="7" rx="3.5" fill="#cbbbae" /><rect x={x + 12} y={y + 28} width={[30, 22, 36][i % 3]} height="7" rx="3.5" class="faint" /></g>}
+      {r >= 0 && <g data-n={`risk${r}`}><rect x={x} y={y} width="68" height="50" rx="12" class="c1" /><text x={x + 34} y={y + 32} class="mid bold small" fill="#17120f">{names[r]}</text></g>}
+    </g>
+  ); })}
+  <g data-late opacity="0"><circle cx="314" cy="231" r="7" fill="#231a16" /><path d="M314 241v13h9M323 254v9" fill="none" stroke="#231a16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><circle data-gift cx="331" cy="246" r="6" class="c1" /></g>
+  <g data-n="panel"><rect class="card" x="478" y="14" width="228" height="412" rx="22" /><text x="502" y="60" class="big">Contact first</text></g>
+  {names.map((name, i) => (
+    <g data-n={`person${i}`}><rect x="494" y={84 + i * 86} width="196" height="74" rx="16" class="peach" /><circle cx="522" cy={121 + i * 86} r="13" class="c1" />
+      <text x="546" y={116 + i * 86} class="bold">{name}</text><rect x="546" y={128 + i * 86} width="124" height="9" rx="4.5" fill="#fff" /><rect data-n={`bar${i}`} x="546" y={128 + i * 86} width={[112, 98, 86][i]} height="9" rx="4.5" class="alarm" /></g>
+  ))}
+  <g data-n="done"><rect x="494" y="350" width="196" height="54" rx="27" class="ink" /><path d="m516 377 6 6 11-13" fill="none" stroke="#ffb083" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /><text x="546" y="383" class="bold" fill="#fff1dc">Reminders</text></g>
+</svg>

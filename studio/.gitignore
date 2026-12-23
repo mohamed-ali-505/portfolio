@@ -1,0 +1,4 @@
+dist*/
+out/
+work/
+__pycache__/

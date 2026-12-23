@@ -1,0 +1,26 @@
+---
+// Messages arrive from different places and get quick replies. The last one goes to a person.
+const rows = [
+  ['Are you open Friday?', 'Yes, 10 am to 6 pm.'],
+  ['Where is my order?', 'It arrives tomorrow.'],
+  ['Can I change the size?', 'Sure. Which size?'],
+  ['I need a person.', 'Calling the team.'],
+];
+const icons = ['M-9-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-6 5v-5a4 4 0 0 1-2-4z', 'M-11-7h22v15h-22zM-11-6l11 8 11-8', 'M-7-11h14v22h-14zM-2 7h4', 'M-9-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-6 5v-5a4 4 0 0 1-2-4z'];
+---
+<svg viewBox="0 0 640 420" class="scene" aria-hidden="true">
+  {rows.map(([ask, reply], i) => {
+    const y = 16 + i * 100, last = i === 3;
+    return (
+      <g>
+        <g data-n={`from${i}`}><circle cx="34" cy={y + 38} r="26" class={['c0', 'c1', 'peach', 'c0'][i]} /><path transform={`translate(34 ${y + 38})`} d={icons[i]} fill="none" stroke="#231a16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+        <g data-n={`ask${i}`}><rect data-solid="3" x="72" y={y + 10} width="216" height="56" rx="18" class="card" /><text x="92" y={y + 44}>{ask}</text></g>
+        <g data-n={`wire${i}`}>{[0, 1, 2, 3, 4, 5, 6].map((k) => <circle data-bead cx={302 + k * 13} cy={y + 38} r="3" class="c0" />)}</g>
+        <g data-n={`reply${i}`}><rect data-solid={last ? 1 : 2} x="394" y={y + 10} width="232" height="56" rx="18" class={last ? 'peach' : 'ink'} />
+          <g data-n={`typing${i}`} opacity="0">{[0, 1, 2].map((k) => <circle data-type cx={424 + k * 16} cy={y + 38} r="5" class="c0" />)}</g>
+          <text data-n={`words${i}`} x="414" y={y + 44} fill={last ? '#231a16' : '#fff1dc'}>{reply}</text>
+          <path data-n={`tick${i}`} d={`m596 ${y + 39} 6 6 10-12`} fill="none" stroke={last ? '#b8432a' : '#ffb083'} stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+      </g>
+    );
+  })}
+</svg>

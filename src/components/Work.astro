@@ -1,0 +1,38 @@
+---
+import Carousel from './Carousel.astro';
+import Dot from './Dot.astro';
+import QuickLinks from './QuickLinks.astro';
+import SectionTitle from './SectionTitle.astro';
+import { aiProjects, pageOf, shape, site, topic } from '../lib/content';
+---
+{aiProjects.length > 0 && <section id="work" class="section">
+  <SectionTitle id="work" />
+  <Dot line="work-1" also={aiProjects.map((p) => topic(`project-${p.id}`))} pose="left" class="seat" />
+  <Carousel label={site.work.title} count={aiProjects.length}>
+    {aiProjects.map((p) => (
+      <li data-topic={topic(`project-${p.id}`)} data-project={p.id}>
+        <a href={pageOf(p)} draggable="false">
+          <img src={shape(p.data.icon)!.src} width="600" height="600" alt="" draggable="false" />
+          <h3>{p.data.title}</h3>
+          <p>{p.data.line}</p>
+        </a>
+        <div class="links"><QuickLinks project={p} /></div>
+      </li>
+    ))}
+  </Carousel>
+  <p class="after muted wrap">{site.work.text}</p>
+</section>}
+
+<style>
+  /* Title, Dot, picture, text and arrows fit on one screen together, so the header has nothing to cover. */
+  .section { padding-block: 5.5rem var(--s8); scroll-margin-top: -5rem; }
+  .section :global(.seat) { margin-block: var(--s4) var(--s5); }
+  li img { width: min(100%, 21rem, 37svh); margin: 0 auto var(--s5); }
+  a { display: block; max-width: 24rem; margin-inline: auto; text-decoration: none; }
+  a:hover h3 { color: var(--accent); }
+  h3, li p, .links { opacity: var(--text, 1); }
+  h3 { transition: color var(--fast); }
+  h3 { font-size: var(--title); }
+  li p { max-width: 22rem; margin: var(--s2) auto 0; }
+  .after { max-width: 32rem; margin: var(--s8) auto 0; text-align: center; }
+</style>

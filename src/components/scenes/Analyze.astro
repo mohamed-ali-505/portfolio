@@ -1,0 +1,26 @@
+---
+// Loose data points fall into columns, a line finds the trend, and the best day becomes a decision.
+const heights = [4, 6, 5, 11, 8, 7, 3], days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const X = 46, Y = 338, STEP = 15, WIDE = 52;
+const tops = heights.map((h, i) => [X + 15 + i * WIDE, Y - h * STEP - 12] as const);
+const sources = [['Search', 150], ['Social', 104], ['Direct', 66]] as const;
+---
+<svg viewBox="0 0 640 420" class="scene" aria-hidden="true">
+  <rect data-n="card" data-solid="3" class="card" x="14" y="14" width="396" height="392" rx="20" />
+  <text data-n="title" x="40" y="60" class="big">Visits this week</text>
+  <path data-n="floor" d="M40 352h344" stroke="#e9e0d8" stroke-width="2.5" stroke-linecap="round" />
+  {heights.map((h, i) => (
+    <g data-column={i}>
+      {Array.from({ length: h * 3 }, (_, k) => <circle data-grain cx={X + i * WIDE + (k % 3) * STEP} cy={Y - Math.floor(k / 3) * STEP} r="6" class={`c${i === 3 ? 1 : k % 3 === 2 ? 1 : 0}`} />)}
+      <text x={X + 15 + i * WIDE} y="382" class="mid small" fill="#6f625a">{days[i]}</text>
+    </g>
+  ))}
+  <polyline data-n="line" points={tops.map((p) => p.join(',')).join(' ')} pathLength="1" stroke-dasharray="1" fill="none" stroke="#231a16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-n="best"><circle cx={tops[3]![0]} cy={tops[3]![1]} r="9" fill="#fff" stroke="#b8432a" stroke-width="5" /></g>
+  <g data-n="tip"><rect x="236" y="76" width="126" height="44" rx="14" class="ink" /><path d="M240 134l22-14h-16z" class="ink" /><text x="299" y="104" class="mid bold" fill="#fff1dc">Best day</text></g>
+  <g data-n="panel"><rect data-solid="3" class="card" x="428" y="14" width="198" height="236" rx="20" /><text x="450" y="56" class="bold">Sources</text>
+    {sources.map(([name, width], i) => <><text x="450" y={96 + i * 54} class="small" fill="#6f625a">{name}</text><rect x="450" y={104 + i * 54} width="154" height="12" rx="6" class="soft" /><rect data-n={`source${i}`} data-solid={i} x="450" y={104 + i * 54} width={width} height="12" rx="6" class={`c${i}`} /></>)}
+  </g>
+  <g data-n="choice"><rect data-solid="1" x="428" y="268" width="198" height="138" rx="20" class="peach" /><text x="450" y="312" class="small" fill="#8a3320">Decision</text><text x="450" y="342" class="bold">Post on</text><text x="450" y="368" class="bold">Thursdays</text>
+    <g data-n="done"><circle cx="590" cy="304" r="17" fill="#b8432a" /><path d="m582 304 6 6 11-12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+</svg>

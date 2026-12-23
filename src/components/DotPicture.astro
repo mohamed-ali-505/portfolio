@@ -1,0 +1,21 @@
+---
+// A picture made of dots that moves. The still file shows without JavaScript.
+import { shape } from '../lib/content';
+interface Props { name: string; alt?: string; class?: string }
+const { name, alt = '', class: extra } = Astro.props;
+const picture = shape(name)!;
+---
+<div class:list={['dot-picture', extra]}><img src={picture.src} width={picture.width} height={picture.height} alt={alt} /></div>
+
+<style>
+  .dot-picture { position: relative; }
+  img { width: 100%; }
+  .drawn img { opacity: 0; }
+  .dot-picture > :global(canvas) { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; pointer-events: none; }
+</style>
+
+<script>
+  import { startPicture } from '../client/picture';
+  import { onPage } from '../client/util';
+  onPage(() => document.querySelectorAll<HTMLElement>('.dot-picture').forEach((p) => startPicture(p).catch(() => { /* the still picture stays */ })));
+</script>

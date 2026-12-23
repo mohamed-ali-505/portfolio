@@ -1,0 +1,43 @@
+---
+// The large moving picture of a project. The key is the name of the project file.
+// A project without one shows its images, or only its icon. src/client/project-scenes.ts moves them.
+import clinic from '../assets/clinic.svg?raw';
+import Agent from './project-scenes/Agent.astro';
+import NoShow from './project-scenes/NoShow.astro';
+import Retention from './project-scenes/Retention.astro';
+import Sharing from './project-scenes/Sharing.astro';
+const { id, note = 'Illustration with invented data.' } = Astro.props as { id: string; note?: string };
+---
+<div class="project-scene" data-scene={id}>
+  <div class="panel">
+    {id === 'support-agent' && <Agent />}
+    {id === 'customer-retention' && <Retention />}
+    {id === 'no-show-prediction' && <NoShow />}
+    {id === 'sd-arch' && <Sharing />}
+    {id === 'clinic-platform' && <Fragment set:html={clinic} />}
+  </div>
+  <p class="muted small">{note} <button type="button" class="needs-js" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="on" d="M7.5 5.5v9M12.5 5.5v9" /><path class="off" d="M7 4.8v10.4l8-5.2z" /></svg></button></p>
+</div>
+
+<style is:global>
+  .clinic .card { fill: #fff; stroke: #e9e0d8; } .clinic .t { fill: #231a16; font-weight: 700; } .clinic .m { fill: #6f625a; } .clinic .s { fill: #231a16; font-weight: 600; }
+  .clinic .mono { font-family: var(--mono); } .clinic .fig path { fill: none; stroke-linecap: round; }
+  .clinic [font-size='16'] { display: none; } /* the note stands under the picture */
+</style>
+<style>
+  .panel { padding: clamp(0.75rem, 3.4vw, 3.5rem); border-radius: var(--r-lg); background: var(--surface); }
+  .panel > :global(svg) { max-height: 74svh; }
+  @media (max-width: 48rem) { .panel { overflow: clip; } }
+  p { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin-top: var(--s3); }
+  button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; border-radius: var(--pill); background: none; }
+  button svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .off, [aria-label='Play'] .on { display: none; }
+  [aria-label='Play'] .off { display: inline; }
+  @media (prefers-reduced-motion: reduce) { button { display: none; } }
+</style>
+
+<script>
+  import { startProjectScene } from '../client/project-scenes';
+  import { onPage } from '../client/util';
+  onPage(() => document.querySelectorAll<HTMLElement>('.project-scene').forEach(startProjectScene));
+</script>

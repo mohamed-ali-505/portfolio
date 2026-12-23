@@ -1,0 +1,19 @@
+---
+// The small line under a project: a direct way to the real thing, or the word that it is private.
+import Out from './Out.astro';
+import { isPrivate, linksOf, pageOf, site, type Project } from '../lib/content';
+const { project } = Astro.props as { project: Project };
+const { status } = project.data;
+---
+<p class="muted small quick">
+  {status && <span>{status}</span>}
+  {linksOf(project).map(({ href, short }) => <Out href={href}>{short}</Out>)}
+  {isPrivate(project) && !status?.includes('Private') && <span>Private project</span>}
+  {site.ideas.beatTheModel && project.id === 'no-show-prediction' && <a href={`${pageOf(project)}#game`}>{site.game.invite}</a>}
+</p>
+
+<style>
+  .quick { display: flex; flex-wrap: wrap; justify-content: var(--side, center); gap: 0 var(--s4); }
+  .quick > :global(*) { padding-block: 0.4rem; }
+  .quick :global(a) { color: var(--accent); }
+</style>

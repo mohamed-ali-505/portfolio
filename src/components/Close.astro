@@ -1,0 +1,29 @@
+---
+import Dot from './Dot.astro';
+import Visit from './Visit.astro';
+import Prompt from './Prompt.astro';
+import { links, site } from '../lib/content';
+---
+<section id="contact" class="section wrap">
+  <Dot line="end-1" pose="smile" class="bye" />
+  <h2 class="statement">{site.contact.title}</h2>
+  <p class="muted">{site.contact.text}</p>
+  <p class="actions">
+    <a class="button primary" href={links.email}>Email me</a>
+    <a class="button" href={links.whatsapp}>WhatsApp</a>
+    <a class="button" href={links.cv} download="Mohamed-Ali-CV.pdf">Download CV</a>
+  </p>
+  <p class="out"><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a></p>
+</section>
+{site.ideas.visitAsData && <Visit />}
+{site.ideas.missingPoints && <Prompt />}
+<footer class="wrap small muted"><p>{site.footer.left}</p><p>{site.footer.right}</p></footer>
+
+<style>
+  .section { min-height: 88svh; display: grid; align-content: center; justify-items: center; text-align: center; gap: var(--s5); }
+  .section :global(.bye) { --dot-size: clamp(9rem, 16vw, 14rem); margin-bottom: var(--s5); }
+  .actions, .out { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+  .out { gap: var(--s5); }
+  .out a { padding-block: var(--s2); }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); padding-block: var(--s5); border-top: 1px solid var(--line); }
+</style>

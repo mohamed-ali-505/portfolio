@@ -1,0 +1,66 @@
+---
+// The showreel. To replace it, put new files with the same names in src/assets/film.
+// The film enters as a rounded card and grows with the scroll until it covers the whole screen. Dot rides inside it, above its lower edge.
+// Upright screens have their own upright version of the film.
+import Dot from './Dot.astro';
+import Film from './Film.astro';
+import film from '../assets/film/reel.mp4?url';
+import poster from '../assets/film/reel.webp';
+import tall from '../assets/film/reel-tall.mp4?url';
+import light from '../assets/film/reel-phone.mp4?url';
+import tallPoster from '../assets/film/reel-tall.webp';
+
+const from = '#t=4'; // the posters are this second of the film, so it starts without a jump
+---
+<section id="reel" aria-label="Reel">
+  <div class="screen dot-host" data-area>
+    <Film film={film + from} poster={poster} upright={{ film: tall + from, light: light + from, poster: tallPoster }} label="Silent film: one small scene for each project. At the end the dots become Dot." class="show" />
+    <div class="pill"><Dot line="reel-1" pose="left" /></div>
+  </div>
+</section>
+
+<style>
+  /* lvh: also when the bars of a phone browser slide away, nothing shows below the film. */
+  .screen { position: relative; height: 100vh; height: 100lvh; }
+  .screen :global(.show) { height: 100%; border-radius: 0; transform-origin: center; }
+  .pill { position: absolute; z-index: 1; left: 50%; bottom: calc(100lvh - 100svh + var(--s6)); width: max-content; max-width: calc(100% - 2 * var(--s4)); padding: 0.4rem 1.5rem 0.4rem 0.6rem; border-radius: var(--pill); background: #fff; box-shadow: 0 1px 2px rgb(35 26 22 / 0.08), 0 14px 32px -10px rgb(35 26 22 / 0.32); transform: translateX(-50%); }
+  .pill :global(.dot-seat) { --dot-size: 3.75rem; gap: var(--s3); }
+  .pill :global(.say) { flex-basis: 17.5rem; align-items: center; font-size: 0.9375rem; line-height: 1.35; }
+  .pill :global(.say > *) { align-self: center; }
+
+  /* It covers the whole screen and stays still for a moment. */
+  @media (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+    :global(html.js) section { height: 175svh; }
+    :global(html.js) .screen { position: sticky; top: 0; }
+  }
+  @media (max-width: 48rem) {
+    .pill { padding: 0.35rem 1.1rem 0.35rem 0.45rem; bottom: calc(100lvh - 100svh + var(--s5)); }
+    .pill :global(.dot-seat) { --dot-size: 3.25rem; }
+    .pill :global(.say) { flex-basis: 14.5rem; font-size: 0.875rem; }
+    .screen :global(.show button) { top: var(--s4); bottom: auto; } /* clear of the pill */
+  }
+</style>
+
+<script>
+  import { clamp, here, lerp, onPage, onSize, still } from '../client/util';
+  onPage(() => {
+    if (!document.getElementById('reel')) return;
+    const section = document.getElementById('reel')!, card = section.querySelector<HTMLElement>('.show')!, pill = section.querySelector<HTMLElement>('.pill')!;
+    let queued = false;
+    function grow() {
+      queued = false;
+      const top = section.getBoundingClientRect().top, h = card.offsetHeight, start = innerHeight * 0.95;
+      const end = Math.min(0, innerHeight - section.offsetHeight) * 0.35; // full shortly after it starts to stand still
+      const p = clamp((start - top) / (start - end)), e = p * p * (3 - 2 * p), s = lerp(innerWidth < innerHeight ? 0.7 : 0.56, 1, e);
+      card.style.transform = s < 1 ? `scale(${s.toFixed(4)})` : '';
+      card.style.borderRadius = `${((1 - e) * 32) / s}px`;
+      pill.style.translate = `0 ${((s - 1) * h) / 2}px`; // the pill stays above the edge and keeps its size
+    }
+    if (!still) {
+      const ask = () => { if (!queued) { queued = true; requestAnimationFrame(grow); } };
+      addEventListener('scroll', ask, { passive: true, signal: here });
+      onSize(ask).observe(section);
+      grow();
+    }
+  });
+</script>

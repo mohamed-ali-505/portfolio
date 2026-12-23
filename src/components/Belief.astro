@@ -1,0 +1,49 @@
+---
+// The words darken with the scroll while a small Dot hops along them. His steps become the chart above.
+// Without JavaScript or with reduced motion: the finished chart and the dark words.
+import Dot from './Dot.astro';
+import { site } from '../lib/content';
+
+const lines = site.belief.map((line) => line.split(' '));
+const count = lines.flat().length;
+// One point for each word: up and down on the way, higher in the end.
+const wiggle = [0, 10, 3, 17, 8, 22, 12, 5];
+const points = Array.from({ length: count }, (_, i) => ({ x: 14 + (i * 612) / (count - 1), y: 152 - (i * 92) / (count - 1) - (i === count - 1 ? 30 : wiggle[i % 8]!) }));
+---
+<section id="belief">
+  <div class="stage wrap dot-host">
+    <svg viewBox="0 0 660 170" aria-hidden="true">
+      <polyline points={points.map((p) => `${p.x},${p.y}`).join(' ')} />
+      {points.map((p, i) => <circle cx={p.x} cy={p.y} r={i === count - 1 ? 13 : 4} class:list={{ last: i === count - 1 }} />)}
+    </svg>
+    <blockquote class="statement">
+      {lines.map((words) => <p>{words.map((word) => <><span>{word}</span>{' '}</>)}</p>)}
+    </blockquote>
+    <Dot line="belief-1" pose="right" />
+  </div>
+</section>
+
+<style>
+  .stage { display: grid; justify-items: center; gap: var(--s7); min-height: min(100svh, 56rem); align-content: center; padding-block: var(--section); }
+  svg { width: min(100%, 41rem); overflow: visible; }
+  polyline { fill: none; stroke: var(--dot-light); stroke-width: 2.5; stroke-dasharray: 0 8; stroke-linecap: round; }
+  circle { fill: var(--dot); }
+  .last { fill: var(--accent); }
+  blockquote { margin: 0; max-width: 24em; text-align: center; }
+
+  /* The live version: the stage stands still for a while, and scrolling moves the small ball. */
+  section:global(.live) { height: 260svh; }
+  .live .stage { position: sticky; top: 0; height: 100svh; min-height: 0; padding-block: 5rem 2rem; gap: clamp(1rem, 4svh, 2.5rem); }
+  .live svg { visibility: hidden; max-height: 21svh; }
+  .live blockquote { line-height: 1.85; font-size: min(var(--statement), 5.4svh); }
+  .live blockquote span { display: inline-block; color: var(--control); transition: color 260ms; }
+  .live blockquote span:global(.on) { color: var(--text); }
+  .stage > :global(canvas.trail) { display: none; }
+  .live .stage > :global(canvas.trail) { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+
+<script>
+  import { startBelief } from '../client/belief';
+  import { onPage } from '../client/util';
+  onPage(() => { const e = document.getElementById('belief'); if (e) startBelief(e); });
+</script>

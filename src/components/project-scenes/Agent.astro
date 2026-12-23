@@ -1,0 +1,30 @@
+---
+// A customer writes in Egyptian Arabic, the agent asks, checks the rules and registers the return.
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+const talk = [['ask', 'عايز ارجع السماعة اللي اشتريتها', 262], ['say', 'تمام. رقم الأوردر كام؟', 196], ['ask', '1042', 76], ['say', 'المرتجع اتسجل.', 140]] as const;
+const checks = [['Order', '1042'], ['Bought', '6 days ago'], ['Return rule', '14 days'], ['Decision', 'Allowed']] as const;
+---
+<svg viewBox="0 0 720 440" class="scene" aria-hidden="true">
+  <rect data-n="chat" class="card" x="14" y="14" width="372" height="412" rx="22" />
+  <g data-n="head"><circle cx="48" cy="48" r="15" class="c1" /><path d="M41 46h14M41 51h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" /><text x="74" y="54" class="bold">Support agent</text></g>
+  {talk.map(([who, words, width], i) => {
+    const y = 88 + i * 80, x = who === 'ask' ? 366 - width : 34;
+    return (
+      <g data-n={`say${i}`}>
+        <rect x={x} y={y} width={width} height="56" rx="18" class={who === 'ask' ? 'soft' : 'ink'} />
+        <g data-n={`typing${i}`} opacity="0">{[0, 1, 2].map((k) => <circle data-type cx={x + 28 + k * 16} cy={y + 28} r="5" class="c0" />)}</g>
+        <text data-n={`words${i}`} class="mid arabic" direction="rtl" x={x + width / 2} y={y + 35} fill={who === 'ask' ? '#231a16' : '#fff1dc'}>{words}</text>
+      </g>
+    );
+  })}
+  <g data-n="panel"><rect class="card" x="410" y="14" width="296" height="412" rx="22" /><text x="436" y="60" class="big">Return request</text></g>
+  {checks.map(([name, value], i) => (
+    <g data-n={`check${i}`}>
+      <path d={`M436 ${84 + i * 62}h244`} stroke="#e9e0d8" stroke-width="2" />
+      <text x="436" y={122 + i * 62} fill="#6f625a">{name}</text><text x="650" y={122 + i * 62} class="bold" text-anchor="end">{value}</text>
+      <path data-n={`tick${i}`} d={`m662 ${116 + i * 62} 6 6 11-13`} fill="none" stroke="#b8432a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  ))}
+  <g data-n="done"><rect x="436" y="346" width="244" height="54" rx="27" class="c1" /><text x="558" y="380" class="mid bold" fill="#17120f">Registered</text></g>
+</svg>
+<style>.arabic { font-family: var(--arabic); font-size: 18px; }</style>

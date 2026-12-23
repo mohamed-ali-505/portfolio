@@ -1,0 +1,120 @@
+---
+// One page for every published project: what it is, a large picture, the facts, the story, and the way to the real thing.
+import Base from '../../layouts/Base.astro';
+import BigLinks from '../../components/BigLinks.astro';
+import Dot from '../../components/Dot.astro';
+import DotPicture from '../../components/DotPicture.astro';
+import Game from '../../components/Game.astro';
+import Guess from '../../components/Guess.astro';
+import Header from '../../components/Header.astro';
+import ProjectScene from '../../components/ProjectScene.astro';
+import Showcase from '../../components/Showcase.astro';
+import { pageOf, projects, site, statusOf, type Project } from '../../lib/content';
+
+export const getStaticPaths = () => projects.map((project, i) => ({ params: { slug: project.id }, props: { project, next: projects[(i + 1) % projects.length] } }));
+const { project, next } = Astro.props as { project: Project; next: Project };
+const { title, line, headline = line, role, tools, images, imageNote, group, icon, comments = [] } = project.data;
+// The story in two parts, so Dot has a place beside the results: the first heading about them, or the last one.
+const parts = (project.rendered?.html ?? '').split(/(?=<h2)/), found = parts.findIndex((part) => /^<h2[^>]*>(Results|What I found)/.test(part)), cut = found > 0 ? found : Math.max(1, parts.length - 1);
+const story = [parts.slice(0, cut).join(''), parts.slice(cut).join('')];
+const say = (i: number) => (comments[i] ? `say-${project.id}-${i}` : undefined);
+const scene = ['support-agent', 'customer-retention', 'no-show-prediction', 'sd-arch', 'clinic-platform'].includes(project.id); // see ProjectScene.astro
+const status = statusOf(project), list = group === 'ai' ? { href: '/#work', name: site.work.title } : { href: '/#data-analysis', name: site.analysis.title };
+---
+<Base title={`${title} | Mohamed Ali`} description={headline}>
+  <Header />
+  <main id="main" class="project">
+    <div class="top wrap">
+      <div>
+        <p class="back"><a href={list.href}><span aria-hidden="true">←</span> {list.name}</a></p>
+        <h1>{title}</h1>
+        <p class="headline">{headline}</p>
+        <BigLinks project={project} />
+        {group === 'ai' && say(0) && <Dot line={say(0)!} look="h1" pose="right" class="mate" eager />}
+      </div>
+      {group === 'ai' && <DotPicture name={icon} class="icon" />}
+      {group !== 'ai' && say(0) && <Dot line={say(0)!} look="h1" pose="left" class="mate large" eager />}
+    </div>
+    <div class="wrap show" data-area>
+      {say(1) && <Dot line={say(1)!} look=".picture" pose="right" class="mate" />}
+      <div class="picture">
+        {scene ? <ProjectScene id={project.id} note={imageNote} />
+          : images.length > 0 && <><Showcase project={project} sizes="(max-width: 75rem) 92vw, 64rem" eager />{imageNote && <p class="muted small">{imageNote}</p>}</>}
+      </div>
+    </div>
+    {site.ideas.beatTheModel && project.id === 'no-show-prediction' && <Game />}
+    {project.id === 'sales-analysis' && site.ideas.drawTheGuess && <Guess />}
+    <div class="story wrap">
+      <aside>
+        <dl>
+          {role && <div><dt>Role</dt><dd>{role}</dd></div>}
+          {status && <div><dt>Status</dt><dd>{status}</dd></div>}
+          {tools.length > 0 && <div><dt>Tools</dt><dd>{tools.join(', ')}</dd></div>}
+        </dl>
+      </aside>
+      <article set:html={story[0]} />
+      {say(2) && <div class="beside"><Dot line={say(2)!} look=".results" pose="right" class="mate" /></div>}
+      <article class="results"><Fragment set:html={story[1]} /><BigLinks project={project} /></article>
+    </div>
+    <section class="end wrap">
+      <Dot line={say(3) ?? 'end-1'} look=".actions" pose="smile" class="mate" />
+      <p class="actions"><a class="button primary" href="/#contact">Contact</a><a class="button" href={pageOf(next)}>Next: {next.data.title}</a></p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .top { max-width: 84rem; margin-inline: auto; padding-block: clamp(7rem, 17svh, 10rem) var(--s8); }
+  .top { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--s8); align-items: center; }
+  .top > div:first-child { display: grid; gap: var(--s5); justify-items: start; }
+  .back a { display: inline-block; padding-block: var(--s2); color: var(--text-muted); text-decoration: none; }
+  .back a:hover { color: var(--accent); }
+  h1 { font-size: var(--display); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; }
+  .headline { max-width: 26em; font-size: var(--title); line-height: 1.4; color: var(--text-muted); text-wrap: balance; }
+  .top :global(.icon) { width: min(100%, 24rem, 52svh); justify-self: center; }
+  /* Dot beside the thing he talks about: he looks at it, his words are under him or next to him. */
+  .project :global(.mate) { --dot-size: 6.5rem; justify-content: flex-start; }
+  .project :global(.mate.large) { --dot-size: 10rem; flex-direction: column; align-items: flex-start; justify-self: center; }
+  .project :global(.mate.large .say) { flex: none; width: 16rem; }
+  .show { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: var(--s7); align-items: center; max-width: min(96rem, 142svh + 14.5rem); margin-inline: auto; }
+  .show :global(.mate), .beside :global(.mate) { flex-direction: column; align-items: flex-start; }
+  .show :global(.mate .say), .beside :global(.mate .say) { flex: none; width: 11.5rem; }
+  .beside :global(.mate) { position: sticky; top: 30svh; --dot-size: 8rem; }
+  .beside :global(.mate .say) { width: 14rem; }
+  .picture > p { margin-top: var(--s4); text-align: center; }
+  .story { display: grid; grid-template-columns: 1fr 2fr; gap: 0 var(--s8); max-width: 84rem; margin-inline: auto; padding-block: var(--s9); }
+  .results { margin-top: var(--s8); }
+  .beside { margin-top: var(--s8); }
+  aside dl { position: sticky; top: 6rem; }
+  aside dl > div { padding-block: var(--s4); border-top: 1px solid var(--line); }
+  dt { font-size: var(--label); color: var(--text-muted); }
+  dd { margin-top: var(--s1); }
+  article { max-width: 42rem; }
+  article :global(h2) { margin: var(--s8) 0 var(--s4); font-size: var(--title); }
+  article :global(h2:first-child) { margin-top: 0; }
+  article :global(p), article :global(li) { font-size: 1.1875rem; line-height: 1.6; }
+  article :global(ul) { display: grid; gap: var(--s4); }
+  article :global(li) { position: relative; padding-left: 1.75rem; }
+  article :global(li)::before { content: ''; position: absolute; left: 0.2rem; top: 0.62em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--dot); }
+  article :global(table) { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  article :global(th), article :global(td) { padding: var(--s4) var(--s3) var(--s4) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+  article :global(th) { font-size: var(--label); font-weight: 400; color: var(--text-muted); }
+  article :global(td:nth-child(2)) { font-size: var(--title); font-weight: 600; color: var(--accent); }
+  article :global(.big) { margin-top: var(--s8); }
+  .end { display: grid; justify-items: center; gap: var(--s7); padding-block: var(--section); border-top: 1px solid var(--line); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+  @media (max-width: 60rem) {
+    .top { padding-bottom: var(--s7); }
+    .top { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+    .top :global(.icon) { width: min(62vw, 18rem); }
+    .story { grid-template-columns: 1fr; gap: var(--s7); padding-block: var(--s8); }
+    aside dl { position: static; margin-bottom: var(--s7); }
+    .show { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+    /* The small pill, as in the film. */
+    .project :global(.mate), .project :global(.mate.large) { --dot-size: 3.25rem; position: static; flex-direction: row; align-items: center; justify-self: center; gap: var(--s3); width: max-content; max-width: 100%; margin-inline: auto; padding: 0.35rem 1.1rem 0.35rem 0.45rem; border-radius: var(--pill); background: #fff; box-shadow: 0 1px 2px rgb(35 26 22 / 0.08), 0 14px 32px -10px rgb(35 26 22 / 0.32); }
+    .project :global(.mate .say) { flex: 0 1 15rem; width: auto; font-size: 0.875rem; line-height: 1.35; }
+    .project :global(.mate .say > *) { align-self: center; }
+    article :global(p), article :global(li) { font-size: 1.0625rem; }
+    article :global(td:nth-child(2)) { font-size: 1.125rem; }
+  }
+</style>
