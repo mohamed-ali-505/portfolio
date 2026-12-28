@@ -100,7 +100,7 @@ export function startPages() {
   history.scrollRestoration = 'manual';
   addEventListener('beforeunload', () => { history.scrollRestoration = 'auto'; note(); try { sessionStorage.setItem('left', JSON.stringify(left)); } catch { /* as above */ } });
   addEventListener('pageshow', () => { history.scrollRestoration = 'manual'; });
-  addEventListener('scroll', () => { if (history.state?.entry === entry) note(); }, { passive: true }); // not the jump of a link to a section, before popstate has come
+  addEventListener('scroll', () => { if (history.state?.entry === entry && key(location) === here) note(); }, { passive: true }); // not the jump of a link to a section, before popstate has come, and not the old page while the next one loads
   // Loaded again: back to the same place, also when the page was still too short for the browser.
   const place = left[entry] && { ...left[entry] }, again = () => { if (place && !moved && !document.documentElement.classList.contains('intro')) jump(place.y); };
   if ((performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type !== 'navigate') { requestAnimationFrame(again); if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(again)); }

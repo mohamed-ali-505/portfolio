@@ -305,14 +305,7 @@ export function createDot(canvas, { interactive = true, mouthShape = /** @type {
     return [x - box.left - ((ball.x + 1) / 2) * box.width, yy - box.top - ((1 - ball.y) / 2) * box.height, box.height / room / 2 / seen];
   }
 
-  /** The point of his surface under the pointer, turned with his head. */
-  const spotAt = new THREE.Vector3(), back = new THREE.Quaternion();
-  function spot(dx, dy, r) {
-    const x = dx / r, yy = -dy / r, far = Math.hypot(x, yy);
-    if (far > 0.97) return null;
-    return spotAt.set(x, yy, Math.sqrt(1 - far * far)).applyQuaternion(back.copy(head.quaternion).invert());
-  }
-
+  const back = new THREE.Quaternion();
   function tick(now) {
     const t = now / 1000, k = clamp((now - then) * 0.06, 0.2, 3);
     then = now;
@@ -325,7 +318,6 @@ export function createDot(canvas, { interactive = true, mouthShape = /** @type {
     if (glance) [dx, dy] = glance;
     if (near !== wasNear) { wasNear = near; if (near) { if (play) load(); onNear(); } }
     if (near && now - moved < 4000) tricks?.stay();
-    if (play && tricks) tricks.touch(near && !still ? spot(dx, dy, r) : null);
     const idle = (px === null || now - moved > 4000) && !glance; // a pointer that rests is not interesting for long
     const ty = idle ? (still ? -0.2 : Math.sin(t * 0.5) * 0.32 - 0.1) : clamp(dx / 480, -0.62, 0.62);
     const tx = idle ? (still ? 0 : Math.sin(t * 0.8) * 0.05) : clamp(dy / 620, -0.3, 0.32);

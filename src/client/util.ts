@@ -81,10 +81,11 @@ export function hover(thing: Element, tell: (on: boolean) => void) {
   hovers.push(look); look();
 }
 /** The audio of a sentence, while the sound is on. play() starts it and gives its clock: the seconds that have been heard. See speech.ts. */
-export const voice: { line?: (id: string) => Promise<{ play(): () => number } | null>; on?: boolean; starting?: Promise<unknown>; missed?: string } = {};
-// on: what the visitor has chosen. starting: the sound loads. missed: this sentence stands there, but was not heard. It is said again when the sound is there: see guide.ts.
+export const voice: { line?: (id: string) => Promise<{ play(): () => number } | null>; on?: boolean; starting?: Promise<unknown>; allowed?: Promise<unknown>; missed?: string } = {};
+// on: what the visitor has chosen. starting: the sound loads. allowed: the browser lets it play, or he has waited long enough for a first touch. missed: this sentence stands there, but was not heard. It is said again when the sound is there: see guide.ts.
 async function aloud(id: string) {
   if (!voice.on || !voice.starting) return null;
+  await voice.allowed;
   await Promise.race([voice.starting, wait(1200)]);
   return (await voice.line?.(id)) ?? null;
 }

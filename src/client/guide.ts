@@ -290,7 +290,7 @@ export function createGuide() {
   // Draw only while someone can see him.
   let visible = true;
   let keeping = false;
-  const awake = () => (visible || flying || lift > 0) && !document.hidden;
+  const awake = () => (visible || flying || lift > 0) && !document.hidden && (!!seat || flying); // not before he has a place
   function draw() {
     dot.run(awake());
     if (!keeping && awake()) { keeping = true; requestAnimationFrame(keep); }

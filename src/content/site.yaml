@@ -19,7 +19,7 @@ ideas:
   companyLink: true        # /?for=Company greets that company
   beatTheModel: true       # you against the no-show model
   shapes: true             # hold Dot down: he winds up and lands as another shape
-  playWithDot: true        # pick Dot up and throw him, let him fall from very high, his dots step aside for the pointer
+  playWithDot: true        # pick Dot up and throw him, let him fall from very high
   missingPoints: true      # the hidden game: five missing points, the terminal in the footer, the portrait
   visitAsData: true        # "See your visit as data" near the end of the home page
   radio: true              # the radio in Learning: turn the dial until the signal is clean

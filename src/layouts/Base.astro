@@ -44,12 +44,12 @@ const ideas = Object.entries(site.ideas).filter(([, on]) => on).map(([name]) => 
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <script is:inline define:vars={{ intro }}>
       // Before the first paint: decide if this visit starts with the terminal. It comes once in a visit. ?intro (in the menu) shows it at once.
-      // A visit is over after half an hour: the next refresh begins again from nothing, with the intro and with the game of the five points. Walking through the site never ends it.
+      // A visit is over after a quarter of an hour: the next refresh begins again from nothing, with the intro and with the game of the five points. Walking through the site never ends it.
       const root = document.documentElement;
       root.classList.add('js');
       try {
         const how = performance.getEntriesByType('navigation')[0]?.type, reloaded = how === 'reload'; // a link to a section goes to that section
-        const began = Number(localStorage.getItem('began')), walking = !reloaded && (how === 'back_forward' || document.referrer.startsWith(location.origin)), over = !!began && !walking && Date.now() - began > 30 * 60_000;
+        const began = Number(localStorage.getItem('began')), walking = !reloaded && (how === 'back_forward' || document.referrer.startsWith(location.origin)), over = !!began && !walking && Date.now() - began > 15 * 60_000;
         if (over) { const company = sessionStorage.getItem('company'); sessionStorage.clear(); if (company) sessionStorage.setItem('company', company); localStorage.removeItem('points'); }
         if (over || !began) localStorage.setItem('began', String(Date.now()));
         const again = new URLSearchParams(location.search).has('intro'), seen = !!sessionStorage.getItem('intro');

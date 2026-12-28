@@ -231,6 +231,7 @@ export async function runIntro(loadGuide: () => Promise<Guide | null>) {
     await wait(230);
   }
   await wait(750);
+  if (small) await Promise.race([guideReady!, wait(4000)]); // making the 3D Dot stops a phone for a moment: before the dots fall, not in the middle
   if (over) return;
 
   pane.style.opacity = '0';

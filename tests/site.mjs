@@ -956,8 +956,8 @@ const special = {
     assert.deepEqual(await count(), first, 'something stays'); assert.equal(await page.evaluate(() => window.same), true); assert.deepEqual(errors, []);
     // Loaded again with the sound on: a quiet hint until the first touch, if the browser is silent.
     await page.reload(); await live(); await page.waitForTimeout(1200);
-    if (await page.locator('.hint').isVisible()) { await page.mouse.click(5, 400); await page.waitForTimeout(200); }
-    assert.equal(await page.locator('.hint').isVisible(), false); await context.close();
+    if (await page.locator('header .hint').isVisible()) { await page.mouse.click(5, 400); await page.waitForTimeout(200); }
+    assert.equal(await page.locator('header .hint').isVisible(), false); await context.close();
   },
   async 'a link for one company or person: greets it, keeps it, refuses strange names'(browser) {
     const context = await browser.newContext(), page = await context.newPage();
@@ -971,13 +971,22 @@ const special = {
     assert.equal((await read()).dot, 'hero-team', 'forgotten on the way'); assert.ok(!(await page.locator('link[rel=canonical]').getAttribute('href')).includes('?'));
     await context.close();
   },
-  async 'the opening: once, a new visit after half an hour, and from the menu'(browser) {
+  async 'the opening on a phone: his canvas keeps its size, the missing points run away once'(browser) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true }), page = await context.newPage();
+    await page.addInitScript(() => { window.largest = window.points = 0; const look = () => { largest = Math.max(largest, document.querySelector('.dot-canvas')?.width ?? 0); points = Math.max(points, document.querySelectorAll('.point').length); requestAnimationFrame(look); }; look(); });
+    await page.goto(URL); await page.locator('.waiting .run').evaluate((b) => b.click()); await page.waitForFunction(() => !document.documentElement.classList.contains('intro'), null, { timeout: 30000 });
+    const largest = await page.evaluate(() => window.largest); assert.ok(largest > 100 && largest < 1200, `the canvas of Dot was ${largest} pixels wide`);
+    await page.waitForFunction(() => window.points === 5); await page.waitForFunction(() => !document.querySelector('.point'));
+    await page.reload(); await page.waitForFunction(() => document.documentElement.classList.contains('dot-live')); await page.waitForTimeout(2000); assert.equal(await page.evaluate(() => window.points), 0, 'they ran away a second time');
+    await context.close();
+  },
+  async 'the opening: once, a new visit after a quarter of an hour, and from the menu'(browser) {
     const context = await browser.newContext(), page = await context.newPage(), plays = async () => { await page.waitForTimeout(500); return page.evaluate(() => document.documentElement.classList.contains('intro')); };
     await page.goto(URL); assert.equal(await plays(), true); await page.locator('.skip-intro').click(); await page.waitForFunction(() => !document.documentElement.classList.contains('intro'));
     await page.reload(); assert.equal(await plays(), false, 'a second time');
     const age = (minutes) => page.evaluate((m) => { localStorage.setItem('began', Date.now() - m * 60_000); localStorage.setItem('points', '{"found":["bug"],"told":true}'); }, minutes), points = () => page.evaluate(() => localStorage.getItem('points'));
-    await age(29); await page.reload(); assert.equal(await plays(), false, 'after 29 minutes'); assert.ok((await points()).includes('bug'));
-    await page.goto(`${URL}#work`); await age(31); await page.reload(); assert.equal(await plays(), true, 'after 31 minutes'); assert.ok(!(await points())?.includes('bug'), 'the game begins again');
+    await age(14); await page.reload(); assert.equal(await plays(), false, 'after 14 minutes'); assert.ok((await points()).includes('bug'));
+    await page.goto(`${URL}#work`); await age(16); await page.reload(); assert.equal(await plays(), true, 'after 16 minutes'); assert.ok(!(await points())?.includes('bug'), 'the game begins again');
     await page.locator('.skip-intro').click(); await page.waitForFunction(() => !document.documentElement.classList.contains('intro')); await page.reload(); assert.equal(await plays(), false, 'a new visit has begun');
     await page.goto(`${URL}projects/sd-arch/`); await page.evaluate(() => document.querySelector('#menu .again a').click()); await page.waitForURL((u) => u.pathname === '/'); assert.equal(await plays(), true, 'from the menu');
     assert.ok(!page.url().includes('intro'), 'the next load would show it again'); await context.close();
@@ -1214,7 +1223,7 @@ const special = {
     assert.equal(await page.locator('#intro').isVisible(), false);
     await page.waitForFunction(() => document.documentElement.classList.contains('dot-live'));
     await page.waitForFunction(() => { const p = document.querySelector('.hero-dot p'); return p.textContent.startsWith('Welcome') && getComputedStyle(p).opacity === '1'; });
-    assert.equal(await page.locator('.hero-dot p span').count(), 0, 'words fly with reduced motion');
+    assert.equal(await page.evaluate(() => [...document.querySelectorAll('.hero-dot p span')].flatMap((w) => w.getAnimations()).length), 0, 'words fly with reduced motion');
     if (on('dotsThatDraw')) {
     await page.locator('.hero dl > div').nth(2).hover(); // the shape shows at once, without flying
     await page.waitForFunction(() => document.querySelector('.drawn-dots') && document.querySelector('.dot-canvas').style.opacity === '0', null, { timeout: 1500 });

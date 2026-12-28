@@ -157,8 +157,7 @@ export function createShapes({ dots, points, filled, secret, core, front, skin, 
   // body = { y, vy, spin }: shared with dot.js, which moves him while he is Dot.
   let air = false, up = 0, fade = 0.92, lean = 0, squash = 0, squashV = 0, lag = 0, lagV = 0, open = 0, openV = 0, pride = 0;
   let last = 0, room = 1, calls = [], kicks = 0;
-  let dizzy = 0, hand = 0, touching = false;           // after a fall, and how far his dots make room for the pointer
-  const finger = new THREE.Vector3(0, 0, 1);
+  let dizzy = 0;                                       // after a fall
   let held = 0, wound = 0, loose = 0;                  // since when he is held, how far he is wound up (0 to 1), how loose his dots are
   const setRoom = (r) => { if (r !== room) { room = r; onRoom(r); } };
   const p = new THREE.Vector3(), n = new THREE.Vector3(), q = new THREE.Quaternion(), size = new THREE.Vector3(), m4 = new THREE.Matrix4(), z = new THREE.Vector3(0, 0, 1), c = new THREE.Color(), white = new THREE.Color(1.9, 1.75, 1.5);
@@ -247,10 +246,6 @@ export function createShapes({ dots, points, filled, secret, core, front, skin, 
         if (still) { w = m < 0.5 ? from.w * (1 - m * 2) : to.w * (m * 2 - 1); const s = m < 0.5 ? from : to; p.copy(s.p); n.copy(s.n); c.copy(s.c); }
         else { p.addScaledVector(axis.copy(ownDir(i)), burst * (0.35 + 0.65 * chance(i, 4))); w *= 1 + burst * 0.25; }
       } else { p.copy(to.p).addScaledVector(ownDir(i), burst * (0.35 + 0.65 * chance(i, 4))); n.copy(to.n); c.copy(to.c); }
-      if (hand > 0.01) { // his dots step aside for the pointer, like a crowd
-        const near = Math.exp(-(p.distanceToSquared(finger)) / 0.07) * hand;
-        if (near > 0.01) { p.addScaledVector(axis.copy(p).sub(finger).normalize(), near * 0.16).setLength(d0i(i)); c.lerp(CREAM, near * 0.55); }
-      }
       const s = 0.0275 * w;
       dots.setMatrixAt(i, m4.compose(p, q.setFromUnitVectors(z, n), size.set(s, s, s * 0.55)));
       dots.setColorAt(i, c);
@@ -265,7 +260,7 @@ export function createShapes({ dots, points, filled, secret, core, front, skin, 
     piece.visible = !!s.piece; if (s.piece) { piece.geometry = s.piece; piece.scale.setScalar(k); piece.position.copy(dish.set(s.out[0] * open, s.out[1] * open, 0).applyAxisAngle(FLAT, whirl)); }
     core.rotation.z = piece.rotation.z = s.piece ? whirl : 0;
   }
-  const ownDir = (i) => points[i], d0i = (i) => now.dots[i].p.length();
+  const ownDir = (i) => points[i];
 
   function change(to, ms, burst) {
     if (to === now) return;
@@ -283,7 +278,7 @@ export function createShapes({ dots, points, filled, secret, core, front, skin, 
   function settle() { // at once, for when nobody sees him
     if (now !== own || morph || loose) { const was = now; now = own; morph = null; loose = 0; if (was !== own) onShape(''); write(0); }
     actAt = act = rested = tip = whirl = hoop = cat = party = 0;
-    wish = null; air = kept = false; pull = null; tilt = tiltV = splash = shake = 0; body.y = body.vy = body.spin = dizzy = hand = lean = squash = squashV = lag = lagV = open = openV = pride = held = wound = kicks = 0; setRoom(1); shine(0);
+    wish = null; air = kept = false; pull = null; tilt = tiltV = splash = shake = 0; body.y = body.vy = body.spin = dizzy = lean = squash = squashV = lag = lagV = open = openV = pride = held = wound = kicks = 0; setRoom(1); shine(0);
     calls.splice(0).forEach((f) => f());
   }
 
@@ -335,8 +330,6 @@ export function createShapes({ dots, points, filled, secret, core, front, skin, 
     },
     settle,
     paint(i, c) { own.dots[i].c.copy(c); },
-    /** The pointer is on the ball, at this point of his own surface, or null. */
-    touch(at) { touching = !!at && now === own && !morph && !held && !wish; if (touching) { if (hand < 0.05) finger.copy(at); else finger.lerp(at, 0.3).normalize(); } },
     /** He fell from very high: his dots fly apart on the floor, he gathers himself, and is dizzy. */
     crash() { if (still || now !== own || morph || wish || held) return; dizzy = 1; loose = 0.85; squashV = -0.12; setRoom(1.8); },
     /** The hand moves him away: no change now. */
@@ -345,9 +338,7 @@ export function createShapes({ dots, points, filled, secret, core, front, skin, 
     step(t, k) {
       if (kept || pull !== null) last = t; else if (actAt) last = Math.max(last, t - STAY + 6000); // never back to Dot in somebody's hand, or in the middle of his act
       if (!held && !wish && now === own && !morph && loose < 0.004 && Math.abs(squash) < 0.002 && Math.abs(squashV) < 0.002 && dizzy < 0.01) {
-        const felt = hand > 0.01;
-        hand = touching || hand > 0.01 ? hand + ((touching ? 1 : 0) - hand) * 0.14 * k : 0;
-        if (loose || felt || hand > 0.01) { loose = 0; write(t); }
+        if (loose) { loose = 0; write(t); }
         dizzy = 0;
         squash = squashV = lean = 0; air = false;
         if (body.y <= 0 || room === 1) setRoom(1);
@@ -364,7 +355,7 @@ export function createShapes({ dots, points, filled, secret, core, front, skin, 
           if (wound === 1) { held = wound = 0; last = t; unwind(3); leap(next()); }
         }
       } else { loose *= (dizzy ? 0.93 : 0.86) ** k; lean *= 0.85 ** k; }
-      dizzy = Math.max(0, dizzy - 0.007 * k); hand += ((touching ? 1 : 0) - hand) * 0.14 * k;
+      dizzy = Math.max(0, dizzy - 0.007 * k);
       if (air || body.y > 0) {
         const slow = body.vy < 0.03 && (wish || (morph && morph.burst > 0.5 && morph.t < 0.8)) ? 0.1 : 1; // he hangs in the air until the shape is there
         body.y += body.vy * k; body.vy -= G * (slow < 1 ? slow : now.g) * k;
